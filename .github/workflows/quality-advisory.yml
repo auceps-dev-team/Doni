@@ -5,29 +5,16 @@ name: Quality (advisory)
 # Coverage skips PRs: it re-runs the unit tests Tests / App Unit Tests already gates on.
 # See docs/architecture.md#static-analysis-and-coverage.
 
+# Doni: every commit on every branch, no path filter, no cancelled run
+# (CONTRIBUTING.md, section 4).
 on:
   push:
-    branches: [ main ]
+    branches: [ '**' ]
   pull_request:
-    branches: [ main ]
-    paths:
-    - 'app/**'
-    - 'core/**'
-    - 'feature/**'
-    - 'parser-core/**'
-    - 'build-logic/**'
-    - 'config/detekt/**'
-    - 'gradle/libs.versions.toml'
-    - '*.gradle.kts'
-    - '.github/workflows/quality-advisory.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 env:
   GRADLE_OPTS: -Dorg.gradle.daemon=false -Dorg.gradle.parallel=true -Dorg.gradle.caching=true

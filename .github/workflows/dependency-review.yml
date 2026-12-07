@@ -11,13 +11,9 @@
 # Not required for merging (and not in test.yml's `check` job) while it's new.
 name: Dependency Review
 
+# Doni: every pull request, no cancelled run (CONTRIBUTING.md, section 4).
 on:
   pull_request:
-    branches: [ main ]
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 permissions:
   contents: read

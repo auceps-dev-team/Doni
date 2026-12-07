@@ -1,14 +1,11 @@
 name: Tests
 
+# Doni: every commit on every branch runs the whole suite, and no run cancels
+# another, so each commit gets its own verdict (CONTRIBUTING.md, section 4).
 on:
   push:
-    branches: [ main ]
+    branches: [ '**' ]
   pull_request:
-    branches: [ main ]
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -182,8 +179,8 @@ jobs:
 
   format-check:
     name: Format Check
-    # A push to main has nothing past origin/main to check.
-    if: github.event_name == 'pull_request'
+    # Doni: runs on every push too. On a task branch it checks the files changed
+    # since origin/main; on main itself the ratchet finds nothing and passes.
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Blocking (it feeds the required Check job), but only for files the PR

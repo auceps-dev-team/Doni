@@ -4,30 +4,14 @@ name: Database Upgrade Test
 # Newer SQLite accepts syntax old phones reject: a 2.22.0 migration crashed every
 # launch on Android <=13 while every other test passed (#922).
 
+# Doni: every commit on every branch, no path filter, no cancelled run
+# (CONTRIBUTING.md, section 4). A path filter would let a commit merge without
+# this check ever running on it.
 on:
   push:
-    branches: [ main ]
-    paths:
-    - 'app/schemas/**'
-    - 'app/src/main/java/com/pennywiseai/tracker/data/database/**'
-    - 'app/src/androidTest/java/com/pennywiseai/tracker/data/database/**'
-    - 'app/build.gradle.kts'
-    - 'gradle/libs.versions.toml'
-    - '.github/workflows/database-upgrade-test.yml'
+    branches: [ '**' ]
   pull_request:
-    branches: [ main ]
-    paths:
-    - 'app/schemas/**'
-    - 'app/src/main/java/com/pennywiseai/tracker/data/database/**'
-    - 'app/src/androidTest/java/com/pennywiseai/tracker/data/database/**'
-    - 'app/build.gradle.kts'
-    - 'gradle/libs.versions.toml'
-    - '.github/workflows/database-upgrade-test.yml'
   workflow_dispatch:
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 permissions:
   contents: read
