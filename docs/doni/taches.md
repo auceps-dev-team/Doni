@@ -18,7 +18,7 @@
 | ID | Tâche | Phase | Dépend de | Branche | Incrément | Statut |
 |---|---|---|---|---|---|---|
 | T01 | Importer PennyWise comme base du dépôt | 0 | D43, D44 | `t01-import-pennywise` | 1.0.0, la version de départ | fait le 07/12/2026, avec deux réserves (voir T01) |
-| T02 | Couper toutes les sorties de données | 0 | T01 | `t02-sorties-donnees` | +0.1.0 | à faire |
+| T02 | Couper toutes les sorties de données | 0 | T01 | `t02-sorties-donnees` | +0.1.0 | en cours ([#3](https://github.com/auceps-dev-team/Doni/issues/3)) |
 | T03 | Retirer l'offre Pro et Google Play Billing | 0 | T01 | `t03-offre-pro` | +0.1.0 | à faire |
 | T04 | Retirer l'assistant IA, la voix, iOS et le site web | 0 | T01 | `t04-ia-ios-web` | +0.1.0 | à faire |
 | T05 | Réduire les permissions au strict nécessaire | 0 | T02, T04, D45 | `t05-permissions` | +0.1.0 | à faire |
@@ -71,26 +71,36 @@ S1 à S4 désignent les quatre semaines du MVP.
 ### T02 — Couper toutes les sorties de données
 
 - **But** : la règle R1. Aucune donnée ne quitte le téléphone.
-- **Livrable** : retrait du signalement d'erreur d'analyse (`pennywise.zynth.dev`), du relais et de l'accès des assistants IA (`relay/`, réglages associés), des webhooks, des taux de change en ligne (`feature:exchangerates`), du téléchargement du modèle d'IA et de la voix en ligne. Chaque retrait part du code, pas de `PRIVACY.md` : l'amont peut avoir d'autres appels réseau que ceux qu'il documente.
+- **Ticket** : [#3](https://github.com/auceps-dev-team/Doni/issues/3), avec la fiche et l'inventaire des sorties réseau mesuré le 07/12/2026 dans le code et dans les APK de `main`.
+- **Livrable** : chaque retrait part du code, pas de `PRIVACY.md`, car l'amont peut avoir d'autres appels réseau que ceux qu'il documente. L'inventaire a corrigé la première liste :
+  - retrait du signalement d'erreur d'analyse (`SmsReportUrlBuilder`), qui ouvre `pennywise.zynth.dev` avec le texte du message et l'expéditeur ;
+  - retrait du relais et de l'accès des assistants IA (`aiaccess/`, `relay/`, réglages associés) ;
+  - retrait des webhooks, avec l'exception `localhost` au trafic en clair, qui ne servait qu'à eux ; leurs tables restent déclarées (D62) ;
+  - retrait de l'appel aux taux de change en ligne (`open.er-api.com`) ; l'écran `feature:exchangerates` reste, car on y saisit ses propres taux ;
+  - retrait du lien vers le guide et de l'adresse imprimée sur les cartes de partage, qui mènent au site de l'amont.
+
+  Le téléchargement du modèle d'IA et la voix passent en T04, qui retire le chat qu'ils servent : les couper ici laisserait un chat sans modèle possible. La licence et le lien Pro restent à T03.
 - **Preuve de fin** :
-  1. aucune des adresses `zynth.dev`, `er-api.com` ni du stockage du modèle n'apparaît dans l'APK de release (recherche dans l'APK construit, pas dans les sources) ;
+  1. à chaque commit, un contrôle de la CI ne trouve ni `ai.pennywise.zynth.dev` ni `open.er-api.com` dans aucune entrée des deux APK de debug (standard et F-Droid). Son auto-test montre qu'il trouve une adresse cachée en UTF-8, en UTF-16LE ou dans une entrée compressée. Les APK de debug contiennent tout le code, sans réduction par R8, et la release n'ajoute ni dossier source ni dépendance (mesuré le 07/12/2026) : une adresse absente du debug l'est aussi de la release. `pennywise.zynth.dev` entre dans la liste quand T02 et T03 sont fusionnées toutes les deux ;
   2. une capture réseau sur un vrai téléphone avec un outil tiers (par exemple PCAPdroid), pendant une séance complète (capture, modification, budget, défis), ne montre aucune connexion de l'appli.
 
 ### T03 — Retirer l'offre Pro et Google Play Billing
 
 - **But** : la règle R6. Tout est débloqué pour tout le monde.
-- **Livrable** : retrait de la dépendance `billing-ktx`, des écrans de mise à niveau et des contrôles d'accès Pro. La variante F-Droid de l'amont débloque déjà tout : elle sert de modèle.
-- **Preuve de fin** : la permission `com.android.vending.BILLING`, qu'ajoute la bibliothèque de facturation, est absente du manifeste fusionné de release, et `billing` est absent de `./gradlew :app:dependencies`.
+- **Livrable** : retrait de la dépendance `billing-ktx`, des écrans de mise à niveau, des contrôles d'accès Pro, du serveur de licences (`billing/license/`, qui appelle `live.dodopayments.com`) et du lien vers la page Pro (`PRO_PAGE_URL`, sur `pennywise.zynth.dev`). La variante F-Droid de l'amont débloque déjà tout : elle sert de modèle.
+- **Preuve de fin** : la permission `com.android.vending.BILLING`, qu'ajoute la bibliothèque de facturation, est absente du manifeste fusionné de release ; `billing` est absent de `./gradlew :app:dependencies` ; le contrôle des APK de T02 interdit `live.dodopayments.com` et `test.dodopayments.com`, plus `pennywise.zynth.dev` si T02 est déjà fusionnée.
 
 ### T04 — Retirer l'assistant IA, la voix, iOS et le site web
 
 - **But** : réduire l'appli à son périmètre et alléger chaque fusion avec l'amont.
 - **Livrable** :
-  - retrait de LiteRT-LM et de l'écran de chat, de `ui/voice/`, de `iosApp/` et de `pennywise-web/` (le workflow `ios-tests.yml` est déjà retiré en T01) ;
+  - retrait de LiteRT-LM et de l'écran de chat, avec le téléchargement du modèle (`ModelDownloader`, `ResumableFetch`) ; la table des messages du chat reste déclarée (D62) ;
+  - retrait de `ui/voice/`, dont la reconnaissance passe, après consentement, par un service en ligne ;
+  - retrait de `iosApp/` et de `pennywise-web/` (le workflow `ios-tests.yml` est déjà retiré en T01), avec le code de relais du module `shared` (`SharedRelay*`), dont seule l'appli iOS se sert (mesuré le 07/12/2026) ;
   - retrait des scripts de ces fonctions et de la promotion de PennyWise : `scripts/content-mine/`, `scripts/chat-eval/`, `scripts/check_qwen_chat_template.py`, `scripts/sync-ios-bank-logos.py`, et leurs mentions dans `renovate.json` et `docs/debug-demo-data.md` ;
   - `scripts/generate_android_launcher_icons.sh` lit l'icône de `iosApp/` : il est adapté ou retiré, en accord avec T06 ;
   - `parser-core` garde ses sources iOS : le test `IosCompatibilityTest` y protège la portabilité des analyseurs, ce qui garde possible une contribution vers l'amont (D54).
-- **Preuve de fin** : `./init.sh` et la CI passent ; l'APK de release est plus léger (taille avant et après jointe).
+- **Preuve de fin** : `./init.sh` et la CI passent ; le contrôle des APK de T02 interdit le stockage du modèle (`pub-fcfb3ffddb184540a758a7fe68249908.r2.dev`, le nom complet, car `r2.dev` seul figure dans la liste des suffixes publics d'OkHttp) ; l'APK de release est plus léger (taille avant et après jointe).
 
 ### T05 — Réduire les permissions au strict nécessaire
 

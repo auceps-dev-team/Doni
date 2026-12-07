@@ -7,6 +7,17 @@ Chaque commit de Doni écrit ici son entrée avant d'être commité, et son mess
 
 Règles complètes : [CONTRIBUTING.md](CONTRIBUTING.md#la-version-et-le-journal). La CI vérifie que chaque commit touche ce fichier et que la version la plus récente ici est celle du build.
 
+## Note - 2026-12-07 - T02, plan corrigé par l'inventaire
+
+Branche `doc-t02-plan`, documentation seule : la version ne change pas. Le ticket [#3](https://github.com/auceps-dev-team/Doni/issues/3) porte la fiche de T02 et l'inventaire des sorties réseau, mesuré le 07/12/2026 dans le code et dans les APK de debug de `main`. L'inventaire corrige le plan, choix validés le même jour :
+
+- `docs/doni/taches.md` :
+  - T02 passe « en cours » et cible ce qui sort vraiment du téléphone : le signalement d'erreur d'analyse, le relais des assistants IA, les webhooks avec l'exception `localhost` au trafic en clair, l'appel aux taux de change en ligne, et les liens vers le site de l'amont (guide, carte de partage).
+  - Le téléchargement du modèle et la voix passent en T04, qui retire le chat qu'ils servent ; le serveur de licences et le lien Pro vont à T03. Le code de relais de `shared`, dont seule l'appli iOS se sert, part avec elle en T04.
+  - La preuve 1 devient un contrôle de la CI sur les deux APK de debug, à chaque commit. Chaque tâche y interdit ses propres adresses, sous leur nom d'hôte complet, car `r2.dev` seul figure dans la liste des suffixes publics d'OkHttp.
+- `docs/doni/perimetre.md` : l'écran `feature:exchangerates` reste, car on y saisit ses propres taux ; seul l'appel à `open.er-api.com` part.
+- `docs/doni/decisions.md` : D62, le schéma de la base reste celui de l'amont ; une fonction retirée laisse ses tables déclarées, sans migration.
+
 ## Note - 2026-12-07 - T01 terminée
 
 Branche `doc-t01-statut`, documentation seule : la version ne change pas. Dans `docs/doni/taches.md`, T01 passe à « fait » et reçoit son bilan mesuré : la demande de fusion #1, le commit de fusion `cd8fd8c8` entièrement vert et taggé `v1.0.0`, les preuves de fin obtenues, et deux réserves écrites telles quelles. Le commit d'amorçage n'a pas eu une CI entièrement verte (graphe des dépendances désactivé, puis activé ; Coverage coupé à 20 minutes, corrigé par `b499671d`). Detekt échoue en silence sur le code hérité de l'amont, ce que T07 doit traiter.
