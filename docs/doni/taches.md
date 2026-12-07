@@ -17,7 +17,7 @@
 
 | ID | Tâche | Phase | Dépend de | Branche | Incrément | Statut |
 |---|---|---|---|---|---|---|
-| T01 | Importer PennyWise comme base du dépôt | 0 | D43, D44 | `t01-import-pennywise` | 1.0.0, la version de départ | en cours |
+| T01 | Importer PennyWise comme base du dépôt | 0 | D43, D44 | `t01-import-pennywise` | 1.0.0, la version de départ | fait le 07/12/2026, avec deux réserves (voir T01) |
 | T02 | Couper toutes les sorties de données | 0 | T01 | `t02-sorties-donnees` | +0.1.0 | à faire |
 | T03 | Retirer l'offre Pro et Google Play Billing | 0 | T01 | `t03-offre-pro` | +0.1.0 | à faire |
 | T04 | Retirer l'assistant IA, la voix, iOS et le site web | 0 | T01 | `t04-ia-ios-web` | +0.1.0 | à faire |
@@ -63,6 +63,10 @@ S1 à S4 désignent les quatre semaines du MVP.
   2. `git merge-base --is-ancestor 6b3a1d0 main` réussit ;
   3. GitHub reconnaît lui-même la licence AGPL-3.0 du dépôt ;
   4. la protection de `main`, lue par l'API de GitHub, exige bien les vérifications prévues.
+- **Bilan, mesuré le 07/12/2026** : fusionnée par la [demande #1](https://github.com/auceps-dev-team/Doni/pull/1), dont la description donne le lien vers la CI de chaque commit. Commit de fusion `cd8fd8c8`, entièrement vert, taggé `v1.0.0`.
+  - Preuves 2 à 4 obtenues : `merge-base` renvoie 0 ; GitHub détecte « GNU Affero General Public License v3.0 » ; la protection exige `Check`, `Doni Checks`, `Upgrade Test (API 26)` et `Dependency Review (non-Gradle)`, une branche à jour, s'applique aussi à l'administrateur, et seule la fusion par commit de fusion est permise.
+  - Réserve 1, preuve 1 : le commit d'amorçage n'a pas été entièrement vert. `Dependency Graph` a échoué, car la fonction était désactivée sur le dépôt ; elle a été activée depuis. `Coverage (advisory)` a été coupé à 20 minutes par manque de mémoire, corrigé par `b499671d`. Les commits suivants sont verts.
+  - Réserve 2 : sur chaque commit, Detekt échoue en silence (2491 points pondérés hors baseline, hérités de l'amont), derrière un job vert. À traiter par T07.
 
 ### T02 — Couper toutes les sorties de données
 
