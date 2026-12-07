@@ -85,7 +85,31 @@ test_check_pending_tests() {
   expect fail "check-pending-tests: git error is not a pass" bash "$DIR/check-pending-tests.sh" "$TMP/not-a-repo"
 }
 
+test_check_version() {
+  local repo="$TMP/version"
+  local build="$repo/app/build.gradle.kts" log="$repo/CHANGELOG.md"
+  mkdir -p "$repo/app"
+
+  printf 'val doniVersion = "1.2.3"\n' >"$build"
+  printf '# Log\n\n## Note - 2026-12-08 - Docs\n\n## [1.2.3] - 2026-12-07\n\n## [1.2.2] - 2026-12-01\n' >"$log"
+  expect pass "check-version: same version, a note above it" bash "$DIR/check-version.sh" "$repo"
+
+  printf 'val doniVersion = "1.2.4"\n' >"$build"
+  expect fail "check-version: build ahead of CHANGELOG.md" bash "$DIR/check-version.sh" "$repo"
+
+  printf 'val doniVersion = "1.2.2"\n' >"$build"
+  expect fail "check-version: build matching an older entry" bash "$DIR/check-version.sh" "$repo"
+
+  printf 'versionName = "1.2.3"\n' >"$build"
+  expect fail "check-version: no doniVersion in the build" bash "$DIR/check-version.sh" "$repo"
+
+  printf 'val doniVersion = "1.2.3"\n' >"$build"
+  printf '# Log\n\n## Note - 2026-12-08 - Docs\n' >"$log"
+  expect fail "check-version: no version in CHANGELOG.md" bash "$DIR/check-version.sh" "$repo"
+}
+
 test_check_changelog
 test_check_pending_tests
+test_check_version
 
 exit "$FAILED"

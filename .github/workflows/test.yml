@@ -252,29 +252,15 @@ jobs:
         persist-credentials: false
 
     # warning and above: real bugs. info/style notes (quoting tags, grouped
-    # redirects) aren't worth churning scripts/release.sh for.
+    # redirects) aren't worth churning the existing scripts for.
     - name: ShellCheck
       run: git ls-files -z '*.sh' | xargs -0 -r pipx run --spec shellcheck-py==0.11.0.1 shellcheck --severity=warning
 
-  # Branch protection should require this job instead of each job above.
-  # Upgrade Test (API 26) stays a separate, path-filtered workflow: it runs only
-  # on schema/database PRs, so it can't be required — check it on those PRs.
-  release-guard:
-    name: Release Guard Test
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-
-    steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
-
-    - name: Test release.sh's branch and tree guard
-      run: bash scripts/test-release-guard.sh
-
+  # Branch protection requires this job instead of each job above. Doni runs the
+  # Upgrade Test (API 26) workflow on every commit too, and requires it as well.
   check:
     name: Check
-    needs: [parser-tests, app-compile, app-unit-tests, android-lint, format-check, release-guard, workflow-lint, shellcheck]
+    needs: [parser-tests, app-compile, app-unit-tests, android-lint, format-check, workflow-lint, shellcheck]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 1

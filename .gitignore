@@ -85,7 +85,7 @@ release.properties
 parser-core/bin/*
 
 .antigravitycli/*
-# Local Play service-account key (used by scripts/upload-play.sh)
+# Google Play service-account key: stays on the machine, never committed
 play-store-key.json
 *play-store*.json
 
@@ -102,10 +102,6 @@ aso-screenshots/
 !.agents/skills/parser-author/
 !.agents/skills/parser-triage/
 skills-lock.json
-
-# Release-notes generator (Claude Agent SDK) deps — package-lock.json is
-# committed for reproducible installs; only the installed modules are ignored.
-scripts/release-notes/node_modules/
 
 # Codegraph index
 .codegraph/
