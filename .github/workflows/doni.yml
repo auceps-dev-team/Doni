@@ -2,7 +2,8 @@ name: Doni Checks
 
 # The rules of Doni's own workflow, made verifiable (CONTRIBUTING.md, section 4):
 # every commit carries its CHANGELOG.md note, no pending test leaves a -tests
-# branch, and each check is first shown to fail on bad input.
+# branch, the build and CHANGELOG.md name the same version, and each check is
+# first shown to fail on bad input.
 on:
   push:
     branches: [ '**' ]
@@ -37,3 +38,6 @@ jobs:
     - name: No pending test outside a -tests branch
       if: ${{ !endsWith(github.head_ref || github.ref_name, '-tests') }}
       run: bash scripts/doni/check-pending-tests.sh
+
+    - name: Same version in app/build.gradle.kts and CHANGELOG.md
+      run: bash scripts/doni/check-version.sh

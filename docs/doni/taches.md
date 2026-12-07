@@ -1,0 +1,217 @@
+# Tâches
+
+> Mis à jour le 7 décembre 2026. Pour travailler sur une tâche, suivez la marche à suivre de [CONTRIBUTING.md](../../CONTRIBUTING.md#4-la-marche-à-suivre) : ticket, fiche, branche, demande de fusion, preuve.
+> Statuts : **à faire**, **en cours**, **fait**, **bloqué** (avec la raison).
+> Branche : chaque tâche travaille sur `tNN-nom-tests` (les tests, écrits d'abord) puis sur `tNN-nom` (le code) ; la colonne donne `tNN-nom`.
+> Incrément : celui que la tâche ajoute à la version, selon la règle de [CONTRIBUTING.md](../../CONTRIBUTING.md#la-version-et-le-journal). Il est prévu ici et confirmé par la fiche de la tâche ; la version exacte dépend de l'ordre des fusions.
+
+## Vue d'ensemble
+
+| Phase | Quand | But |
+|---|---|---|
+| 0. Socle et préparation du test | Décembre 2026 à février 2027 | Un fork propre, sans fuite de données ni marque PennyWise, et les formats réels des opérateurs |
+| 1. MVP | Quatre semaines après la décision de lancement (prévu en avril 2027) | Une appli installée par 20 jeunes pilotes |
+| 2. Après le MVP | Pas encore planifié | Voir [perimetre.md](perimetre.md), §3 |
+
+Écart avec le plan du 5 décembre 2026 : la semaine 1 du MVP prévoyait « fork et renommage ». Le relevé de l'amont (perimetre.md, §5) montre qu'il faut d'abord retirer sept fonctions, au moins quatre permissions (trois autres si plus rien ne s'en sert) et la marque. Ce travail passe en phase 0, avant le test, sans quoi le MVP ne tient pas en quatre semaines. Ce choix est validé (D49).
+
+| ID | Tâche | Phase | Dépend de | Branche | Incrément | Statut |
+|---|---|---|---|---|---|---|
+| T01 | Importer PennyWise comme base du dépôt | 0 | D43, D44 | `t01-import-pennywise` | 1.0.0, la version de départ | en cours |
+| T02 | Couper toutes les sorties de données | 0 | T01 | `t02-sorties-donnees` | +0.1.0 | à faire |
+| T03 | Retirer l'offre Pro et Google Play Billing | 0 | T01 | `t03-offre-pro` | +0.1.0 | à faire |
+| T04 | Retirer l'assistant IA, la voix, iOS et le site web | 0 | T01 | `t04-ia-ios-web` | +0.1.0 | à faire |
+| T05 | Réduire les permissions au strict nécessaire | 0 | T02, T04, D45 | `t05-permissions` | +0.1.0 | à faire |
+| T06 | Donner à l'appli l'identité de Doni | 0 | T01, D46, D47 (domaine à fournir), D55 | `t06-identite` | +0.1.0 | à faire |
+| T07 | Poser les garde-fous automatiques | 0 | T01 | `t07-garde-fous` | +0.0.1 | à faire |
+| T08 | Construire le collecteur des volontaires | 0 | D50, avis juridique | `t08-collecteur` | +0.1.0 | à faire |
+| T09 | Relever les formats des quatre opérateurs | 0 | T08 | `t09-formats` | aucun (documentation) | à faire |
+| T10 | Français et franc CFA | 1 · S1 | T06 | `t10-francais-xof` | +0.1.0 | à faire |
+| T11 | Thème Doni, clair et sombre | 1 · S1 | T06 | `t11-theme` | +0.1.0 | à faire |
+| T12 | Analyseur Orange Money CI | 1 · S2 | T09, D48 | `t12-orange-money` | +0.1.0 | à faire |
+| T13 | Analyseur MTN MoMo CI | 1 · S2 | T09, D48 | `t13-mtn-momo` | +0.1.0 | à faire |
+| T14 | Analyseur Wave CI | 1 · S2 | T09, D48 | `t14-wave` | +0.1.0 | à faire |
+| T15 | Analyseur Moov Money CI | 1 · S2 | T09, D48 | `t15-moov-money` | +0.1.0 | à faire |
+| T16 | Ligne de transaction modifiable | 1 · S2 | T10 | `t16-ligne-modifiable` | +0.1.0 | à faire |
+| T17 | Plafonds par jour et par mois | 1 · S3 | T10 | `t17-plafonds` | +0.1.0 | à faire |
+| T18 | Budget proposé selon l'historique | 1 · S3 | T17 | `t18-budget-propose` | +0.1.0 | à faire |
+| T19 | Météo du budget | 1 · S3 | T11, T17, D51, D52 (seuils à fixer) | `t19-meteo` | +0.1.0 | à faire |
+| T20 | Écran d'explication et fiabilité de la capture | 1 · S3 | T11 | `t20-explication-capture` | +0.1.0 | à faire |
+| T21 | Saisie rapide du cash | 1 · S3 | T16 | `t21-saisie-cash` | +0.1.0 | à faire |
+| T22 | Premiers défis d'épargne | 1 · S4 | T17 | `t22-defis` | +0.1.0 | à faire |
+| T23 | Publication sur Google Play et pilote à 20 jeunes | 1 · S4 | Toutes les tâches de la phase 1 | `t23-publication` | +0.1.0 | à faire |
+
+S1 à S4 désignent les quatre semaines du MVP.
+
+---
+
+## Phase 0 — Socle et préparation du test
+
+### T01 — Importer PennyWise comme base du dépôt
+
+- **But** : faire de ce dépôt un fork en règle, qui garde l'historique de l'amont pour pouvoir en fusionner les corrections.
+- **Livrable** :
+  - `main` part de la dernière version publiée de PennyWise (v2.28.0, commit `6b3a1d0`, au 7 décembre 2026), avec la remote `upstream`, dont les tags sont rangés sous `upstream/` (CONTRIBUTING.md, §5) ;
+  - la CI sur chaque commit de chaque branche, sans annulation. Les workflows qui ne peuvent pas passer ici sont retirés : `ios-tests.yml` attend un runner `xcode-27` que le dépôt n'a pas, `crowdin.yml` des secrets absents. Ce commit d'amorçage est poussé directement sur `main`, avant sa protection : c'est l'unique exception à la demande de fusion (choisie le 07/12/2026), pour que le premier commit de Doni soit vérifié par la CI de Doni et non par les workflows de l'amont ;
+  - les contrôles de Doni (`doni.yml`, `scripts/doni/`) : note dans le journal, aucun test en attente hors d'une branche `-tests`, même version dans le build et le journal, chacun montré en échec sur une mauvaise entrée ;
+  - la version 1.0.0 (`doniVersion`, dont `versionCode` se déduit) et `CHANGELOG.md` ;
+  - le retrait de la chaîne de publication de l'amont, qui fixait la version autrement (D57) ;
+  - les documents de Doni (ce guide remplace le `CONTRIBUTING.md` de l'amont), un préambule Doni en tête d'`AGENTS.md` et une mention de modification datée en tête du README (AGPL § 5) ;
+  - la protection de `main` : demande de fusion obligatoire, CI verte et branche à jour exigées, fusion par commit de fusion seulement.
+- **Preuve de fin** :
+  1. la CI est entièrement verte sur chaque commit poussé, amorçage compris, et sur la demande de fusion (liens) ;
+  2. `git merge-base --is-ancestor 6b3a1d0 main` réussit ;
+  3. GitHub reconnaît lui-même la licence AGPL-3.0 du dépôt ;
+  4. la protection de `main`, lue par l'API de GitHub, exige bien les vérifications prévues.
+
+### T02 — Couper toutes les sorties de données
+
+- **But** : la règle R1. Aucune donnée ne quitte le téléphone.
+- **Livrable** : retrait du signalement d'erreur d'analyse (`pennywise.zynth.dev`), du relais et de l'accès des assistants IA (`relay/`, réglages associés), des webhooks, des taux de change en ligne (`feature:exchangerates`), du téléchargement du modèle d'IA et de la voix en ligne. Chaque retrait part du code, pas de `PRIVACY.md` : l'amont peut avoir d'autres appels réseau que ceux qu'il documente.
+- **Preuve de fin** :
+  1. aucune des adresses `zynth.dev`, `er-api.com` ni du stockage du modèle n'apparaît dans l'APK de release (recherche dans l'APK construit, pas dans les sources) ;
+  2. une capture réseau sur un vrai téléphone avec un outil tiers (par exemple PCAPdroid), pendant une séance complète (capture, modification, budget, défis), ne montre aucune connexion de l'appli.
+
+### T03 — Retirer l'offre Pro et Google Play Billing
+
+- **But** : la règle R6. Tout est débloqué pour tout le monde.
+- **Livrable** : retrait de la dépendance `billing-ktx`, des écrans de mise à niveau et des contrôles d'accès Pro. La variante F-Droid de l'amont débloque déjà tout : elle sert de modèle.
+- **Preuve de fin** : la permission `com.android.vending.BILLING`, qu'ajoute la bibliothèque de facturation, est absente du manifeste fusionné de release, et `billing` est absent de `./gradlew :app:dependencies`.
+
+### T04 — Retirer l'assistant IA, la voix, iOS et le site web
+
+- **But** : réduire l'appli à son périmètre et alléger chaque fusion avec l'amont.
+- **Livrable** :
+  - retrait de LiteRT-LM et de l'écran de chat, de `ui/voice/`, de `iosApp/` et de `pennywise-web/` (le workflow `ios-tests.yml` est déjà retiré en T01) ;
+  - retrait des scripts de ces fonctions et de la promotion de PennyWise : `scripts/content-mine/`, `scripts/chat-eval/`, `scripts/check_qwen_chat_template.py`, `scripts/sync-ios-bank-logos.py`, et leurs mentions dans `renovate.json` et `docs/debug-demo-data.md` ;
+  - `scripts/generate_android_launcher_icons.sh` lit l'icône de `iosApp/` : il est adapté ou retiré, en accord avec T06 ;
+  - `parser-core` garde ses sources iOS : le test `IosCompatibilityTest` y protège la portabilité des analyseurs, ce qui garde possible une contribution vers l'amont (D54).
+- **Preuve de fin** : `./init.sh` et la CI passent ; l'APK de release est plus léger (taille avant et après jointe).
+
+### T05 — Réduire les permissions au strict nécessaire
+
+- **But** : la règle R2, et la plus petite surface possible à expliquer à Google Play et aux utilisateurs.
+- **Livrable** : retrait de `READ_SMS`, `RECEIVE_SMS`, `READ_CONTACTS` et `RECORD_AUDIO`, ainsi que de `INTERNET`, `CHANGE_NETWORK_STATE` et `FOREGROUND_SERVICE_CONNECTED_DEVICE` si plus rien ne s'en sert (D45). La liste finale est écrite dans le fichier de référence des garde-fous (T07).
+- **Preuve de fin** : la sortie de `aapt dump permissions` (outil du SDK Android) sur l'APK de release correspond exactement à la liste de référence.
+
+### T06 — Donner à l'appli l'identité de Doni
+
+- **But** : respecter le `TRADEMARKS.md` de l'amont et préparer toute version installée par des tiers.
+- **Livrable** :
+  - `applicationId` définitif (D47 : impossible à changer après la publication sur Google Play) et nom « Doni » ;
+  - icône provisoire tirée des illustrations de démonstration (D31) ;
+  - textes visibles débarrassés de « PennyWise », sauf la mention « dérivé de PennyWise AI » dans l'écran « À propos » ;
+  - réécriture pour Doni de `README.md` (qui garde d'ici là le texte de PennyWise, sous la mention de modification de T01), `PRIVACY.md`, `SECURITY.md` et `AGENTS.md`, et d'un `TRADEMARKS.md` propre à Doni (D55) ;
+  - retrait de `fastlane/` (la fiche Play de PennyWise), de `funding.json`, de `.github/FUNDING.yml`, de `crowdin.yml` et de `crowdin/` (le workflow Crowdin est déjà retiré en T01) ;
+  - adaptation à Doni des modèles de tickets et de demande de fusion de l'amont, en y intégrant la fiche de CONTRIBUTING.md ;
+  - activation du signalement privé de vulnérabilités sur GitHub.
+- **Preuve de fin** : `apkanalyzer` (outil du SDK Android) sur l'APK de release ne trouve « PennyWise » que dans la mention d'attribution, et une personne extérieure à l'équipe parcourt l'appli sans y voir l'ancienne marque.
+
+### T07 — Poser les garde-fous automatiques
+
+- **But** : qu'une règle non négociable ne dépende pas de la vigilance d'un relecteur, ni de celle de l'amont à chaque synchronisation.
+- **Livrable**, dans la CI, à chaque demande de fusion :
+  1. le manifeste fusionné de release ne contient que les permissions de la liste de référence ;
+  2. aucune dépendance interdite : facturation, Firebase, analytics, rapport de plantage, publicité ;
+  3. aucune adresse réseau dans le code en dehors d'une courte liste autorisée ;
+  4. aucun numéro de téléphone ivoirien ni adresse e-mail dans les tests, hormis les valeurs fictives communes (créées ici, utilisées par toutes les tâches suivantes) ;
+  5. Detekt devient bloquant (D56) : il passe dans le job `Check` de `test.yml`, et `config/detekt/baseline.xml` garde les écarts de l'amont, pour que seuls les nouveaux échouent. Les seuils des règles de taille et de complexité (fichier, classe, fonction) sont relus et écrits dans `config/detekt/detekt.yml`. Mesuré le 07/12/2026 : Detekt échoue déjà sur le code de l'amont, avec 2491 points pondérés hors de la baseline (2505 et 2506 chez l'amont), et le job reste vert parce que son étape est en `continue-on-error`. La baseline est donc à refaire avant de le rendre bloquant ;
+  6. chaque workflow de la CI se déclenche sur chaque push de chaque branche, sans annulation : une synchronisation avec l'amont ne doit pas rétablir ses filtres sans que la CI le remarque.
+- **Preuve de fin** : chaque garde-fou a un test qui le fait échouer sur une entrée volontairement fautive. Une demande de fusion d'essai qui ajoute `READ_CONTACTS` est bloquée par la CI (lien vers l'exécution en échec).
+
+### T08 — Construire le collecteur des volontaires
+
+- **But** : obtenir de vrais messages des quatre opérateurs pendant le test de demande, sans mettre en danger les volontaires.
+- **Livrable** : une petite appli autonome dans `tools/collecteur/`, indépendante du fork (D50).
+  - Sa seule permission est l'accès aux notifications : ni `INTERNET`, ni SMS.
+  - Elle n'enregistre que les notifications des applis que le volontaire coche (appli de l'opérateur, appli de messagerie).
+  - Les chiffres sont remplacés au hasard sur le téléphone, en gardant la longueur et les séparateurs.
+  - Le volontaire relit chaque message et peut en supprimer avant un export qu'il déclenche lui-même.
+- **Préalable** : formulaire de consentement et avis du juriste sur le traitement de ces données (loi ivoirienne n° 2013-450, ARTCI).
+- **Preuve de fin** : `aapt dump permissions` ne montre que l'accès aux notifications. Une personne autre que l'auteur relit trois exports et n'y trouve aucune donnée personnelle non masquée. Un volontaire fait la collecte seul sur son téléphone.
+
+### T09 — Relever les formats des quatre opérateurs
+
+- **But** : répondre aux hypothèses de [perimetre.md](perimetre.md), §6, avant d'écrire une ligne d'analyseur.
+- **Livrable** : `docs/doni/formats-operateurs.md`. Pour chaque opérateur : la voie (notification de l'appli ou SMS), le paquet Android et l'expéditeur, une forme réécrite avec des valeurs fictives par type d'opération (paiement marchand, transfert envoyé, reçu, dépôt, retrait, facture, crédit téléphonique, frais, échec), le format des montants, le comportement avec deux SIM, la date du relevé et la version de l'appli. Les messages réels restent hors du dépôt.
+- **Preuve de fin** : chaque forme décrite repose sur au moins deux messages réels venant d'au moins deux volontaires, comptés dans l'espace privé. Les cas non observés sont écrits comme tels (« non observé sur N opérations »), et non comme inexistants.
+
+---
+
+## Phase 1 — MVP
+
+### T10 — Français et franc CFA
+
+- **Livrable** : français par défaut ; `XOF` comme devise par défaut, affiché sans décimales (« 2 500 F ») ; respect des Hard Constraints 1 et 2 de l'amont (un montant porte toujours sa devise ; on n'additionne jamais deux devises).
+- **Preuve de fin** : tests de `CurrencyFormatter` pour `XOF`, avec 0, 500, 1 000 000 et des montants négatifs. Trois jeunes pilotes lisent les montants à voix haute sans hésiter.
+
+### T11 — Thème Doni, clair et sombre
+
+- **Livrable** : adaptation de `core:designsystem` aux valeurs de [perimetre.md](perimetre.md), §7 : fond crème unique, aucun dégradé, Anton et Rubik avec leur licence OFL, pastels de section, état appuyé avec décalage, mode sombre.
+- **Preuve de fin** : contraste vérifié avec un outil tiers (niveau WCAG AA) pour chaque couple texte et fond, en clair comme en sombre, avec les résultats joints.
+
+### T12 à T15 — Un analyseur par opérateur
+
+Une tâche par opérateur : **T12** Orange Money CI, **T13** MTN MoMo CI, **T14** Wave CI, **T15** Moov Money CI. Elles suivent toutes la même méthode.
+
+- **Livrable** :
+  - un analyseur dans `parser-core/src/main/kotlin/com/pennywiseai/parser/core/bank/` qui étend `BankParser`, enregistré dans `BankParserFactory` à la bonne place dans l'ordre (cet ordre fait partie de la correction : voir `docs/adding-bank-parsers.md`) ;
+  - le paquet de l'appli et son alias ajoutés dans `BankNotificationConfig`, avec leur test ;
+  - des tests `ParserTestUtils` écrits à partir des formes de T09, un cas par type d'opération ;
+  - **des cas qui ne doivent créer aucune transaction** : opération échouée, code de confirmation, message promotionnel qui contient un montant (« gagnez 5 000 F »), rappel de solde. Un analyseur qui crée une dépense à partir d'un échec réussit en silence : c'est le défaut qu'aucun utilisateur ne signalera ;
+  - pour **T12** : vérifier que `OrangeMoneyJordanParser` et le nouvel analyseur ne se prennent jamais les messages l'un de l'autre ;
+  - la documentation des banques prises en charge régénérée par `./scripts/update-supported-banks.sh`.
+- **Preuve de fin** : les tests passent. Sur le téléphone d'un volontaire, une série d'opérations réelles consécutives est captée sans saisie, et c'est le volontaire qui compte, pas l'auteur. Le seuil de réussite est fixé avant le pilote.
+
+### T16 — Ligne de transaction modifiable
+
+- **Livrable** : commencer par relever ce que l'écran de modification de l'amont permet déjà (mesure jointe au ticket). Ajouter ensuite ce qui manque parmi marchand, produits achetés, lieu, montant et catégorie. Le lieu est un texte saisi à la main, sans permission de localisation.
+- **Attention** : de nouveaux champs veulent dire une migration Room. Hard Constraint 3 de l'amont : chaque champ sauvegardé a une valeur par défaut. Hard Constraint 8 : la migration est jouée sur l'émulateur Android 8.
+- **Preuve de fin** : test de migration sur API 26, et aller-retour sauvegarde puis restauration avec les nouveaux champs.
+
+### T17 — Plafonds par jour et par mois
+
+- **Livrable** : partir des budgets avec allocation par jour de l'amont. Plafond du jour et du mois, alerte locale à 80 % puis à 100 %.
+- **Preuve de fin** : tests des cas limites : exactement 80 %, plafond à zéro, passage de minuit (fuseau `Africa/Abidjan`), dépense modifiée après coup, mois de 28 et de 31 jours. Alerte vue sur un vrai téléphone.
+
+### T18 — Budget proposé selon l'historique
+
+- **Livrable** : une règle simple, qu'on peut expliquer à l'utilisateur en une phrase, écrite dans le ticket avant de coder. Pas d'apprentissage automatique. On ne propose rien tant que l'historique est trop court.
+- **Preuve de fin** : tests sur des historiques fictifs (régulier, irrégulier, presque vide). Les pilotes jugent la proposition raisonnable ou non ; leur réponse est notée.
+
+### T19 — Météo du budget
+
+- **Livrable** : les 6 états de [perimetre.md](perimetre.md), §7, calculés à partir des plafonds, avec les illustrations de démonstration (D51) remplaçables par celles du graphiste. L'état est aussi écrit en toutes lettres. Doni n'apparaît qu'aux grands moments (D28).
+- **Préalable** : les seuils de « grand soleil » et la définition de « dépense inhabituelle » (D52).
+- **Preuve de fin** : tests de chaque passage d'un état à l'autre. Test de compréhension auprès de jeunes de 18 à 30 ans, sans explication : au moins 8 sur 10 comprennent que la pluie veut dire « plafond dépassé ».
+
+### T20 — Écran d'explication et fiabilité de la capture
+
+- **Livrable** :
+  - l'écran d'explication avant l'accès aux notifications, avec le message de confiance : « Rien ne quitte ton téléphone. Pas de prêt. Pas d'accès à tes contacts. » ;
+  - un guide de réglage contre les fermetures en arrière-plan, par marque (Tecno, Infinix, Samsung, Xiaomi), en s'appuyant sur une source tierce comme dontkillmyapp.com ;
+  - une alerte quand l'écoute des notifications s'est arrêtée.
+- **Preuve de fin** : alerte déclenchée sur un vrai Tecno ou Infinix après un arrêt forcé. L'écran d'explication est accepté par l'examen de Google Play (T23).
+
+### T21 — Saisie rapide du cash
+
+- **Livrable** : noter une dépense en espèces en deux gestes depuis l'accueil.
+- **Preuve de fin** : cinq pilotes y arrivent sans aide, et le temps est noté.
+
+### T22 — Premiers défis d'épargne
+
+- **Livrable** : dix défis écrits par l'équipe, dès 500 F, suivis sur le téléphone. Ni récompense en argent dans le MVP, ni crédit. Le format des défis est un fichier de contenu, pour accueillir plus tard ceux des partenaires.
+- **Preuve de fin** : des pilotes terminent au moins un défi et le déclarent eux-mêmes (rien n'est suivi à distance).
+
+### T23 — Publication sur Google Play et pilote à 20 jeunes
+
+- **Livrable** :
+  - la politique de confidentialité de Doni, avec la liste exacte des permissions ;
+  - le formulaire « sécurité des données », cohérent avec le manifeste ;
+  - la déclaration des fonctions financières ;
+  - la fiche Play en français ;
+  - la signature par Play App Signing : la clé d'envoi reste hors du dépôt (le `.gitignore` refuse déjà `play-store-key.json`), et sa garde est écrite ;
+  - l'envoi vers Google Play, à construire : celui de l'amont (`scripts/upload-play.sh`) est retiré en T01 avec sa chaîne de publication ;
+  - une piste de test fermé ouverte à 20 jeunes pilotes.
+- **Préalable** : vérifier les exigences de test fermé selon le type de compte développeur ([perimetre.md](perimetre.md), §8).
+- **Preuve de fin** : l'appli est acceptée par l'examen de Google Play, et 20 pilotes l'ont installée.

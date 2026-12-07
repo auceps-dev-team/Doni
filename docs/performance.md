@@ -2,8 +2,8 @@
 
 `:baselineprofile` holds a profile generator and Macrobenchmarks for cold start to
 Home, switching Transactions to All Time, scrolling it, and searching the All Time ledger. Nothing
-here runs during a normal build: `assembleDebug`, `./init.sh` and `scripts/release.sh`
-never touch the module or a device.
+here runs during a normal build: `assembleDebug` and `./init.sh` never touch the module
+or a device.
 
 **An app profile is committed** in `app/src/main/generated/baselineProfiles/`, generated
 and measured on a Galaxy S23 (see [Last measurement](#last-measurement)). Release APKs ship

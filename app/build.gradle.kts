@@ -17,6 +17,20 @@ val localProperties = Properties().apply {
     localPropertiesFile.takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
 
+// Doni's version, the only one to edit: the commit that makes a change bumps it and
+// writes the matching CHANGELOG.md entry (CONTRIBUTING.md, section 4).
+val doniVersion = "1.0.0"
+
+// Derived, never edited: 1.2.3 -> 1_002_003, so it can never disagree with doniVersion.
+// It grows with every version: Android refuses to install a lower versionCode over a
+// higher one, and Play refuses one already used (read on 07/12/2026 in
+// https://developer.android.com/studio/publish/versioning).
+val doniVersionCode: Int = run {
+    val (major, minor, patch) = doniVersion.split(".").map(String::toInt)
+    require(minor < 1000 && patch < 1000) { "A version part above 999 breaks versionCode: $doniVersion" }
+    major * 1_000_000 + minor * 1_000 + patch
+}
+
 android {
     namespace = "com.pennywiseai.tracker"
     compileSdk = 37
@@ -30,8 +44,8 @@ android {
         applicationId = "com.pennywiseai.tracker"
         minSdk = 26
         targetSdk = 36
-        versionCode = 112
-        versionName = "2.28.0"
+        versionCode = doniVersionCode
+        versionName = doniVersion
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

@@ -1,4 +1,7 @@
 <a name="top"></a>
+
+> **Ce dépôt est Doni, pas PennyWise.** Doni est dérivé de [PennyWise AI](https://github.com/sarim2000/pennywiseai-tracker) (AGPL-3.0) et le modifie depuis le 7 décembre 2026. Il n'est ni affilié à PennyWise ni approuvé par son auteur. Tout ce qui suit est le texte d'origine de PennyWise : il décrit PennyWise, pas Doni, et sera remplacé par la tâche T06. Pour Doni, lisez [CONTRIBUTING.md](CONTRIBUTING.md) et [docs/doni/](docs/doni/).
+
 [![PennyWise: no typing, your bank SMS does it](banner.png)](https://github.com/sarim2000/pennywiseai-tracker)
 
 [![GitHub release](https://img.shields.io/github/v/release/sarim2000/pennywiseai-tracker)](https://github.com/sarim2000/pennywiseai-tracker/releases)

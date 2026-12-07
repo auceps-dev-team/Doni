@@ -1,5 +1,11 @@
 # PennyWise — Agent Guide
 
+> **This repository is Doni**, a fork of PennyWise AI under AGPL-3.0. Doni's own
+> rules come first: `CONTRIBUTING.md` (workflow, branches, versioning, CI) and
+> `docs/doni/` (scope, tasks, decisions). Where they disagree with this guide,
+> they win. The PennyWise features below are being removed task by task
+> (`docs/doni/taches.md`); this guide is rewritten for Doni in T06.
+
 PennyWise is a privacy-first, AI-powered expense tracker that extracts
 transactions from bank SMS **entirely on-device**. The primary app is Android
 (Jetpack Compose + Material 3); the repo also contains a Kotlin Multiplatform
@@ -38,8 +44,11 @@ complaint.
    `docs/backup-format.md` or the **backup-maintainer** skill before touching
    entities or `data/backup/`.
 4. **Never put PII in code, comments, tests, or anywhere.**
-5. **Never hand-edit the version or changelogs.** `scripts/release.sh` owns
-   `versionCode` / `versionName` and `fastlane/.../changelogs/*` (see Releasing).
+5. **The version moves with the change, in the same commit.** `doniVersion` in
+   `app/build.gradle.kts` is the only version to edit (`versionCode` derives
+   from it): +0.1.0 for a feature or a major change, +0.0.1 for a minor code
+   change, none for docs and comments. Every commit writes its `CHANGELOG.md`
+   entry first; `doni.yml` fails otherwise (see Releasing).
 6. **Parser tests use the shared `ParserTestUtils` helpers** — see
    `docs/parser-test-standards.md`.
 7. **New bank parsers** extend the correct base class (`BaseIndianBankParser` /
@@ -92,8 +101,8 @@ replaces `.git/hooks`, so move any existing hooks there first).
   color roles, 8dp grid, Material 3 type scale. All screens use
   `PennyWiseScaffold` for consistent system-bar / TopAppBar handling. Always
   check both light and dark themes.
-- **Versioning:** SemVer (MAJOR breaking / MINOR features / PATCH fixes). The
-  live version is in `app/build.gradle.kts`.
+- **Versioning:** Doni's rule (Hard Constraint 5), from 1.0.0. The live version
+  is `doniVersion` in `app/build.gradle.kts`.
 
 ## Topic Docs — read when the task touches the area
 | Area | Doc | Read when |
@@ -123,14 +132,8 @@ fresh `[BANK]` issue) · `emulator-verify` (on-device check).
   titles in the style of the history, e.g. `fix(parser): …`, `feat(backup): …`.
 
 ## Releasing
-For a routine release: merge the PRs, then — from an up-to-date `main` with a
-clean tree — run `./scripts/release.sh patch|minor|major --yes` (preview first
-with `--dry-run`). It commits/tags the current branch and pushes `main`, so it
-refuses to run off `main`, from a dirty or stale tree, or before the Tests
-workflow has passed on that commit.
-`scripts/release.sh` is the single source of truth — it bumps the version,
-generates changelogs + release notes, builds the APKs (standard flavor signed;
-the F-Droid APK stays unsigned for IzzyOnDroid), tags, pushes, and cuts the
-GitHub release. Full flag reference in `docs/RELEASE.md`.
-`--web` needs Docker (OrbStack) running and `bun install` done in
-`pennywise-web/` — a fresh worktree has no `node_modules`.
+PennyWise's release chain (`scripts/release.sh`, release notes, Play upload) is
+not part of Doni. A version is the commit that bumps `doniVersion` with its
+`## [x.y.z]` section in `CHANGELOG.md`, merged into `main` after a fully green
+CI, then tagged `vx.y.z`. Signing and the Play Store upload come with T23
+(`docs/doni/taches.md`).

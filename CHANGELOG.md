@@ -1,6 +1,35 @@
 # Journal des modifications
 
-Chaque commit de Doni écrit ici sa note avant d'être commité.
+Chaque commit de Doni écrit ici son entrée avant d'être commité, et son message la reprend. Les entrées les plus récentes sont en haut.
+
+- `## [x.y.z] - AAAA-MM-JJ` : le commit change la version, la même que `doniVersion` dans `app/build.gradle.kts`. Une fonctionnalité ou une modification importante ajoute +0.1.0, une modification mineure du code ou des scripts +0.0.1.
+- `## Note - AAAA-MM-JJ - sujet` : le commit ne change pas la version (documentation, commentaires…). La note détaille ce qui change et pourquoi.
+
+Règles complètes : [CONTRIBUTING.md](CONTRIBUTING.md#la-version-et-le-journal). La CI vérifie que chaque commit touche ce fichier et que la version la plus récente ici est celle du build.
+
+## [1.0.0] - 2026-12-07
+
+T01, importer PennyWise comme base du dépôt. La version 1.0.0 réunit les trois notes plus bas (l'amorçage de la CI sur `main`, puis, sur `t01-import-pennywise-tests`, la mémoire des tests sous Kover et les tests en attente) et ce commit de `t01-import-pennywise`.
+
+### Base
+
+- Le dépôt part de PennyWise AI v2.28.0, avec son historique, pour pouvoir en fusionner les corrections (D44). La remote `upstream` range les tags de l'amont sous `upstream/` : ses 83 tags (mesuré le 07/12/2026, aucun en `v1.*`) ne se mêlent jamais à ceux de Doni.
+
+### Contrôles de Doni
+
+- `check-version.sh` refuse un build dont `doniVersion` diffère de la version la plus récente de ce journal. Ses tests, écrits d'abord et mis en attente sur `t01-import-pennywise-tests`, sont activés avec lui : `test-checks.sh` compte désormais 14 cas.
+
+### Version
+
+- La version repart à 1.0.0 (D57). `doniVersion`, dans `app/build.gradle.kts`, est la seule à écrire ; `versionCode` s'en déduit (1.0.0 donne 1000000) et croît donc avec la version : Android refuse d'installer un `versionCode` plus bas par-dessus un plus haut, et Google Play refuse un `versionCode` déjà utilisé (lu le 07/12/2026 : <https://developer.android.com/studio/publish/versioning>). Repartir de 1.0.0 après la 2.28.0 de l'amont est sans effet sur l'appli : `MainViewModel` compare la version vue en dernier par simple égalité, jamais par ordre (lu dans le code le 07/12/2026).
+- La chaîne de publication de PennyWise est retirée, car elle fixait la version elle-même : `scripts/release.sh`, `scripts/release-notes/`, `scripts/upload-play.sh`, `scripts/test-release-guard.sh` (et le job `Release Guard Test` de `test.yml`), `docs/RELEASE.md`. Le `.gitignore` garde le refus de la clé Google Play. La publication de Doni viendra avec T23.
+
+### Documents
+
+- `CONTRIBUTING.md` remplace celui de l'amont : obligations du fork, règles R1 à R7, données de test, marche à suivre (fiche des quatre questions, code, deux branches par tâche avec les tests d'abord, version et journal, CI entièrement verte à chaque commit, fusion par commit de fusion), synchronisation avec l'amont.
+- `docs/doni/` : périmètre, tâches (avec branches et incréments), décisions D43 à D61.
+- `AGENTS.md` : préambule Doni, et la Hard Constraint 5 remplacée par la règle de version de Doni. `init.sh` et `docs/performance.md` ne citent plus les scripts retirés.
+- `README.md` : mention de modification datée en tête (AGPL § 5) ; le reste garde le texte de PennyWise jusqu'à T06.
 
 ## Note - 2026-12-07 - T01, tests en attente
 

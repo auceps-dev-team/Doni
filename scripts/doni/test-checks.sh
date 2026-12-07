@@ -110,7 +110,6 @@ test_check_version() {
 
 test_check_changelog
 test_check_pending_tests
-# en attente : T01 (check-version.sh comes with the 1.0.0 version of T01)
-# test_check_version
+test_check_version
 
 exit "$FAILED"
