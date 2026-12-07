@@ -194,6 +194,10 @@ composeCompiler {
 // A bare -Pcoverage or -Pcoverage=true turns it on; -Pcoverage=false leaves it off.
 if (providers.gradleProperty("coverage").map { it.isEmpty() || it.toBoolean() }.getOrElse(false)) {
     apply(plugin = "org.jetbrains.kotlinx.kover")
+    // Instrumented, the unit tests outgrow the test JVM's default heap: on 07/12/2026 the
+    // coverage job hit 78 OutOfMemoryErrors and its 20-minute limit, while the same tests
+    // passed uninstrumented in 8 minutes. Only coverage runs get the larger heap.
+    tasks.withType<Test>().configureEach { maxHeapSize = "2g" }
 }
 
 // A single profile for both flavors. Generation runs only when asked for
