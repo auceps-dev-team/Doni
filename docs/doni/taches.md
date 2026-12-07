@@ -23,7 +23,7 @@
 | T04 | Retirer l'assistant IA, la voix, iOS et le site web | 0 | T01 | `t04-ia-ios-web` | +0.1.0 | à faire |
 | T05 | Réduire les permissions au strict nécessaire | 0 | T02, T04, D45 | `t05-permissions` | +0.1.0 | à faire |
 | T06 | Donner à l'appli l'identité de Doni | 0 | T01, D46, D47 (domaine à fournir), D55 | `t06-identite` | +0.1.0 | à faire |
-| T07 | Poser les garde-fous automatiques | 0 | T01 | `t07-garde-fous` | +0.0.1 | à faire |
+| T07 | Poser les garde-fous automatiques | 0 | T01 pour commencer ; T02 à T05 pour finir (voir T07) | `t07-garde-fous` | +0.0.1 | à faire |
 | T08 | Construire le collecteur des volontaires | 0 | D50, avis juridique | `t08-collecteur` | +0.1.0 | à faire |
 | T09 | Relever les formats des quatre opérateurs | 0 | T08 | `t09-formats` | aucun (documentation) | à faire |
 | T10 | Français et franc CFA | 1 · S1 | T06 | `t10-francais-xof` | +0.1.0 | à faire |
@@ -73,29 +73,28 @@ S1 à S4 désignent les quatre semaines du MVP.
 - **But** : la règle R1. Aucune donnée ne quitte le téléphone.
 - **Ticket** : [#3](https://github.com/auceps-dev-team/Doni/issues/3), avec la fiche et l'inventaire des sorties réseau mesuré le 07/12/2026 dans le code et dans les APK de `main`.
 - **Livrable** : chaque retrait part du code, pas de `PRIVACY.md`, car l'amont peut avoir d'autres appels réseau que ceux qu'il documente. L'inventaire a corrigé la première liste :
-  - retrait du signalement d'erreur d'analyse (`SmsReportUrlBuilder`), qui ouvre `pennywise.zynth.dev` avec le texte du message et l'expéditeur ;
+  - retrait du signalement d'erreur d'analyse (`SmsReportUrlBuilder`), qui ouvre `pennywise.zynth.dev` avec le texte du message et l'expéditeur. La valeur de cette adresse reste, car `PRO_PAGE_URL` est construit dessus jusqu'à T03 ;
   - retrait du relais et de l'accès des assistants IA (`aiaccess/`, `relay/`, réglages associés) ;
   - retrait des webhooks, avec l'exception `localhost` au trafic en clair, qui ne servait qu'à eux ; leurs tables restent déclarées (D62) ;
-  - retrait de l'appel aux taux de change en ligne (`open.er-api.com`) ; l'écran `feature:exchangerates` reste, car on y saisit ses propres taux ;
-  - retrait du lien vers le guide et de l'adresse imprimée sur les cartes de partage, qui mènent au site de l'amont.
+  - retrait de l'appel aux taux de change en ligne (`open.er-api.com`) ; l'écran `feature:exchangerates` reste, car on y saisit ses propres taux.
 
-  Le téléchargement du modèle d'IA et la voix passent en T04, qui retire le chat qu'ils servent : les couper ici laisserait un chat sans modèle possible. La licence et le lien Pro restent à T03.
+  Le téléchargement du modèle d'IA et la voix passent en T04, qui retire le chat qu'ils servent : les couper ici laisserait un chat sans modèle possible. La licence et le lien Pro restent à T03. Le lien vers le guide et l'adresse imprimée sur les cartes de partage passent en T06 : ils mènent au site de l'amont sans envoyer aucune donnée, et relèvent donc de la marque, pas de la règle R1 (validé le 07/12/2026, [#3](https://github.com/auceps-dev-team/Doni/issues/3)).
 - **Preuve de fin** :
-  1. à chaque commit, un contrôle de la CI ne trouve ni `ai.pennywise.zynth.dev` ni `open.er-api.com` dans aucune entrée des deux APK de debug (standard et F-Droid). Son auto-test montre qu'il trouve une adresse cachée en UTF-8, en UTF-16LE ou dans une entrée compressée. Les APK de debug contiennent tout le code, sans réduction par R8, et la release n'ajoute ni dossier source ni dépendance (mesuré le 07/12/2026) : une adresse absente du debug l'est aussi de la release. `pennywise.zynth.dev` entre dans la liste quand T02 et T03 sont fusionnées toutes les deux ;
+  1. à chaque commit, un contrôle de la CI ne trouve ni `ai.pennywise.zynth.dev` ni `open.er-api.com` dans aucune entrée des deux APK de debug (standard et F-Droid). Son auto-test montre qu'il trouve une adresse cachée en UTF-8, en UTF-16LE ou dans une entrée compressée. Les APK de debug contiennent tout le code, sans réduction par R8, et la release n'ajoute ni dossier source ni dépendance (mesuré le 07/12/2026) : une adresse absente du debug l'est aussi de la release. `pennywise.zynth.dev` entre dans la liste quand T02, T03 et T06 sont fusionnées toutes les trois : la dernière des trois l'y ajoute ;
   2. une capture réseau sur un vrai téléphone avec un outil tiers (par exemple PCAPdroid), pendant une séance complète (capture, modification, budget, défis), ne montre aucune connexion de l'appli.
 
 ### T03 — Retirer l'offre Pro et Google Play Billing
 
 - **But** : la règle R6. Tout est débloqué pour tout le monde.
 - **Livrable** : retrait de la dépendance `billing-ktx`, des écrans de mise à niveau, des contrôles d'accès Pro, du serveur de licences (`billing/license/`, qui appelle `live.dodopayments.com`) et du lien vers la page Pro (`PRO_PAGE_URL`, sur `pennywise.zynth.dev`). La variante F-Droid de l'amont débloque déjà tout : elle sert de modèle.
-- **Preuve de fin** : la permission `com.android.vending.BILLING`, qu'ajoute la bibliothèque de facturation, est absente du manifeste fusionné de release ; `billing` est absent de `./gradlew :app:dependencies` ; le contrôle des APK de T02 interdit `live.dodopayments.com` et `test.dodopayments.com`, plus `pennywise.zynth.dev` si T02 est déjà fusionnée.
+- **Preuve de fin** : la permission `com.android.vending.BILLING`, qu'ajoute la bibliothèque de facturation, est absente du manifeste fusionné de release ; `billing` est absent de `./gradlew :app:dependencies` ; le contrôle des APK de T02 interdit `live.dodopayments.com` et `test.dodopayments.com`, plus `pennywise.zynth.dev` si T02 et T06 sont déjà fusionnées.
 
 ### T04 — Retirer l'assistant IA, la voix, iOS et le site web
 
 - **But** : réduire l'appli à son périmètre et alléger chaque fusion avec l'amont.
 - **Livrable** :
   - retrait de LiteRT-LM et de l'écran de chat, avec le téléchargement du modèle (`ModelDownloader`, `ResumableFetch`) ; la table des messages du chat reste déclarée (D62) ;
-  - retrait de `ui/voice/`, dont la reconnaissance passe, après consentement, par un service en ligne ;
+  - retrait de `ui/voice/`, dont la reconnaissance passe, après consentement, par un service en ligne. La saisie rapide (`presentation/add/`) se sert aussi de la voix et renvoie au chat quand le modèle est présent (lu dans le code le 07/12/2026) : elle perd ces deux chemins ;
   - retrait de `iosApp/` et de `pennywise-web/` (le workflow `ios-tests.yml` est déjà retiré en T01), avec le code de relais du module `shared` (`SharedRelay*`), dont seule l'appli iOS se sert (mesuré le 07/12/2026) ;
   - retrait des scripts de ces fonctions et de la promotion de PennyWise : `scripts/content-mine/`, `scripts/chat-eval/`, `scripts/check_qwen_chat_template.py`, `scripts/sync-ios-bank-logos.py`, et leurs mentions dans `renovate.json` et `docs/debug-demo-data.md` ;
   - `scripts/generate_android_launcher_icons.sh` lit l'icône de `iosApp/` : il est adapté ou retiré, en accord avec T06 ;
@@ -115,11 +114,12 @@ S1 à S4 désignent les quatre semaines du MVP.
   - `applicationId` définitif (D47 : impossible à changer après la publication sur Google Play) et nom « Doni » ;
   - icône provisoire tirée des illustrations de démonstration (D31) ;
   - textes visibles débarrassés de « PennyWise », sauf la mention « dérivé de PennyWise AI » dans l'écran « À propos » ;
+  - les deux adresses `pennywise.zynth.dev` laissées par T02 : le lien vers le guide (`USER_GUIDE_URL`) est retiré ou remplacé, et l'adresse imprimée sur les cartes de partage (`SHARE_CARD_URL`) devient le domaine de Doni (D47), en une seule fois ;
   - réécriture pour Doni de `README.md` (qui garde d'ici là le texte de PennyWise, sous la mention de modification de T01), `PRIVACY.md`, `SECURITY.md` et `AGENTS.md`, et d'un `TRADEMARKS.md` propre à Doni (D55) ;
   - retrait de `fastlane/` (la fiche Play de PennyWise), de `funding.json`, de `.github/FUNDING.yml`, de `crowdin.yml` et de `crowdin/` (le workflow Crowdin est déjà retiré en T01) ;
   - adaptation à Doni des modèles de tickets et de demande de fusion de l'amont, en y intégrant la fiche de CONTRIBUTING.md ;
   - activation du signalement privé de vulnérabilités sur GitHub.
-- **Preuve de fin** : `apkanalyzer` (outil du SDK Android) sur l'APK de release ne trouve « PennyWise » que dans la mention d'attribution, et une personne extérieure à l'équipe parcourt l'appli sans y voir l'ancienne marque.
+- **Preuve de fin** : `apkanalyzer` (outil du SDK Android) sur l'APK de release ne trouve « PennyWise » que dans la mention d'attribution ; le contrôle des APK de T02 interdit `pennywise.zynth.dev` si T02 et T03 sont déjà fusionnées ; une personne extérieure à l'équipe parcourt l'appli sans y voir l'ancienne marque.
 
 ### T07 — Poser les garde-fous automatiques
 
@@ -131,6 +131,11 @@ S1 à S4 désignent les quatre semaines du MVP.
   4. aucun numéro de téléphone ivoirien ni adresse e-mail dans les tests, hormis les valeurs fictives communes (créées ici, utilisées par toutes les tâches suivantes) ;
   5. Detekt devient bloquant (D56) : il passe dans le job `Check` de `test.yml`, et `config/detekt/baseline.xml` garde les écarts de l'amont, pour que seuls les nouveaux échouent. Les seuils des règles de taille et de complexité (fichier, classe, fonction) sont relus et écrits dans `config/detekt/detekt.yml`. Mesuré le 07/12/2026 : Detekt échoue déjà sur le code de l'amont, avec 2491 points pondérés hors de la baseline (2505 et 2506 chez l'amont), et le job reste vert parce que son étape est en `continue-on-error`. La baseline est donc à refaire avant de le rendre bloquant ;
   6. chaque workflow de la CI se déclenche sur chaque push de chaque branche, sans annulation : une synchronisation avec l'amont ne doit pas rétablir ses filtres sans que la CI le remarque.
+- **Calendrier** : la tâche commence dès maintenant par les points 4 et 6, qui ne dépendent d'aucun retrait. Les autres attendent l'état du code qu'ils figent (mesuré le 07/12/2026) :
+  - point 2 : la facturation est encore une dépendance, jusqu'à T03 ;
+  - point 3 : la liste autorisée serait calculée sur des adresses que T02, T03, T04 et T06 suppriment ;
+  - point 5 : la baseline de Detekt compte 38 entrées liées aux webhooks, que T02 supprime ; elle se refait après les retraits ;
+  - point 1 : la preuve ci-dessous suppose `READ_CONTACTS` absent du manifeste, ce que fait T05.
 - **Preuve de fin** : chaque garde-fou a un test qui le fait échouer sur une entrée volontairement fautive. Une demande de fusion d'essai qui ajoute `READ_CONTACTS` est bloquée par la CI (lien vers l'exécution en échec).
 
 ### T08 — Construire le collecteur des volontaires
