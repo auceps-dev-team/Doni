@@ -62,6 +62,12 @@ Leur mode d'emploi est au §4 de [CONTRIBUTING.md](../../CONTRIBUTING.md#4-la-ma
 | D60 | Chaque commit passe par une CI complète, qui doit obligatoirement être verte dans sa totalité. | Tous les workflows sur chaque push de chaque branche, sans annulation ; un commit par push (T01). |
 | D61 | Les quatre questions d'expertise définissent la marche à suivre avant chaque tâche. | La fiche du ticket. |
 
+### Prises en cours de tâche
+
+| N° | Décision | Effet sur le code |
+|---|---|---|
+| D62 | Retirer une fonction retire son code, pas ses tables : le schéma de la base reste celui de l'amont (version 75), sans migration. Les migrations que PennyWise ajoutera se fusionnent ainsi sans renumérotation (D44). Ces tables ne contiennent aucune donnée de Doni, qui n'est pas publiée et dont l'`applicationId` change en T06 (D47). Validée le 7 décembre 2026, au départ de T02 ([#3](https://github.com/auceps-dev-team/Doni/issues/3)). | Les classes d'entité des fonctions retirées restent, avec un commentaire qui renvoie à D62 : les webhooks (T02), les messages du chat (T04). |
+
 ## B. Ce qui reste à préciser
 
 Classé par urgence : la colonne « Bloque » indique les tâches qui attendent la réponse.
