@@ -19,7 +19,7 @@ val localProperties = Properties().apply {
 
 // Doni's version, the only one to edit: the commit that makes a change bumps it and
 // writes the matching CHANGELOG.md entry (CONTRIBUTING.md, section 4).
-val doniVersion = "1.0.0"
+val doniVersion = "1.1.0"
 
 // Derived, never edited: 1.2.3 -> 1_002_003, so it can never disagree with doniVersion.
 // It grows with every version: Android refuses to install a lower versionCode over a

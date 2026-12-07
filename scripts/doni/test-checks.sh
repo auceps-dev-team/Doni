@@ -167,7 +167,6 @@ test_check_apk_hosts() {
 test_check_changelog
 test_check_pending_tests
 test_check_version
-# en attente : T02 (check-apk-hosts.py comes with the code of T02)
-# test_check_apk_hosts
+test_check_apk_hosts
 
 exit "$FAILED"

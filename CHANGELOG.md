@@ -7,6 +7,14 @@ Chaque commit de Doni écrit ici son entrée avant d'être commité, et son mess
 
 Règles complètes : [CONTRIBUTING.md](CONTRIBUTING.md#la-version-et-le-journal). La CI vérifie que chaque commit touche ce fichier et que la version la plus récente ici est celle du build.
 
+## [1.1.0] - 2026-12-07
+
+T02, couper toutes les sorties de données ([#3](https://github.com/auceps-dev-team/Doni/issues/3)). Chaque commit de `t02-sorties-donnees` complète cette section jusqu'à la fusion.
+
+### Contrôles de Doni
+
+- `check-apk-hosts.py` lit chaque entrée d'un APK, compressée ou non. Il échoue s'il y trouve un hôte retiré, en UTF-8 ou en UTF-16LE et quelle que soit la casse, ou un sous-domaine de cet hôte. Il refuse aussi ce qu'il ne peut pas lire : un APK sans dex, un fichier qui n'est pas un zip, un APK absent, une liste d'hôtes vide. Il est écrit en Python, avec la seule bibliothèque standard, parce que `grep -P` refuse la locale C : dans un tube, son erreur passe inaperçue et la recherche UTF-16 compte zéro résultat (mesuré le 07/12/2026). Ses 12 cas, écrits d'abord sur `t02-sorties-donnees-tests`, sont activés avec lui dans `test-checks.sh`.
+
 ## Note - 2026-12-07 - T02, tests en attente
 
 Branche `t02-sorties-donnees-tests` ([#3](https://github.com/auceps-dev-team/Doni/issues/3)). Les tests du contrôle des APK sont écrits avant le contrôle : `test-checks.sh` vérifiera que `check-apk-hosts.py` trouve un hôte retiré dans une entrée compressée, en UTF-16LE, en majuscules ou sous un sous-domaine, et dans le second APK d'une liste. Il vérifiera aussi que le contrôle laisse passer un domaine parent seul, comme `r2.dev` dans la liste des suffixes publics d'OkHttp. Enfin, le contrôle doit refuser ce qu'il ne peut pas lire : un APK sans dex, un fichier qui n'est pas un zip, un APK absent, aucun APK, une liste d'hôtes vide. Les APK de test sont fabriqués à la volée, avec des hôtes fictifs en `.test`. L'appel des tests est en attente ; le code de T02 l'active avec le contrôle.
