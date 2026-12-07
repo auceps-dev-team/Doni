@@ -7,6 +7,12 @@ Chaque commit de Doni écrit ici son entrée avant d'être commité, et son mess
 
 Règles complètes : [CONTRIBUTING.md](CONTRIBUTING.md#la-version-et-le-journal). La CI vérifie que chaque commit touche ce fichier et que la version la plus récente ici est celle du build.
 
+## Note - 2026-12-07 - T02, tests en attente
+
+Branche `t02-sorties-donnees-tests` ([#3](https://github.com/auceps-dev-team/Doni/issues/3)). Les tests du contrôle des APK sont écrits avant le contrôle : `test-checks.sh` vérifiera que `check-apk-hosts.py` trouve un hôte retiré dans une entrée compressée, en UTF-16LE, en majuscules ou sous un sous-domaine, et dans le second APK d'une liste. Il vérifiera aussi que le contrôle laisse passer un domaine parent seul, comme `r2.dev` dans la liste des suffixes publics d'OkHttp. Enfin, le contrôle doit refuser ce qu'il ne peut pas lire : un APK sans dex, un fichier qui n'est pas un zip, un APK absent, aucun APK, une liste d'hôtes vide. Les APK de test sont fabriqués à la volée, avec des hôtes fictifs en `.test`. L'appel des tests est en attente ; le code de T02 l'active avec le contrôle.
+
+Mesuré le 07/12/2026 sur un brouillon du contrôle : sans lui, les deux cas qui doivent passer échouent ; avec lui, les 12 cas passent. Quatre versions volontairement fautives sont chacune prises en défaut par leur propre cas : recherche en UTF-8 seulement, sensible à la casse, sans refus d'un APK sans dex, sans refus d'une liste vide. L'hôte du cas compressé n'apparaît pas dans les octets bruts du fichier : une recherche brute dans l'APK serait prise en défaut.
+
 ## Note - 2026-12-07 - T01 terminée
 
 Branche `doc-t01-statut`, documentation seule : la version ne change pas. Dans `docs/doni/taches.md`, T01 passe à « fait » et reçoit son bilan mesuré : la demande de fusion #1, le commit de fusion `cd8fd8c8` entièrement vert et taggé `v1.0.0`, les preuves de fin obtenues, et deux réserves écrites telles quelles. Le commit d'amorçage n'a pas eu une CI entièrement verte (graphe des dépendances désactivé, puis activé ; Coverage coupé à 20 minutes, corrigé par `b499671d`). Detekt échoue en silence sur le code hérité de l'amont, ce que T07 doit traiter.
