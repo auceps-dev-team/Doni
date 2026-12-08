@@ -1,8 +1,6 @@
 package com.pennywiseai.tracker.presentation.unrecognized
 
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -27,7 +25,6 @@ import com.pennywiseai.tracker.data.preferences.TrackedNotificationAppsStore
 import com.pennywiseai.tracker.data.repository.SmsInboxReader
 import com.pennywiseai.tracker.data.repository.UnrecognizedSmsRepository
 import com.pennywiseai.tracker.domain.model.Suggestion
-import com.pennywiseai.tracker.utils.SmsReportUrlBuilder
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -56,21 +53,12 @@ class UnrecognizedSmsViewModel @Inject constructor(
         const val TAG = "UnrecognizedSmsViewModel"
     }
 
-    private val _showReported = MutableStateFlow(true)
-    val showReported: StateFlow<Boolean> = _showReported.asStateFlow()
-
     // One Room observer for the three flows below, instead of one each.
     private val allMessages = unrecognizedSmsRepository.getAllVisible()
         .shareIn(viewModelScope, SharingStarted.WhileSubscribed(5000), replay = 1)
 
     val unrecognizedMessages: StateFlow<List<UnrecognizedSmsEntity>> =
-        combine(allMessages, _showReported) { messages, showReported ->
-            if (showReported) {
-                messages
-            } else {
-                messages.filter { !it.reported }
-            }
-        }.stateIn(
+        allMessages.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
@@ -254,30 +242,6 @@ class UnrecognizedSmsViewModel @Inject constructor(
 
     private fun UnrecognizedSmsEntity.timestampMillis(): Long =
         receivedAt.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-
-    fun toggleShowReported() {
-        _showReported.value = !_showReported.value
-    }
-
-    fun reportMessage(message: UnrecognizedSmsEntity) {
-        viewModelScope.launch {
-            try {
-                val url = SmsReportUrlBuilder.buildUrl(context, message.smsBody, message.sender)
-                Log.d("UnrecognizedSmsViewModel", "Full URL length: ${url.length}")
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                }
-                context.startActivity(intent)
-
-                // Mark as reported
-                unrecognizedSmsRepository.markAsReported(listOf(message.id))
-
-                Log.d("UnrecognizedSmsViewModel", "Opened report for message from: ${message.sender}")
-            } catch (e: Exception) {
-                Log.e("UnrecognizedSmsViewModel", "Error opening report", e)
-            }
-        }
-    }
 
     fun deleteMessage(message: UnrecognizedSmsEntity) {
         viewModelScope.launch {

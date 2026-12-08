@@ -38,28 +38,12 @@
     <string name="unrecognized_title">Nerozpoznané SMS</string>
     <string name="unrecognized_back">Zpět</string>
     <string name="unrecognized_header_title">Nerozpoznané bankovní zprávy</string>
-    <string name="unrecognized_header_body">Tyto zprávy od potenciálních bank nelze automaticky analyzovat. Pomozte zlepšit PennyWise jejich oznámením, abychom mohli přidat podporu pro více bank.</string>
-    <string name="unrecognized_show_reported">Zobrazit nahlášené</string>
-    <plurals name="unrecognized_new_count">
-        <item quantity="one">%1$d nové</item>
-        <item quantity="few">%1$d nové</item>
-        <item quantity="many">%1$d nové</item>
-        <item quantity="other">%1$d nové</item>
-    </plurals>
-    <plurals name="unrecognized_reported_count">
-        <item quantity="one">%1$d nahlášeno</item>
-        <item quantity="few">%1$d nahlášeno</item>
-        <item quantity="many">%1$d nahlášeno</item>
-        <item quantity="other">%1$d nahlášeno</item>
-    </plurals>
     <string name="unrecognized_empty_title">Všechny zprávy byly rozpoznány</string>
     <string name="unrecognized_empty_body">Nebyly nalezeny žádné nerozpoznané bankovní zprávy</string>
     <string name="unrecognized_delete_title">Odstranit zprávu</string>
     <string name="unrecognized_delete_body">Opravdu chcete odstranit tuto nerozpoznanou zprávu? Tuto akci nelze vrátit zpět.</string>
     <string name="unrecognized_delete">Vymazat</string>
     <string name="unrecognized_cancel">Zrušit</string>
-    <string name="unrecognized_reported_badge">Nahlášeno</string>
-    <string name="unrecognized_report">Nahlásit</string>
     <string name="unrecognized_suggestion">Vypadá jako: %1$s</string>
     <string name="unrecognized_suggestion_debit">%1$s výdaj</string>
     <string name="unrecognized_suggestion_credit">%1$s příjem</string>

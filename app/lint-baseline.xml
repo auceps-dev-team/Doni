@@ -3028,94 +3028,6 @@
 
     <issue
         id="MissingQuantity"
-        message="For locale &quot;es&quot; (Spanish) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_new_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-es/strings_rules.xml"
-            line="41"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;fr&quot; (French) the following quantity should also be defined: `many` (e.g. &quot;1000000 de jours&quot;)"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_new_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-fr-rFR/strings_rules.xml"
-            line="41"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_new_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rBR/strings_rules.xml"
-            line="41"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_new_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rPT/strings_rules.xml"
-            line="41"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;es&quot; (Spanish) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_reported_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-es/strings_rules.xml"
-            line="45"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;fr&quot; (French) the following quantity should also be defined: `many` (e.g. &quot;1000000 de jours&quot;)"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_reported_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-fr-rFR/strings_rules.xml"
-            line="45"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_reported_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rBR/strings_rules.xml"
-            line="45"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_reported_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rPT/strings_rules.xml"
-            line="45"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
         message="For locale &quot;fr&quot; (French) the following quantity should also be defined: `many` (e.g. &quot;1000000 de jours&quot;)"
         errorLine1="    &lt;plurals name=&quot;import_statement_confirm&quot;>"
         errorLine2="    ^">
@@ -9030,17 +8942,6 @@
             file="build.gradle.kts"
             line="78"
             column="31"/>
-    </issue>
-
-    <issue
-        id="HardwareIds"
-        message="Using `getString` to get device identifiers is not recommended"
-        errorLine1="            val deviceId = Settings.Secure.getString("
-        errorLine2="                           ^">
-        <location
-            file="src/main/java/com/pennywiseai/tracker/utils/DeviceEncryption.kt"
-            line="22"
-            column="28"/>
     </issue>
 
     <issue

@@ -604,7 +604,7 @@
     <ID>LongMethod:TransactionsScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class) @Composable fun TransactionsScreen( modifier: Modifier = Modifier, initialCategory: String? = null, initialMerchant: String? = null, initialPeriod: String? = null, initialCurrency: String? = null, // Custom date range carried by an analytics drill-down (period == CUSTOM) initialCustomStartEpochDay: Long? = null, initialCustomEndEpochDay: Long? = null, currencyOnly: Boolean = false, // Account key / tag carried by an analytics group drill-down (#422) initialAccount: String? = null, initialTag: String? = null, focusSearch: Boolean = false, // New parameters for budget navigation initialStartDateEpochDay: Long? = null, initialEndDateEpochDay: Long? = null, initialCategories: String? = null, // Comma-separated category names initialTransactionType: String? = null, viewModel: TransactionsViewModel = hiltViewModel(), onNavigateBack: () -&gt; Unit = {}, // False for a plain bottom-nav tab tap (no back arrow, like the other tab // roots); true when reached as a filtered drill-down so the user can return. (#635) showBackButton: Boolean = true, // True when the app's bottom nav is overlaid on this screen (tab context), so // the list + FAB reserve matching clearance regardless of the back arrow. (#635) reserveBottomBarSpace: Boolean = false, onTransactionClick: (Long) -&gt; Unit = {}, onAddTransactionClick: () -&gt; Unit = {} )</ID>
     <ID>LongMethod:TransactionsViewModel.kt$TransactionsViewModel$fun markPairAsTransfer(aId: Long, bId: Long)</ID>
     <ID>LongMethod:Type.kt$private fun baseTypography(fontFamily: FontFamily, headingFamily: FontFamily): Typography</ID>
-    <ID>LongMethod:UnrecognizedSmsScreen.kt$@Composable private fun UnrecognizedSmsItem( message: UnrecognizedSmsEntity, suggestion: ParsedTransaction?, onAddSuggestion: (ParsedTransaction) -&gt; Unit, formatChanged: Boolean, onTeach: () -&gt; Unit, onReport: () -&gt; Unit, onDelete: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>LongMethod:UnrecognizedSmsScreen.kt$@Composable private fun UnrecognizedSmsItem( message: UnrecognizedSmsEntity, suggestion: ParsedTransaction?, onAddSuggestion: (ParsedTransaction) -&gt; Unit, formatChanged: Boolean, onTeach: () -&gt; Unit, onDelete: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
     <ID>LongMethod:UnrecognizedSmsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun UnrecognizedSmsScreen( modifier: Modifier = Modifier, onNavigateBack: () -&gt; Unit, onAddSuggestion: (AddTransaction) -&gt; Unit, viewModel: UnrecognizedSmsViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:UpgradeSheet.kt$@Composable private fun CelebrationContent(onContinue: () -&gt; Unit)</ID>
     <ID>LongMethod:WebhookDeliveryService.kt$WebhookDeliveryService$private suspend fun sendWithRedirects( initialUrl: String, headers: List&lt;WebhookHeader&gt;, body: ByteArray ): WebhookAttemptResult</ID>
@@ -775,7 +775,7 @@
     <ID>LongParameterList:TransactionsViewModel.kt$TransactionsViewModel$( category: String?, merchant: String?, period: String?, currency: String?, startDateEpochDay: Long?, endDateEpochDay: Long?, account: String?, tag: String?, type: String? )</ID>
     <ID>LongParameterList:TransactionsViewModel.kt$TransactionsViewModel$( private val transactionRepository: TransactionRepository, private val categoryRepository: CategoryRepository, private val tagRepository: TagRepository, private val merchantAliasRepository: MerchantAliasRepository, private val userPreferencesRepository: com.pennywiseai.tracker.data.preferences.UserPreferencesRepository, private val currencyConversionService: CurrencyConversionService, private val accountBalanceRepository: AccountBalanceRepository, private val cardRepository: com.pennywiseai.tracker.data.repository.CardRepository, private val ignoredAccountsStore: IgnoredAccountsStore, private val profileRepository: ProfileRepository, private val transactionGroupRepository: TransactionGroupRepository, private val deleteTransactionUseCase: DeleteTransactionUseCase, private val restoreTransactionUseCase: RestoreTransactionUseCase, private val savedStateHandle: androidx.lifecycle.SavedStateHandle, @dagger.hilt.android.qualifiers.ApplicationContext private val context: android.content.Context )</ID>
     <ID>LongParameterList:TransactionsViewModel.kt$TransactionsViewModel$( searchQuery: String, period: TimePeriod, category: String?, categories: List&lt;String&gt;?, typeFilter: TransactionTypeFilter, // Resolved at the call site (which is in a coroutine) so the inner // (non-suspend) Flow builder can branch on THIS_MONTH. For other // periods this is ignored. cycleRange: Pair&lt;LocalDate, LocalDate&gt; )</ID>
-    <ID>LongParameterList:UnrecognizedSmsScreen.kt$( message: UnrecognizedSmsEntity, suggestion: ParsedTransaction?, onAddSuggestion: (ParsedTransaction) -&gt; Unit, formatChanged: Boolean, onTeach: () -&gt; Unit, onReport: () -&gt; Unit, onDelete: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>LongParameterList:UnrecognizedSmsScreen.kt$( message: UnrecognizedSmsEntity, suggestion: ParsedTransaction?, onAddSuggestion: (ParsedTransaction) -&gt; Unit, formatChanged: Boolean, onTeach: () -&gt; Unit, onDelete: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
     <ID>LongParameterList:UnrecognizedSmsViewModel.kt$UnrecognizedSmsViewModel$( @param:ApplicationContext private val context: Context, private val unrecognizedSmsRepository: UnrecognizedSmsRepository, private val learnedSendersStore: LearnedSendersStore, private val trackedAppsStore: TrackedNotificationAppsStore, private val taughtTemplatesStore: TaughtTemplatesStore, private val taughtMessageBooker: TaughtMessageBooker, private val smsInboxReader: SmsInboxReader )</ID>
     <ID>LongParameterList:UpgradeSheet.kt$( state: UpgradeUiState, onRestore: () -&gt; Unit, onCelebrationComplete: () -&gt; Unit, onShowLicenseDialog: () -&gt; Unit, onRemoveLicense: () -&gt; Unit, onHelp: () -&gt; Unit, )</ID>
     <ID>LongParameterList:WebhookPayloadBuilder.kt$WebhookPayloadBuilder$( private val transactions: TransactionRepository, private val budgets: BudgetRepository, private val accounts: AccountBalanceRepository, private val budgetGroups: BudgetGroupRepository, private val preferences: UserPreferencesRepository, private val subscriptions: SubscriptionRepository, private val splits: TransactionSplitDao )</ID>
@@ -1192,7 +1192,6 @@
     <ID>MagicNumber:CurrencyFormatter.kt$CurrencyFormatter$1_00_000</ID>
     <ID>MagicNumber:CurrencyFormatter.kt$CurrencyFormatter$1_00_00_000</ID>
     <ID>MagicNumber:CustomDateRangePicker.kt$86400000L</ID>
-    <ID>MagicNumber:DeviceEncryption.kt$DeviceEncryption$50</ID>
     <ID>MagicNumber:DeviceSecretBox.kt$DeviceSecretBox$128</ID>
     <ID>MagicNumber:DeviceSecretBox.kt$DeviceSecretBox$256</ID>
     <ID>MagicNumber:DiamondTrustBankParser.kt$DiamondTrustBankParser$3</ID>
@@ -1737,7 +1736,6 @@
     <ID>NewLineAtEndOfFile:CurrencyGroupedTotals.kt$com.pennywiseai.tracker.presentation.common.CurrencyGroupedTotals.kt</ID>
     <ID>NewLineAtEndOfFile:CurrencyUtils.kt$com.pennywiseai.tracker.utils.CurrencyUtils.kt</ID>
     <ID>NewLineAtEndOfFile:DBSBankParser.kt$com.pennywiseai.parser.core.bank.DBSBankParser.kt</ID>
-    <ID>NewLineAtEndOfFile:DeviceEncryption.kt$com.pennywiseai.tracker.utils.DeviceEncryption.kt</ID>
     <ID>NewLineAtEndOfFile:DiscoverCardParser.kt$com.pennywiseai.parser.core.bank.DiscoverCardParser.kt</ID>
     <ID>NewLineAtEndOfFile:EverestBankParser.kt$com.pennywiseai.parser.core.bank.EverestBankParser.kt</ID>
     <ID>NewLineAtEndOfFile:ExchangeRateDao.kt$com.pennywiseai.tracker.data.database.dao.ExchangeRateDao.kt</ID>
@@ -1790,7 +1788,6 @@
     <ID>NewLineAtEndOfFile:UtkarshBankParser.kt$com.pennywiseai.parser.core.bank.UtkarshBankParser.kt</ID>
     <ID>NewLineAtEndOfFile:YesBankParser.kt$com.pennywiseai.parser.core.bank.YesBankParser.kt</ID>
     <ID>NewLineAtEndOfFile:ZemenBankParser.kt$com.pennywiseai.parser.core.bank.ZemenBankParser.kt</ID>
-    <ID>PrintStackTrace:DeviceEncryption.kt$DeviceEncryption$e</ID>
     <ID>ReturnCount:ADCBParser.kt$ADCBParser$override fun extractAmount(message: String): BigDecimal?</ID>
     <ID>ReturnCount:ADCBParser.kt$ADCBParser$override fun extractCurrency(message: String): String?</ID>
     <ID>ReturnCount:ADCBParser.kt$ADCBParser$override fun extractMerchant(message: String, sender: String): String?</ID>
@@ -2442,7 +2439,6 @@
     <ID>TooGenericExceptionCaught:CsvExporter.kt$CsvExporter$e: Exception</ID>
     <ID>TooGenericExceptionCaught:CsvTransactionImporter.kt$CsvTransactionImporter$e: Exception</ID>
     <ID>TooGenericExceptionCaught:CurrencyFormatter.kt$CurrencyFormatter$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:DeviceEncryption.kt$DeviceEncryption$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ExchangeRatesViewModel.kt$ExchangeRatesViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:FederalBankParser.kt$FederalBankParser$e: Exception</ID>
     <ID>TooGenericExceptionCaught:FolderBackupWriter.kt$FolderBackupWriter$e: Exception</ID>

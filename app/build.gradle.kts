@@ -49,9 +49,6 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // RSA public key from local.properties (empty for CI/CD builds)
-        val rsaPublicKey = localProperties.getProperty("RSA_PUBLIC_KEY", "")
-        buildConfigField("String", "RSA_PUBLIC_KEY", "\"$rsaPublicKey\"")
         // Cloudflare Worker that frees a license key's activation so it
         // can move to a new phone. Empty = "Move to this device" hidden.
         val licenseMoveUrl = localProperties.getProperty("LICENSE_MOVE_URL", "")

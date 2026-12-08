@@ -67,15 +67,6 @@ class UnrecognizedSmsRepository @Inject constructor(
     }
 
     /**
-     * Mark messages as reported
-     */
-    suspend fun markAsReported(ids: List<Long>) {
-        if (ids.isNotEmpty()) {
-            dao.markAsReported(ids)
-        }
-    }
-
-    /**
      * Clean up old entries (older than 30 days)
      */
     suspend fun cleanupOldEntries() {
