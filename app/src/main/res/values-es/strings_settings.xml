@@ -229,8 +229,6 @@
     <string name="settings_developer_section">Desarrollador</string>
     <string name="settings_developer_mode_title">Modo desarrollador</string>
     <string name="settings_developer_mode_subtitle">Muestra información técnica en el chat</string>
-    <string name="settings_webhooks_subtitle">Envía los datos que elijas a tu endpoint</string>
-    <string name="settings_webhooks_subtitle_pro">Pro · Envía los datos que elijas a tu endpoint</string>
     <!-- Support & Community -->
     <string name="settings_help_faq_title">Ayuda y preguntas frecuentes</string>
     <string name="settings_help_faq_subtitle">Preguntas frecuentes y ayuda</string>
@@ -276,108 +274,6 @@
     <string name="appearance_font_system">Sistema</string>
     <string name="appearance_font_system_subtitle">Todos los idiomas</string>
     <string name="appearance_font_sn_pro_subtitle">Redondeada</string>
-    <!-- ══ Webhooks screen ══ -->
-    <string name="webhooks_title_add">Agregar webhook</string>
-    <string name="webhooks_title_edit">Editar webhook</string>
-    <string name="webhooks_title_history">Historial de envíos</string>
-    <string name="webhooks_back">Atrás</string>
-    <string name="webhooks_pro_body">La sincronización por webhook es una función Pro. Envía automáticamente los datos financieros que elijas a tu propio endpoint.</string>
-    <string name="webhooks_unlock_pro">Desbloquear con Pro</string>
-    <string name="webhooks_intro">Los webhooks envían los datos financieros que elijas fuera de este dispositivo, a un endpoint que tú decides. Activa solo endpoints de confianza. Usa HTTPS para proteger los datos y las credenciales.</string>
-    <string name="webhooks_add">Agregar webhook</string>
-    <string name="webhooks_interval_label">Intervalo de sincronización en horas</string>
-    <string name="webhooks_interval_hint">De 1 a 24 horas. Android puede retrasar los envíos en segundo plano.</string>
-    <string name="webhooks_interval_apply">Aplicar</string>
-    <string name="webhooks_sync_all_now">Sincronizar ahora los webhooks activos</string>
-    <string name="webhooks_empty">No hay webhooks guardados</string>
-    <!-- Webhook card -->
-    <string name="webhooks_auto_sync_on">Sincronización automática activada</string>
-    <string name="webhooks_auto_sync_off">Sincronización automática desactivada</string>
-    <!-- %1$s = date and time of the last sync -->
-    <string name="webhooks_last_sync">Última sincronización: %1$s</string>
-    <string name="webhooks_action_edit">Editar</string>
-    <string name="webhooks_action_test">Probar</string>
-    <string name="webhooks_action_sync">Sincronizar</string>
-    <string name="webhooks_action_history">Historial</string>
-    <!-- %1$s = webhook name -->
-    <string name="webhooks_action_delete_cd">Eliminar %1$s</string>
-    <!-- Delete dialog -->
-    <string name="webhooks_delete_title">¿Eliminar el webhook?</string>
-    <!-- %1$s = webhook name -->
-    <string name="webhooks_delete_body">¿Eliminar %1$s y su historial de envíos?</string>
-    <string name="webhooks_delete_confirm">Eliminar</string>
-    <string name="webhooks_delete_cancel">Cancelar</string>
-    <!-- Delivery history -->
-    <string name="webhooks_history_empty">Aún no hay envíos. El trabajo en cola espera a que haya conexión de red.</string>
-    <string name="webhooks_history_delivered">Entregado</string>
-    <string name="webhooks_history_failed">Fallido</string>
-    <!-- %1$s = what started the delivery (e.g. Manual), %2$s = date and time -->
-    <plurals name="webhooks_history_batches">
-        <item quantity="one">El envío tiene %1$d lote</item>
-        <item quantity="other">El envío tiene %1$d lotes</item>
-    </plurals>
-    <string name="webhooks_reason_interval">Intervalo</string>
-    <string name="webhooks_reason_scheduled">Programado</string>
-    <string name="webhooks_reason_test">Prueba</string>
-    <!-- Editor -->
-    <string name="webhooks_editor_name">Nombre</string>
-    <string name="webhooks_editor_url">URL del endpoint HTTPS</string>
-    <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="one">PennyWise enviará los datos financieros seleccionados fuera de este teléfono a esta URL cada %1$d hora. Android puede retrasar los envíos en segundo plano. Usa solo una URL de confianza.</item>
-        <item quantity="other">PennyWise enviará los datos financieros seleccionados fuera de este teléfono a esta URL cada %1$d horas. Android puede retrasar los envíos en segundo plano. Usa solo una URL de confianza.</item>
-    </plurals>
-    <string name="webhooks_editor_auto_off_warning">El envío automático está desactivado. La sincronización manual envía los datos financieros seleccionados fuera de este teléfono a esta URL. Usa solo una URL de confianza.</string>
-    <string name="webhooks_editor_http_warning">HTTP envía los datos y las credenciales de los encabezados sin cifrar.</string>
-    <string name="webhooks_editor_currency">Código de moneda</string>
-    <string name="webhooks_editor_enable_auto">Activar envío automático</string>
-    <string name="webhooks_editor_data_section">Datos a enviar</string>
-    <string name="webhooks_data_summary">Resumen</string>
-    <string name="webhooks_data_transactions">Transacciones</string>
-    <string name="webhooks_data_budgets">Presupuestos</string>
-    <string name="webhooks_data_accounts">Cuentas</string>
-    <string name="webhooks_data_subscriptions">Suscripciones</string>
-    <!-- %1$s = selected date range, e.g. Today -->
-    <string name="webhooks_editor_range">Rango: %1$s</string>
-    <string name="webhooks_editor_range_hint">Desde el último envío correcto se mandan los cambios y las eliminaciones de transacciones. Los presupuestos, las cuentas y las suscripciones se envían como están ahora.</string>
-    <string name="webhooks_editor_start_date">Fecha de inicio (YYYY-MM-DD)</string>
-    <string name="webhooks_editor_end_date">Fecha de fin (YYYY-MM-DD)</string>
-    <string name="webhooks_editor_headers_section">Encabezados personalizados</string>
-    <string name="webhooks_editor_headers_hint">Los valores de los encabezados están ocultos y solo se envían a este endpoint. Las pruebas usan datos financieros ficticios y los encabezados que configuraste.</string>
-    <string name="webhooks_editor_header_name">Nombre del encabezado</string>
-    <string name="webhooks_editor_header_value">Valor del encabezado</string>
-    <string name="webhooks_editor_remove_header">Quitar encabezado</string>
-    <string name="webhooks_editor_add_header">Agregar encabezado</string>
-    <string name="webhooks_editor_save">Guardar webhook</string>
-    <!-- Date ranges -->
-    <string name="webhooks_range_since_last_success">Desde el último envío correcto</string>
-    <string name="webhooks_range_today">Hoy</string>
-    <string name="webhooks_range_current_week">Semana actual</string>
-    <string name="webhooks_range_current_month">Mes actual</string>
-    <string name="webhooks_range_previous_month">Mes anterior</string>
-    <string name="webhooks_range_last_30_days">Últimos 30 días</string>
-    <string name="webhooks_range_custom">Fechas personalizadas</string>
-    <!-- Status messages -->
-    <string name="webhooks_msg_saved">Webhook guardado</string>
-    <string name="webhooks_msg_interval_saved">Intervalo de sincronización guardado</string>
-    <string name="webhooks_msg_test_queued">Prueba ficticia en cola. Los resultados aparecerán en el historial.</string>
-    <string name="webhooks_msg_sync_queued">Sincronización en cola. Se enviará cuando haya conexión.</string>
-    <string name="webhooks_msg_deleted">Webhook eliminado</string>
-    <string name="webhooks_msg_action_failed">No se pudo completar la acción del webhook. Inténtalo de nuevo.</string>
-    <!-- Validation errors -->
-    <string name="webhooks_error_name_required">El nombre del webhook es obligatorio</string>
-    <string name="webhooks_error_url_required">La URL del webhook es obligatoria</string>
-    <string name="webhooks_error_url_invalid">Ingresa una URL HTTP o HTTPS válida</string>
-    <string name="webhooks_error_url_https">Usa HTTPS para endpoints remotos. HTTP solo se admite para localhost.</string>
-    <string name="webhooks_error_url_userinfo">Las URL no pueden contener datos de usuario ni fragmentos</string>
-    <string name="webhooks_error_currency">Ingresa un código de moneda válido</string>
-    <string name="webhooks_error_data_types">Elige al menos un tipo de datos</string>
-    <string name="webhooks_error_date_range">Ingresa un rango de fechas válido</string>
-    <string name="webhooks_error_header_name">Ingresa un nombre de encabezado válido</string>
-    <string name="webhooks_error_header_line_breaks">Los valores de los encabezados no pueden tener saltos de línea</string>
-    <string name="webhooks_error_header_managed">Este encabezado se gestiona automáticamente</string>
-    <string name="webhooks_error_header_unique">Los nombres de los encabezados deben ser únicos</string>
-    <!-- %1$d = minimum hours, %2$d = maximum hours -->
-    <string name="webhooks_error_interval">Ingresa un número entre %1$d y %2$d</string>
     <!-- ══ FAQ screen ══ -->
     <string name="faq_title">Preguntas frecuentes</string>
     <string name="faq_back">Atrás</string>

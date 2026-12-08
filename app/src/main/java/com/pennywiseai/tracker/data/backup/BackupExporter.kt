@@ -12,7 +12,6 @@ import com.pennywiseai.tracker.data.preferences.LearnedSendersStore
 import com.pennywiseai.tracker.data.preferences.TaughtTemplatesStore
 import com.pennywiseai.tracker.data.preferences.TrackedNotificationAppsStore
 import com.pennywiseai.tracker.data.preferences.UserPreferencesRepository
-import com.pennywiseai.tracker.data.webhook.WebhookPreferences
 import com.pennywiseai.tracker.utils.appLanguageTags
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -41,8 +40,7 @@ class BackupExporter @Inject constructor(
     private val userPreferencesRepository: UserPreferencesRepository,
     private val ignoredAccountsStore: IgnoredAccountsStore,
     private val trackedNotificationAppsStore: TrackedNotificationAppsStore,
-    private val learnedSendersStore: LearnedSendersStore,
-    private val webhookPreferences: WebhookPreferences
+    private val learnedSendersStore: LearnedSendersStore
 ) {
 
     /**
@@ -121,7 +119,6 @@ class BackupExporter @Inject constructor(
         val systemPrompt = if (privacy == ExportPrivacy.FULL) userPreferencesRepository.getSystemPrompt().first() else null
         val full = privacy == ExportPrivacy.FULL
         val settings = userPreferencesRepository.exportSettings(full).copy(
-            webhookIntervalHours = webhookPreferences.intervalHours.first(),
             appLanguage = context.appLanguageTags(),
             trackedNotificationApps = if (full) trackedNotificationAppsStore.all().sorted() else null,
             learnedSenders = if (full) learnedSendersStore.raw().toSortedMap() else null

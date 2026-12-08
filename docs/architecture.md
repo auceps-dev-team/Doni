@@ -110,8 +110,8 @@ app/
 │   ├── presentation/            # One package per feature: screens + ViewModels
 │   │   │                        #   (home, accounts, add, transactions, analytics,
 │   │   │                        #   chat, budgetgroups, categories, subscriptions,
-│   │   │                        #   loans, groups, rules, settings (+ aiaccess/,
-│   │   │                        #   webhooks/), onboarding, unrecognized, applock,
+│   │   │                        #   loans, groups, rules, settings (+ aiaccess/),
+│   │   │                        #   onboarding, unrecognized, applock,
 │   │   │                        #   permission, paywall, share, statement,
 │   │   │                        #   exchangerates, common)
 │   ├── ui/                      # Shared UI, imported by features and the shell
@@ -133,7 +133,7 @@ app/
 │   │   └── mapper/
 │   ├── di/                      # Hilt modules (DatabaseModule, etc.)
 │   ├── receiver/                # SMS / notification entry points
-│   ├── worker/                  # WorkManager jobs and the schedulers that enqueue them (SMS scan, webhook sync, scheduled backups)
+│   ├── worker/                  # WorkManager jobs and the schedulers that enqueue them (SMS scan, scheduled backups)
 │   │   └── smsscan/             # The SMS scan's stages: source, classifier, pipeline, writer, cleanup
 │   ├── widget/                  # Home-screen widgets
 │   ├── billing/                 # Play Billing, license keys, EntitlementGate

@@ -231,8 +231,6 @@
     <string name="settings_developer_section">Msanidi</string>
     <string name="settings_developer_mode_title">Hali ya Msanidi</string>
     <string name="settings_developer_mode_subtitle">Onyesha taarifa za kiufundi kwenye gumzo</string>
-    <string name="settings_webhooks_subtitle">Tuma data uliyochagua kwenye endpoint yako</string>
-    <string name="settings_webhooks_subtitle_pro">Pro · Tuma data uliyochagua kwenye endpoint yako</string>
     <!-- Support & Community -->
     <string name="settings_help_faq_title">Msaada &amp; Maswali</string>
     <string name="settings_help_faq_subtitle">Maswali yanayoulizwa mara kwa mara na msaada</string>
@@ -280,109 +278,6 @@
     <string name="appearance_font_system">Mfumo</string>
     <string name="appearance_font_system_subtitle">Lugha zote</string>
     <string name="appearance_font_sn_pro_subtitle">Mviringo</string>
-    <!-- ══ Webhooks screen ══ -->
-    <string name="webhooks_title_add">Ongeza webhook</string>
-    <string name="webhooks_title_edit">Hariri webhook</string>
-    <string name="webhooks_title_history">Historia ya utumaji</string>
-    <string name="webhooks_back">Rudi</string>
-    <string name="webhooks_pro_body">Usawazishaji wa webhook ni kipengele cha Pro. Tuma data ya kifedha uliyochagua kwenye endpoint yako mwenyewe kiotomatiki.</string>
-    <string name="webhooks_unlock_pro">Fungua kwa Pro</string>
-    <string name="webhooks_intro">Webhooks hutuma data ya kifedha uliyochagua nje ya kifaa hiki kwenda endpoint unayochagua. Washa tu endpoint unazoziamini. Tumia HTTPS kulinda data na vitambulisho.</string>
-    <string name="webhooks_add">Ongeza webhook</string>
-    <string name="webhooks_interval_label">Muda wa usawazishaji kwa saa</string>
-    <string name="webhooks_interval_hint">Saa 1–24. Android inaweza kuchelewesha utumaji wa chinichini.</string>
-    <string name="webhooks_interval_apply">Tekeleza</string>
-    <string name="webhooks_sync_all_now">Sawazisha webhooks zilizowashwa sasa</string>
-    <string name="webhooks_empty">Hakuna webhooks zilizohifadhiwa</string>
-    <!-- Webhook card -->
-    <string name="webhooks_auto_sync_on">Usawazishaji wa kiotomatiki umewashwa</string>
-    <string name="webhooks_auto_sync_off">Usawazishaji wa kiotomatiki umezimwa</string>
-    <!-- %1$s = date and time of the last sync -->
-    <string name="webhooks_last_sync">Usawazishaji wa mwisho: %1$s</string>
-    <string name="webhooks_action_edit">Hariri</string>
-    <string name="webhooks_action_test">Jaribu</string>
-    <string name="webhooks_action_sync">Sawazisha</string>
-    <string name="webhooks_action_history">Historia</string>
-    <!-- %1$s = webhook name -->
-    <string name="webhooks_action_delete_cd">Futa %1$s</string>
-    <!-- Delete dialog -->
-    <string name="webhooks_delete_title">Ufute webhook?</string>
-    <!-- %1$s = webhook name -->
-    <string name="webhooks_delete_body">Ufute %1$s pamoja na historia yake ya utumaji?</string>
-    <string name="webhooks_delete_confirm">Futa</string>
-    <string name="webhooks_delete_cancel">Ghairi</string>
-    <!-- Delivery history -->
-    <string name="webhooks_history_empty">Bado hakuna kilichotumwa. Kazi iliyo kwenye foleni inasubiri mtandao.</string>
-    <string name="webhooks_history_delivered">Imetumwa</string>
-    <string name="webhooks_history_failed">Imeshindwa</string>
-    <!-- %1$s = what started the delivery (e.g. Manual), %2$s = date and time -->
-    <plurals name="webhooks_history_batches">
-        <item quantity="one">Utumaji una kundi %1$d</item>
-        <item quantity="other">Utumaji una makundi %1$d</item>
-    </plurals>
-    <string name="webhooks_reason_manual">Kwa mkono</string>
-    <string name="webhooks_reason_interval">Kwa muda</string>
-    <string name="webhooks_reason_scheduled">Iliyopangwa</string>
-    <string name="webhooks_reason_test">Jaribio</string>
-    <!-- Editor -->
-    <string name="webhooks_editor_name">Jina</string>
-    <string name="webhooks_editor_url">URL ya endpoint ya HTTPS</string>
-    <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="one">PennyWise itatuma data ya kifedha uliyochagua nje ya simu hii kwenda URL hii kila saa %1$d. Android inaweza kuchelewesha utumaji wa chinichini. Tumia tu URL unayoiamini.</item>
-        <item quantity="other">PennyWise itatuma data ya kifedha uliyochagua nje ya simu hii kwenda URL hii kila baada ya saa %1$d. Android inaweza kuchelewesha utumaji wa chinichini. Tumia tu URL unayoiamini.</item>
-    </plurals>
-    <string name="webhooks_editor_auto_off_warning">Utumaji wa kiotomatiki umezimwa. Usawazishaji wa mkono hutuma data ya kifedha uliyochagua nje ya simu hii kwenda URL hii. Tumia tu URL unayoiamini.</string>
-    <string name="webhooks_editor_http_warning">HTTP hutuma data na vitambulisho vya header bila usimbaji fiche.</string>
-    <string name="webhooks_editor_currency">Msimbo wa sarafu</string>
-    <string name="webhooks_editor_enable_auto">Washa utumaji wa kiotomatiki</string>
-    <string name="webhooks_editor_data_section">Data ya kutuma</string>
-    <string name="webhooks_data_summary">Muhtasari</string>
-    <string name="webhooks_data_transactions">Miamala</string>
-    <string name="webhooks_data_budgets">Bajeti</string>
-    <string name="webhooks_data_accounts">Akaunti</string>
-    <string name="webhooks_data_subscriptions">Usajili</string>
-    <!-- %1$s = selected date range, e.g. Today -->
-    <string name="webhooks_editor_range">Muda: %1$s</string>
-    <string name="webhooks_editor_range_hint">\"Tangu mafanikio ya mwisho\" hutuma mabadiliko ya miamala na rekodi za yaliyofutwa. Bajeti, akaunti na usajili ni hali ya sasa.</string>
-    <string name="webhooks_editor_start_date">Tarehe ya kuanza (YYYY-MM-DD)</string>
-    <string name="webhooks_editor_end_date">Tarehe ya mwisho (YYYY-MM-DD)</string>
-    <string name="webhooks_editor_headers_section">Headers maalum</string>
-    <string name="webhooks_editor_headers_hint">Thamani za header zimefichwa na hutumwa kwa endpoint hii tu. Majaribio hutumia data bandia ya kifedha na headers ulizoweka.</string>
-    <string name="webhooks_editor_header_name">Jina la header</string>
-    <string name="webhooks_editor_header_value">Thamani ya header</string>
-    <string name="webhooks_editor_remove_header">Ondoa header</string>
-    <string name="webhooks_editor_add_header">Ongeza header</string>
-    <string name="webhooks_editor_save">Hifadhi webhook</string>
-    <!-- Date ranges -->
-    <string name="webhooks_range_since_last_success">Tangu mafanikio ya mwisho</string>
-    <string name="webhooks_range_today">Leo</string>
-    <string name="webhooks_range_current_week">Wiki hii</string>
-    <string name="webhooks_range_current_month">Mwezi huu</string>
-    <string name="webhooks_range_previous_month">Mwezi uliopita</string>
-    <string name="webhooks_range_last_30_days">Siku 30 zilizopita</string>
-    <string name="webhooks_range_custom">Tarehe maalum</string>
-    <!-- Status messages -->
-    <string name="webhooks_msg_saved">Webhook imehifadhiwa</string>
-    <string name="webhooks_msg_interval_saved">Muda wa usawazishaji umehifadhiwa</string>
-    <string name="webhooks_msg_test_queued">Jaribio bandia limewekwa kwenye foleni. Matokeo ya utumaji yataonekana kwenye historia.</string>
-    <string name="webhooks_msg_sync_queued">Usawazishaji umewekwa kwenye foleni. Utumaji utafanyika ukiwa mtandaoni.</string>
-    <string name="webhooks_msg_deleted">Webhook imefutwa</string>
-    <string name="webhooks_msg_action_failed">Imeshindwa kukamilisha kitendo cha webhook. Jaribu tena.</string>
-    <!-- Validation errors -->
-    <string name="webhooks_error_name_required">Jina la webhook linahitajika</string>
-    <string name="webhooks_error_url_required">URL ya webhook inahitajika</string>
-    <string name="webhooks_error_url_invalid">Weka URL sahihi ya HTTP au HTTPS</string>
-    <string name="webhooks_error_url_https">Tumia HTTPS kwa endpoint za mbali. HTTP inaruhusiwa kwa localhost tu.</string>
-    <string name="webhooks_error_url_userinfo">URL haziwezi kuwa na taarifa za mtumiaji au fragments</string>
-    <string name="webhooks_error_currency">Weka msimbo sahihi wa sarafu</string>
-    <string name="webhooks_error_data_types">Chagua angalau aina moja ya data</string>
-    <string name="webhooks_error_date_range">Weka kipindi sahihi cha tarehe</string>
-    <string name="webhooks_error_header_name">Weka jina sahihi la header</string>
-    <string name="webhooks_error_header_line_breaks">Thamani za header haziwezi kuwa na mistari mipya</string>
-    <string name="webhooks_error_header_managed">Header hii inasimamiwa kiotomatiki</string>
-    <string name="webhooks_error_header_unique">Majina ya header lazima yawe tofauti</string>
-    <!-- %1$d = minimum hours, %2$d = maximum hours -->
-    <string name="webhooks_error_interval">Weka namba kati ya %1$d na %2$d</string>
     <!-- ══ FAQ screen ══ -->
     <string name="faq_title">Maswali</string>
     <string name="faq_back">Rudi</string>

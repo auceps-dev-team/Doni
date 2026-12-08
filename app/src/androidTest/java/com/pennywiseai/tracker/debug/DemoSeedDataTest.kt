@@ -64,7 +64,6 @@ class DemoSeedDataTest {
             )
             assertEquals(2, db.goalDao().observeEffectiveContributions().first().size)
             assertEquals(2, db.chatDao().getMessageCount())
-            assertTrue(db.webhookProfileDao().enabled().isEmpty())
 
             val categories = db.categoryDao().getAllCategoriesList().expandWithChildren(setOf("Food & Dining"))
             val splits = db.transactionSplitDao()

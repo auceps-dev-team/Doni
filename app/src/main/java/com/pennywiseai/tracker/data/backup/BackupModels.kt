@@ -338,6 +338,8 @@ data class SettingsSnapshot(
     val stringSets: Map<String, List<String>?> = emptyMap(),
 
     // Settings kept outside the main store. Null = leave the device's alone.
+    // Doni has no webhooks since T02: always written as null and never read. The key
+    // stays so the format keeps every key it has shipped (backup-maintainer skill).
     @SerialName("webhook_interval_hours")
     val webhookIntervalHours: Int? = null,
 

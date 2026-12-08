@@ -99,7 +99,7 @@ class FullUpgradeTest {
             val legacySource = dao.getTransactionById(6)!!
             assertNotNull(legacySource.transferPairId)
             assertEquals(legacySource.transferPairId, dao.getTransactionById(7)!!.transferPairId)
-            // Linking isn't an edit: webhook sync goes by updated_at.
+            // Linking isn't an edit, so the migration leaves updated_at alone.
             assertEquals(LocalDateTime.of(2026, 1, 1, 10, 0), source.updatedAt)
         } finally { db.close() }
     }

@@ -31,7 +31,7 @@ class PortableLoanBackupImportTest {
         .setDriver(AndroidSQLiteDriver()).build()
     private val importer = BackupImporter(
         context, db, mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true),
-        mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true)
+        mockk(relaxed = true), mockk(relaxed = true)
     )
     private val backup = """
         {"_format":"PennyWise Backup v1.3","metadata":{"device":"iPhone"},"database":{

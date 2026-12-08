@@ -249,9 +249,6 @@
     <string name="settings_developer_section">Для распрацоўшчыкаў</string>
     <string name="settings_developer_mode_title">Рэжым распрацоўшчыка</string>
     <string name="settings_developer_mode_subtitle">Паказваць тэхнічную інфармацыю ў чаце</string>
-    <string name="settings_webhooks_title">Вэбхукі</string>
-    <string name="settings_webhooks_subtitle">Адпраўляць абраныя даныя на ваш сервер</string>
-    <string name="settings_webhooks_subtitle_pro">Pro · Адпраўляць абраныя даныя на ваш сервер</string>
     <!-- Support & Community -->
     <string name="settings_help_faq_title">Даведка і FAQ</string>
     <string name="settings_help_faq_subtitle">Частыя пытанні і дапамога</string>
@@ -298,114 +295,6 @@
     <string name="appearance_font_system">Сістэмны</string>
     <string name="appearance_font_system_subtitle">Усе мовы</string>
     <string name="appearance_font_sn_pro_subtitle">Акруглены</string>
-    <!-- ══ Webhooks screen ══ -->
-    <string name="webhooks_title">Вэбхукі</string>
-    <string name="webhooks_title_add">Дадаць вэбхук</string>
-    <string name="webhooks_title_edit">Змяніць вэбхук</string>
-    <string name="webhooks_title_history">Гісторыя адправак</string>
-    <string name="webhooks_back">Назад</string>
-    <string name="webhooks_pro_body">Сінхранізацыя праз вэбхукі — функцыя Pro. Аўтаматычна адпраўляйце абраныя фінансавыя даныя на свой сервер.</string>
-    <string name="webhooks_unlock_pro">Адкрыць з Pro</string>
-    <string name="webhooks_intro">Вэбхукі адпраўляюць абраныя фінансавыя даныя за межы гэтай прылады на адрас, які вы выбіраеце. Уключайце толькі адрасы, якім давяраеце. Выкарыстоўвайце HTTPS, каб абараніць даныя і ўліковыя даныя.</string>
-    <string name="webhooks_add">Дадаць вэбхук</string>
-    <string name="webhooks_interval_label">Інтэрвал сінхранізацыі ў гадзінах</string>
-    <string name="webhooks_interval_hint">1–24 гадзіны. Android можа затрымліваць фонавую адпраўку.</string>
-    <string name="webhooks_interval_apply">Ужыць</string>
-    <string name="webhooks_sync_all_now">Сінхранізаваць уключаныя вэбхукі зараз</string>
-    <string name="webhooks_empty">Няма захаваных вэбхукаў</string>
-    <!-- Webhook card -->
-    <string name="webhooks_auto_sync_on">Аўтасінхранізацыя ўключана</string>
-    <string name="webhooks_auto_sync_off">Аўтасінхранізацыя адключана</string>
-    <!-- %1$s = date and time of the last sync -->
-    <string name="webhooks_last_sync">Апошняя сінхранізацыя: %1$s</string>
-    <string name="webhooks_action_edit">Змяніць</string>
-    <string name="webhooks_action_test">Тэст</string>
-    <string name="webhooks_action_sync">Сінхранізаваць</string>
-    <string name="webhooks_action_history">Гісторыя</string>
-    <!-- %1$s = webhook name -->
-    <string name="webhooks_action_delete_cd">Выдаліць %1$s</string>
-    <!-- Delete dialog -->
-    <string name="webhooks_delete_title">Выдаліць вэбхук?</string>
-    <!-- %1$s = webhook name -->
-    <string name="webhooks_delete_body">Выдаліць %1$s і гісторыю яго адправак?</string>
-    <string name="webhooks_delete_confirm">Выдаліць</string>
-    <string name="webhooks_delete_cancel">Скасаваць</string>
-    <!-- Delivery history -->
-    <string name="webhooks_history_empty">Адправак пакуль няма. Задачы ў чарзе чакаюць падключэння да сеткі.</string>
-    <string name="webhooks_history_delivered">Дастаўлена</string>
-    <string name="webhooks_history_failed">Памылка</string>
-    <!-- %1$s = what started the delivery (e.g. Manual), %2$s = date and time -->
-    <plurals name="webhooks_history_batches">
-        <item quantity="one">Адпраўка складаецца з %1$d пакета</item>
-        <item quantity="few">Адпраўка складаецца з %1$d пакетаў</item>
-        <item quantity="many">Адпраўка складаецца з %1$d пакетаў</item>
-        <item quantity="other">Адпраўка складаецца з %1$d пакета</item>
-    </plurals>
-    <string name="webhooks_reason_manual">Уручную</string>
-    <string name="webhooks_reason_interval">Па інтэрвале</string>
-    <string name="webhooks_reason_scheduled">Па раскладзе</string>
-    <string name="webhooks_reason_test">Тэст</string>
-    <!-- Editor -->
-    <string name="webhooks_editor_name">Назва</string>
-    <string name="webhooks_editor_url">URL-адрас HTTPS</string>
-    <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="one">PennyWise будзе адпраўляць абраныя фінансавыя даныя за межы гэтага тэлефона на гэты URL кожную %1$d гадзіну. Android можа затрымліваць фонавую адпраўку. Выкарыстоўвайце толькі URL, якому давяраеце.</item>
-        <item quantity="few">PennyWise будзе адпраўляць абраныя фінансавыя даныя за межы гэтага тэлефона на гэты URL кожныя %1$d гадзіны. Android можа затрымліваць фонавую адпраўку. Выкарыстоўвайце толькі URL, якому давяраеце.</item>
-        <item quantity="many">PennyWise будзе адпраўляць абраныя фінансавыя даныя за межы гэтага тэлефона на гэты URL кожныя %1$d гадзін. Android можа затрымліваць фонавую адпраўку. Выкарыстоўвайце толькі URL, якому давяраеце.</item>
-        <item quantity="other">PennyWise будзе адпраўляць абраныя фінансавыя даныя за межы гэтага тэлефона на гэты URL кожныя %1$d гадзіны. Android можа затрымліваць фонавую адпраўку. Выкарыстоўвайце толькі URL, якому давяраеце.</item>
-    </plurals>
-    <string name="webhooks_editor_auto_off_warning">Аўтаматычная адпраўка адключана. Ручная сінхранізацыя адпраўляе абраныя фінансавыя даныя за межы гэтага тэлефона на гэты URL. Выкарыстоўвайце толькі URL, якому давяраеце.</string>
-    <string name="webhooks_editor_http_warning">HTTP перадае даныя і ўліковыя даныя ў загалоўках без шыфравання.</string>
-    <string name="webhooks_editor_currency">Код валюты</string>
-    <string name="webhooks_editor_enable_auto">Уключыць аўтаматычную адпраўку</string>
-    <string name="webhooks_editor_data_section">Што адпраўляць</string>
-    <string name="webhooks_data_summary">Зводка</string>
-    <string name="webhooks_data_transactions">Транзакцыі</string>
-    <string name="webhooks_data_budgets">Бюджэты</string>
-    <string name="webhooks_data_accounts">Рахункі</string>
-    <string name="webhooks_data_subscriptions">Падпіскі</string>
-    <!-- %1$s = selected date range, e.g. Today -->
-    <string name="webhooks_editor_range">Перыяд: %1$s</string>
-    <string name="webhooks_editor_range_hint">«З апошняй паспяховай» адпраўляе змены транзакцый і запісы пра выдаленні. Бюджэты, рахункі і падпіскі адпраўляюцца ў бягучым стане.</string>
-    <string name="webhooks_editor_start_date">Дата пачатку (ГГГГ-ММ-ДД)</string>
-    <string name="webhooks_editor_end_date">Дата заканчэння (ГГГГ-ММ-ДД)</string>
-    <string name="webhooks_editor_headers_section">Свае загалоўкі</string>
-    <string name="webhooks_editor_headers_hint">Значэнні загалоўкаў схаваны і адпраўляюцца толькі на гэты адрас. Тэсты выкарыстоўваюць штучныя фінансавыя даныя і вашы загалоўкі.</string>
-    <string name="webhooks_editor_header_name">Назва загалоўка</string>
-    <string name="webhooks_editor_header_value">Значэнне загалоўка</string>
-    <string name="webhooks_editor_remove_header">Выдаліць загаловак</string>
-    <string name="webhooks_editor_add_header">Дадаць загаловак</string>
-    <string name="webhooks_editor_save">Захаваць вэбхук</string>
-    <!-- Date ranges -->
-    <string name="webhooks_range_since_last_success">З апошняй паспяховай</string>
-    <string name="webhooks_range_today">Сёння</string>
-    <string name="webhooks_range_current_week">Бягучы тыдзень</string>
-    <string name="webhooks_range_current_month">Бягучы месяц</string>
-    <string name="webhooks_range_previous_month">Мінулы месяц</string>
-    <string name="webhooks_range_last_30_days">Апошнія 30 дзён</string>
-    <string name="webhooks_range_custom">Свае даты</string>
-    <!-- Status messages -->
-    <string name="webhooks_msg_saved">Вэбхук захаваны</string>
-    <string name="webhooks_msg_interval_saved">Інтэрвал сінхранізацыі захаваны</string>
-    <string name="webhooks_msg_test_queued">Тэст пастаўлены ў чаргу. Вынікі адпраўкі з\'явяцца ў гісторыі.</string>
-    <string name="webhooks_msg_sync_queued">Сінхранізацыя ў чарзе. Адпраўка адбудзецца, калі з\'явіцца сетка.</string>
-    <string name="webhooks_msg_deleted">Вэбхук выдалены</string>
-    <string name="webhooks_msg_action_failed">Не ўдалося выканаць дзеянне з вэбхукам. Паспрабуйце зноў.</string>
-    <!-- Validation errors -->
-    <string name="webhooks_error_name_required">Увядзіце назву вэбхука</string>
-    <string name="webhooks_error_url_required">Увядзіце URL вэбхука</string>
-    <string name="webhooks_error_url_invalid">Увядзіце правільны URL з HTTP або HTTPS</string>
-    <string name="webhooks_error_url_https">Для аддаленых адрасоў выкарыстоўвайце HTTPS. HTTP падтрымліваецца толькі для localhost.</string>
-    <string name="webhooks_error_url_userinfo">URL не можа змяшчаць даныя карыстальніка або фрагменты</string>
-    <string name="webhooks_error_currency">Увядзіце правільны код валюты</string>
-    <string name="webhooks_error_data_types">Абярыце хаця б адзін тып даных</string>
-    <string name="webhooks_error_date_range">Увядзіце правільны дыяпазон дат</string>
-    <string name="webhooks_error_header_name">Увядзіце правільную назву загалоўка</string>
-    <string name="webhooks_error_header_line_breaks">Значэнні загалоўкаў не могуць змяшчаць пераносы радкоў</string>
-    <string name="webhooks_error_header_managed">Гэты загаловак задаецца аўтаматычна</string>
-    <string name="webhooks_error_header_unique">Назвы загалоўкаў не павінны паўтарацца</string>
-    <!-- %1$d = minimum hours, %2$d = maximum hours -->
-    <string name="webhooks_error_interval">Увядзіце лік ад %1$d да %2$d</string>
     <!-- ══ FAQ screen ══ -->
     <string name="faq_back">Назад</string>
     <string name="faq_collapse">Згарнуць</string>

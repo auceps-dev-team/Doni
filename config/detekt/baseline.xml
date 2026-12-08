@@ -85,8 +85,6 @@
     <ID>ComplexCondition:TaughtTemplatesStore.kt$TaughtTemplatesStore.Companion$version &gt; TaughtTemplate.CURRENT_VERSION || id.isBlank() || senderKey.isBlank() || currency.length != 3 || !currency.all { it in 'A'..'Z' }</ID>
     <ID>ComplexCondition:TransactionDetailViewModel.kt$TransactionDetailViewModel$toSave.transactionType == TransactionType.TRANSFER &amp;&amp; toSave.fromAccount != null &amp;&amp; toSave.toAccount != null &amp;&amp; toSave.fromAccount == toSave.toAccount &amp;&amp; (toSave.fromBankName == null || toSave.toBankName == null || toSave.fromBankName == toSave.toBankName)</ID>
     <ID>ComplexCondition:TransactionsScreen.kt$!processedNavParams &amp;&amp; (initialCategory != null || initialMerchant != null || initialPeriod != null || initialCurrency != null || initialAccount != null || initialTag != null)</ID>
-    <ID>ComplexCondition:WebhookRepository.kt$WebhookRepository$old != null &amp;&amp; (old.url != entity.url || old.currency != entity.currency || old.rangePreset != entity.rangePreset || old.customStart != entity.customStart || old.customEnd != entity.customEnd)</ID>
-    <ID>ComplexCondition:WebhookValidation.kt$WebhookValidation$draft.rangePreset == WebhookRangePreset.CUSTOM &amp;&amp; (draft.customStart == null || draft.customEnd == null || draft.customStart &gt; draft.customEnd)</ID>
     <ID>ComplexCondition:XlsxReader.kt$XlsxReader$bytes.size &gt;= 2 &amp;&amp; (bytes[0] == 0xFE.toByte() &amp;&amp; bytes[1] == 0xFF.toByte() || bytes[0] == 0xFF.toByte() &amp;&amp; bytes[1] == 0xFE.toByte())</ID>
     <ID>ComplexCondition:XlsxReader.kt$XlsxReader$name == SHARED_STRINGS || name == WORKBOOK || name == WORKBOOK_RELS || (name.startsWith("xl/worksheets/") &amp;&amp; name.endsWith(".xml"))</ID>
     <ID>ConstructorParameterNaming:LicenseClient.kt$LicenseClient.ActivateRequest$val license_key: String</ID>
@@ -296,10 +294,6 @@
     <ID>CyclomaticComplexMethod:UAEBankParser.kt$UAEBankParser$override fun extractTransactionType(message: String): TransactionType?</ID>
     <ID>CyclomaticComplexMethod:UnionBankParser.kt$UnionBankParser$private fun parseUPIMerchant(vpa: String): String</ID>
     <ID>CyclomaticComplexMethod:UnrecognizedSmsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun UnrecognizedSmsScreen( modifier: Modifier = Modifier, onNavigateBack: () -&gt; Unit, onAddSuggestion: (AddTransaction) -&gt; Unit, viewModel: UnrecognizedSmsViewModel = hiltViewModel() )</ID>
-    <ID>CyclomaticComplexMethod:WebhookDeliveryService.kt$WebhookDeliveryService$private suspend fun sendWithRedirects( initialUrl: String, headers: List&lt;WebhookHeader&gt;, body: ByteArray ): WebhookAttemptResult</ID>
-    <ID>CyclomaticComplexMethod:WebhookSyncManager.kt$WebhookSyncManager$suspend fun syncProfile(id: String, reason: WebhookSyncReason, test: Boolean = false): WebhookSyncRunResult</ID>
-    <ID>CyclomaticComplexMethod:WebhookValidation.kt$WebhookValidation$fun validateDraft(draft: WebhookProfileDraft): ResText?</ID>
-    <ID>CyclomaticComplexMethod:WebhooksScreen.kt$@Composable fun WebhooksScreen(onNavigateBack: () -&gt; Unit, viewModel: WebhooksViewModel = hiltViewModel())</ID>
     <ID>CyclomaticComplexMethod:YesBankParser.kt$YesBankParser$override fun extractTransactionType(message: String): TransactionType?</ID>
     <ID>CyclomaticComplexMethod:ZemenBankParser.kt$ZemenBankParser$override fun extractMerchant(message: String, sender: String): String?</ID>
     <ID>DestructuringDeclarationWithTooManyEntries:BigDecimal.kt$BigDecimal.Companion$val (sign, intPart, fracPart, exp) = m.destructured</ID>
@@ -607,9 +601,6 @@
     <ID>LongMethod:UnrecognizedSmsScreen.kt$@Composable private fun UnrecognizedSmsItem( message: UnrecognizedSmsEntity, suggestion: ParsedTransaction?, onAddSuggestion: (ParsedTransaction) -&gt; Unit, formatChanged: Boolean, onTeach: () -&gt; Unit, onDelete: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
     <ID>LongMethod:UnrecognizedSmsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun UnrecognizedSmsScreen( modifier: Modifier = Modifier, onNavigateBack: () -&gt; Unit, onAddSuggestion: (AddTransaction) -&gt; Unit, viewModel: UnrecognizedSmsViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:UpgradeSheet.kt$@Composable private fun CelebrationContent(onContinue: () -&gt; Unit)</ID>
-    <ID>LongMethod:WebhookDeliveryService.kt$WebhookDeliveryService$private suspend fun sendWithRedirects( initialUrl: String, headers: List&lt;WebhookHeader&gt;, body: ByteArray ): WebhookAttemptResult</ID>
-    <ID>LongMethod:WebhooksScreen.kt$@Composable fun WebhooksScreen(onNavigateBack: () -&gt; Unit, viewModel: WebhooksViewModel = hiltViewModel())</ID>
-    <ID>LongMethod:WebhooksScreen.kt$@OptIn(ExperimentalLayoutApi::class) @Composable private fun WebhookEditor(editor: WebhookEditorState, interval: Int, update: ((WebhookEditorState) -&gt; WebhookEditorState) -&gt; Unit)</ID>
     <ID>LongMethod:ZemenBankParser.kt$ZemenBankParser$override fun extractMerchant(message: String, sender: String): String?</ID>
     <ID>LongParameterList:AccountBalanceRepository.kt$AccountBalanceRepository$( accountLast4: String?, incoming: Boolean, revert: Boolean, amount: BigDecimal, transactionId: Long?, bankName: String? = null )</ID>
     <ID>LongParameterList:AccountBalanceRepository.kt$AccountBalanceRepository$( bankName: String, accountLast4: String, balance: BigDecimal, timestamp: LocalDateTime, smsSource: String? = null, sourceType: String? = null, currency: String = "INR" )</ID>
@@ -778,8 +769,6 @@
     <ID>LongParameterList:UnrecognizedSmsScreen.kt$( message: UnrecognizedSmsEntity, suggestion: ParsedTransaction?, onAddSuggestion: (ParsedTransaction) -&gt; Unit, formatChanged: Boolean, onTeach: () -&gt; Unit, onDelete: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
     <ID>LongParameterList:UnrecognizedSmsViewModel.kt$UnrecognizedSmsViewModel$( @param:ApplicationContext private val context: Context, private val unrecognizedSmsRepository: UnrecognizedSmsRepository, private val learnedSendersStore: LearnedSendersStore, private val trackedAppsStore: TrackedNotificationAppsStore, private val taughtTemplatesStore: TaughtTemplatesStore, private val taughtMessageBooker: TaughtMessageBooker, private val smsInboxReader: SmsInboxReader )</ID>
     <ID>LongParameterList:UpgradeSheet.kt$( state: UpgradeUiState, onRestore: () -&gt; Unit, onCelebrationComplete: () -&gt; Unit, onShowLicenseDialog: () -&gt; Unit, onRemoveLicense: () -&gt; Unit, onHelp: () -&gt; Unit, )</ID>
-    <ID>LongParameterList:WebhookPayloadBuilder.kt$WebhookPayloadBuilder$( private val transactions: TransactionRepository, private val budgets: BudgetRepository, private val accounts: AccountBalanceRepository, private val budgetGroups: BudgetGroupRepository, private val preferences: UserPreferencesRepository, private val subscriptions: SubscriptionRepository, private val splits: TransactionSplitDao )</ID>
-    <ID>LongParameterList:WebhooksScreen.kt$( profile: WebhookProfileEntity, enabled: Boolean, modifier: Modifier, onEdit: () -&gt; Unit, onEnabled: (Boolean) -&gt; Unit, onTest: () -&gt; Unit, onSync: () -&gt; Unit, onHistory: () -&gt; Unit, onDelete: () -&gt; Unit )</ID>
     <ID>LoopWithTooManyJumpStatements:AiSessionService.kt$AiSessionService$for</ID>
     <ID>LoopWithTooManyJumpStatements:AnalyticsRows.kt$for</ID>
     <ID>LoopWithTooManyJumpStatements:AnalyticsViewModel.kt$AnalyticsViewModel$for</ID>
@@ -1643,21 +1632,6 @@
     <ID>MagicNumber:UpgradeSheet.kt$50</ID>
     <ID>MagicNumber:UserPreferencesRepository.kt$UserPreferencesRepository$3</ID>
     <ID>MagicNumber:UserPreferencesRepository.kt$UserPreferencesRepository$31</ID>
-    <ID>MagicNumber:WebhookDeliveryService.kt$WebhookDeliveryService$15_000</ID>
-    <ID>MagicNumber:WebhookDeliveryService.kt$WebhookDeliveryService$1_000L</ID>
-    <ID>MagicNumber:WebhookDeliveryService.kt$WebhookDeliveryService$200</ID>
-    <ID>MagicNumber:WebhookDeliveryService.kt$WebhookDeliveryService$299</ID>
-    <ID>MagicNumber:WebhookDeliveryService.kt$WebhookDeliveryService$3</ID>
-    <ID>MagicNumber:WebhookDeliveryService.kt$WebhookDeliveryService$300</ID>
-    <ID>MagicNumber:WebhookDeliveryService.kt$WebhookDeliveryService$30_000</ID>
-    <ID>MagicNumber:WebhookDeliveryService.kt$WebhookDeliveryService$399</ID>
-    <ID>MagicNumber:WebhookDeliveryService.kt$WebhookDeliveryService$443</ID>
-    <ID>MagicNumber:WebhookPayloadBuilder.kt$1970</ID>
-    <ID>MagicNumber:WebhookPayloadBuilder.kt$29</ID>
-    <ID>MagicNumber:WebhookPayloadBuilder.kt$4</ID>
-    <ID>MagicNumber:WebhookPayloadBuilder.kt$WebhookPayloadBuilder$250</ID>
-    <ID>MagicNumber:WebhookPreferences.kt$WebhookPreferences$24</ID>
-    <ID>MagicNumber:WebhookPreferences.kt$WebhookPreferences$6</ID>
     <ID>MagicNumber:XlsxReader.kt$XlsxReader$26</ID>
     <ID>MagicNumber:XlsxReader.kt$XlsxReader$32</ID>
     <ID>MagicNumber:XlsxReader.kt$XlsxReader$4096</ID>
@@ -2343,10 +2317,6 @@
     <ID>ReturnCount:UnrecognizedSmsViewModel.kt$UnrecognizedSmsViewModel$fun saveTeach()</ID>
     <ID>ReturnCount:UtkarshBankParser.kt$UtkarshBankParser$override fun extractAccountLast4(message: String): String?</ID>
     <ID>ReturnCount:UtkarshBankParser.kt$UtkarshBankParser$override fun extractMerchant(message: String, sender: String): String?</ID>
-    <ID>ReturnCount:WebhookDeliveryService.kt$WebhookDeliveryService$private fun sameOrigin(currentUrl: String, originAuthority: String?): Boolean</ID>
-    <ID>ReturnCount:WebhookDeliveryService.kt$WebhookDeliveryService$private suspend fun sendWithRedirects( initialUrl: String, headers: List&lt;WebhookHeader&gt;, body: ByteArray ): WebhookAttemptResult</ID>
-    <ID>ReturnCount:WebhookDeliveryService.kt$WebhookDeliveryService$suspend fun deliver( url: String, headers: List&lt;WebhookHeader&gt;, payload: WebhookEnvelope ): WebhookAttemptResult</ID>
-    <ID>ReturnCount:WebhookValidation.kt$WebhookValidation$fun validateDraft(draft: WebhookProfileDraft): ResText?</ID>
     <ID>ReturnCount:WeeklySummaryWorker.kt$WeeklySummaryWorker$override suspend fun doWork(): Result</ID>
     <ID>ReturnCount:WidgetUi.kt$private fun Context.readsAgainstDevice(): Boolean</ID>
     <ID>ReturnCount:XlsxReader.kt$XlsxReader$private fun firstSheetPath(parts: Map&lt;String, ByteArray&gt;): String?</ID>
@@ -2403,9 +2373,6 @@
     <ID>SwallowedException:SupportWebOption.kt$e: ActivityNotFoundException</ID>
     <ID>SwallowedException:TransactionDetailViewModel.kt$TransactionDetailViewModel$e: Exception</ID>
     <ID>SwallowedException:TransactionsViewModel.kt$TransactionsViewModel$e: IllegalArgumentException</ID>
-    <ID>SwallowedException:WebhookDeliveryService.kt$WebhookDeliveryService$e: Exception</ID>
-    <ID>SwallowedException:WebhookSyncManager.kt$WebhookSyncManager$e: Exception</ID>
-    <ID>SwallowedException:WebhooksViewModel.kt$WebhooksViewModel$e: Exception</ID>
     <ID>SwallowedException:WhatsNew.kt$WhatsNewContent$e: Exception</ID>
     <ID>SwallowedException:WidgetUi.kt$WidgetPrivacy.Companion$e: Exception</ID>
     <ID>ThrowsCount:BigDecimal.kt$BigDecimal.Companion$private fun parse(text: String): Pair&lt;Long, Int&gt;</ID>
@@ -2482,9 +2449,6 @@
     <ID>TooGenericExceptionCaught:TaughtMessageBooker.kt$TaughtMessageBooker$e: Exception</ID>
     <ID>TooGenericExceptionCaught:TransactionDetailViewModel.kt$TransactionDetailViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:UnrecognizedSmsViewModel.kt$UnrecognizedSmsViewModel$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:WebhookDeliveryService.kt$WebhookDeliveryService$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:WebhookSyncManager.kt$WebhookSyncManager$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:WebhooksViewModel.kt$WebhooksViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:WhatsNew.kt$WhatsNewContent$e: Exception</ID>
     <ID>TooGenericExceptionCaught:WidgetUi.kt$WidgetPrivacy.Companion$e: Exception</ID>
     <ID>TooGenericExceptionThrown:BackupImporter.kt$BackupImporter$throw Exception("Failed to read backup file")</ID>
@@ -2622,8 +2586,6 @@
     <ID>TooManyFunctions:UnrecognizedSmsViewModel.kt$UnrecognizedSmsViewModel : ViewModel</ID>
     <ID>TooManyFunctions:UpgradeSheet.kt$com.pennywiseai.tracker.presentation.paywall.UpgradeSheet.kt</ID>
     <ID>TooManyFunctions:UserPreferencesRepository.kt$UserPreferencesRepository : CurrencyPreferencesBudgetPreferencesScanPreferencesPrivacyPreferencesNotificationPreferencesBackupPreferencesBillingPreferencesRecurringSuggestionPreferences</ID>
-    <ID>TooManyFunctions:WebhookRepository.kt$WebhookRepository</ID>
-    <ID>TooManyFunctions:WebhooksViewModel.kt$WebhooksViewModel : ViewModel</ID>
     <ID>TooManyFunctions:WidgetUi.kt$com.pennywiseai.tracker.widget.WidgetUi.kt</ID>
     <ID>TooManyFunctions:ZemenBankParser.kt$ZemenBankParser : BankParser</ID>
     <ID>UnusedParameter:AccountCarousel.kt$isUnifiedMode: Boolean = false</ID>

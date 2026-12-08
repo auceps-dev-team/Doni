@@ -23,7 +23,6 @@ import com.pennywiseai.tracker.R
 import com.pennywiseai.tracker.core.Constants
 import com.pennywiseai.tracker.navigation.AiAccess
 import com.pennywiseai.tracker.navigation.MascotPlayground
-import com.pennywiseai.tracker.navigation.Webhooks
 import com.pennywiseai.tracker.presentation.paywall.UpgradeSheet
 import com.pennywiseai.tracker.ui.animations.pwCollapse
 import com.pennywiseai.tracker.ui.animations.pwExpand
@@ -227,25 +226,16 @@ internal fun DeveloperPage(
     onNavigate: (NavKey) -> Unit,
     settingsViewModel: SettingsViewModel = hiltViewModel(),
 ) {
-    val isProEntitled by settingsViewModel.isProEntitled.collectAsStateWithLifecycle()
     val isDeveloperModeEnabled by settingsViewModel.isDeveloperModeEnabled.collectAsStateWithLifecycle(initialValue = false)
-    var showUpgradeSheet by remember { mutableStateOf(false) }
 
     SettingsGroup {
-        SettingsNavItem(
-            icon = Icons.Default.CloudUpload,
-            title = stringResource(R.string.settings_webhooks_title),
-            subtitle = stringResource(if (isProEntitled) R.string.settings_webhooks_subtitle else R.string.settings_webhooks_subtitle_pro),
-            onClick = { if (isProEntitled) onNavigate(Webhooks) else showUpgradeSheet = true },
-            position = ListItemPosition.Top
-        )
         SettingsSwitchRow(
             icon = Icons.Default.Code,
             title = stringResource(R.string.settings_developer_mode_title),
             subtitle = stringResource(R.string.settings_developer_mode_subtitle),
             checked = isDeveloperModeEnabled,
             onCheckedChange = { settingsViewModel.toggleDeveloperMode(it) },
-            position = if (isDeveloperModeEnabled) ListItemPosition.Middle else ListItemPosition.Bottom
+            position = if (isDeveloperModeEnabled) ListItemPosition.Top else ListItemPosition.Single
         )
         if (isDeveloperModeEnabled) {
             SettingsNavItem(
@@ -256,9 +246,5 @@ internal fun DeveloperPage(
                 position = ListItemPosition.Bottom
             )
         }
-    }
-
-    if (showUpgradeSheet) {
-        UpgradeSheet(onDismiss = { showUpgradeSheet = false })
     }
 }

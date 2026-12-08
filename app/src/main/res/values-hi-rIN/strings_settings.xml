@@ -231,9 +231,6 @@
     <string name="settings_developer_section">डेवलपर</string>
     <string name="settings_developer_mode_title">डेवलपर मोड</string>
     <string name="settings_developer_mode_subtitle">चैट में तकनीकी जानकारी दिखाएँ</string>
-    <string name="settings_webhooks_title">वेबहुक</string>
-    <string name="settings_webhooks_subtitle">चुना हुआ डेटा अपने एंडपॉइंट पर भेजें</string>
-    <string name="settings_webhooks_subtitle_pro">Pro · चुना हुआ डेटा अपने एंडपॉइंट पर भेजें</string>
     <!-- Support & Community -->
     <string name="settings_help_faq_title">मदद और सामान्य प्रश्न</string>
     <string name="settings_help_faq_subtitle">अक्सर पूछे जाने वाले सवाल और मदद</string>
@@ -280,110 +277,6 @@
     <string name="appearance_font_system">सिस्टम</string>
     <string name="appearance_font_system_subtitle">सभी भाषाएँ</string>
     <string name="appearance_font_sn_pro_subtitle">गोलाकार</string>
-    <!-- ══ Webhooks screen ══ -->
-    <string name="webhooks_title">वेबहुक</string>
-    <string name="webhooks_title_add">वेबहुक जोड़ें</string>
-    <string name="webhooks_title_edit">वेबहुक संपादित करें</string>
-    <string name="webhooks_title_history">डिलीवरी इतिहास</string>
-    <string name="webhooks_back">वापस</string>
-    <string name="webhooks_pro_body">वेबहुक सिंक एक Pro फ़ीचर है। चुना हुआ वित्तीय डेटा अपने-आप अपने एंडपॉइंट पर भेजें।</string>
-    <string name="webhooks_unlock_pro">Pro से अनलॉक करें</string>
-    <string name="webhooks_intro">वेबहुक आपका चुना हुआ वित्तीय डेटा इस डिवाइस से बाहर आपके चुने एंडपॉइंट पर भेजते हैं। सिर्फ़ भरोसेमंद एंडपॉइंट ही चालू करें। डेटा और क्रेडेंशियल सुरक्षित रखने के लिए HTTPS इस्तेमाल करें।</string>
-    <string name="webhooks_add">वेबहुक जोड़ें</string>
-    <string name="webhooks_interval_label">सिंक अंतराल (घंटों में)</string>
-    <string name="webhooks_interval_hint">1–24 घंटे। Android बैकग्राउंड डिलीवरी में देरी कर सकता है।</string>
-    <string name="webhooks_interval_apply">लागू करें</string>
-    <string name="webhooks_sync_all_now">चालू वेबहुक अभी सिंक करें</string>
-    <string name="webhooks_empty">कोई वेबहुक सहेजा नहीं गया</string>
-    <!-- Webhook card -->
-    <string name="webhooks_auto_sync_on">ऑटोमैटिक सिंक चालू</string>
-    <string name="webhooks_auto_sync_off">ऑटोमैटिक सिंक बंद</string>
-    <!-- %1$s = date and time of the last sync -->
-    <string name="webhooks_last_sync">आखिरी सिंक: %1$s</string>
-    <string name="webhooks_action_edit">संपादित करें</string>
-    <string name="webhooks_action_test">टेस्ट</string>
-    <string name="webhooks_action_sync">सिंक</string>
-    <string name="webhooks_action_history">इतिहास</string>
-    <!-- %1$s = webhook name -->
-    <string name="webhooks_action_delete_cd">%1$s हटाएं</string>
-    <!-- Delete dialog -->
-    <string name="webhooks_delete_title">वेबहुक हटाएं?</string>
-    <!-- %1$s = webhook name -->
-    <string name="webhooks_delete_body">%1$s और उसका डिलीवरी इतिहास हटाएं?</string>
-    <string name="webhooks_delete_confirm">हटाएं</string>
-    <string name="webhooks_delete_cancel">रद्द करें</string>
-    <!-- Delivery history -->
-    <string name="webhooks_history_empty">अभी तक कोई डिलीवरी नहीं। कतार में रखा काम नेटवर्क कनेक्शन का इंतज़ार करता है।</string>
-    <string name="webhooks_history_delivered">डिलीवर हुआ</string>
-    <string name="webhooks_history_failed">विफल</string>
-    <!-- %1$s = what started the delivery (e.g. Manual), %2$s = date and time -->
-    <plurals name="webhooks_history_batches">
-        <item quantity="one">डिलीवरी में %1$d बैच है</item>
-        <item quantity="other">डिलीवरी में %1$d बैच हैं</item>
-    </plurals>
-    <string name="webhooks_reason_manual">मैनुअल</string>
-    <string name="webhooks_reason_interval">अंतराल</string>
-    <string name="webhooks_reason_scheduled">शेड्यूल्ड</string>
-    <string name="webhooks_reason_test">टेस्ट</string>
-    <!-- Editor -->
-    <string name="webhooks_editor_name">नाम</string>
-    <string name="webhooks_editor_url">HTTPS एंडपॉइंट URL</string>
-    <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="one">PennyWise हर %1$d घंटे में चुना हुआ वित्तीय डेटा इस फ़ोन से बाहर इस URL पर भेजेगा। Android बैकग्राउंड डिलीवरी में देरी कर सकता है। सिर्फ़ भरोसेमंद URL ही इस्तेमाल करें।</item>
-        <item quantity="other">PennyWise हर %1$d घंटे में चुना हुआ वित्तीय डेटा इस फ़ोन से बाहर इस URL पर भेजेगा। Android बैकग्राउंड डिलीवरी में देरी कर सकता है। सिर्फ़ भरोसेमंद URL ही इस्तेमाल करें।</item>
-    </plurals>
-    <string name="webhooks_editor_auto_off_warning">ऑटोमैटिक डिलीवरी बंद है। मैनुअल सिंक चुना हुआ वित्तीय डेटा इस फ़ोन से बाहर इस URL पर भेजता है। सिर्फ़ भरोसेमंद URL ही इस्तेमाल करें।</string>
-    <string name="webhooks_editor_http_warning">HTTP डेटा और हेडर क्रेडेंशियल बिना एन्क्रिप्शन के भेजता है।</string>
-    <string name="webhooks_editor_currency">मुद्रा कोड</string>
-    <string name="webhooks_editor_enable_auto">ऑटोमैटिक डिलीवरी चालू करें</string>
-    <string name="webhooks_editor_data_section">भेजने के लिए डेटा</string>
-    <string name="webhooks_data_summary">सारांश</string>
-    <string name="webhooks_data_transactions">लेन-देन</string>
-    <string name="webhooks_data_budgets">बजट</string>
-    <string name="webhooks_data_accounts">खाते</string>
-    <string name="webhooks_data_subscriptions">सदस्यताएँ</string>
-    <!-- %1$s = selected date range, e.g. Today -->
-    <string name="webhooks_editor_range">रेंज: %1$s</string>
-    <string name="webhooks_editor_range_hint">\"आखिरी सफल सिंक से\" लेन-देन में किए बदलाव और हटाए गए रिकॉर्ड भेजता है। बजट, खाते और सदस्यताएँ अभी की स्थिति के रूप में भेजे जाते हैं।</string>
-    <string name="webhooks_editor_start_date">शुरू की तारीख (YYYY-MM-DD)</string>
-    <string name="webhooks_editor_end_date">आखिरी तारीख (YYYY-MM-DD)</string>
-    <string name="webhooks_editor_headers_section">कस्टम हेडर</string>
-    <string name="webhooks_editor_headers_hint">हेडर की वैल्यू छिपी रहती हैं और सिर्फ़ इसी एंडपॉइंट पर भेजी जाती हैं। टेस्ट में नकली वित्तीय डेटा और आपके सेट किए हेडर इस्तेमाल होते हैं।</string>
-    <string name="webhooks_editor_header_name">हेडर का नाम</string>
-    <string name="webhooks_editor_header_value">हेडर की वैल्यू</string>
-    <string name="webhooks_editor_remove_header">हेडर हटाएं</string>
-    <string name="webhooks_editor_add_header">हेडर जोड़ें</string>
-    <string name="webhooks_editor_save">वेबहुक सहेजें</string>
-    <!-- Date ranges -->
-    <string name="webhooks_range_since_last_success">आखिरी सफल सिंक से</string>
-    <string name="webhooks_range_today">आज</string>
-    <string name="webhooks_range_current_week">इस हफ़्ते</string>
-    <string name="webhooks_range_current_month">इस महीने</string>
-    <string name="webhooks_range_previous_month">पिछला महीना</string>
-    <string name="webhooks_range_last_30_days">पिछले 30 दिन</string>
-    <string name="webhooks_range_custom">कस्टम तारीखें</string>
-    <!-- Status messages -->
-    <string name="webhooks_msg_saved">वेबहुक सहेजा गया</string>
-    <string name="webhooks_msg_interval_saved">सिंक अंतराल सहेजा गया</string>
-    <string name="webhooks_msg_test_queued">नकली डेटा वाला टेस्ट कतार में है। डिलीवरी के नतीजे इतिहास में दिखेंगे।</string>
-    <string name="webhooks_msg_sync_queued">सिंक कतार में है। ऑनलाइन होने पर डिलीवरी होगी।</string>
-    <string name="webhooks_msg_deleted">वेबहुक हटाया गया</string>
-    <string name="webhooks_msg_action_failed">वेबहुक का काम पूरा नहीं हो सका। फिर से कोशिश करें।</string>
-    <!-- Validation errors -->
-    <string name="webhooks_error_name_required">वेबहुक का नाम ज़रूरी है</string>
-    <string name="webhooks_error_url_required">वेबहुक URL ज़रूरी है</string>
-    <string name="webhooks_error_url_invalid">सही HTTP या HTTPS URL डालें</string>
-    <string name="webhooks_error_url_https">रिमोट एंडपॉइंट के लिए HTTPS इस्तेमाल करें। HTTP सिर्फ़ localhost के लिए चलता है।</string>
-    <string name="webhooks_error_url_userinfo">URL में यूज़र जानकारी या फ़्रैगमेंट नहीं हो सकते</string>
-    <string name="webhooks_error_currency">सही मुद्रा कोड डालें</string>
-    <string name="webhooks_error_data_types">कम से कम एक डेटा टाइप चुनें</string>
-    <string name="webhooks_error_date_range">सही कस्टम तारीख रेंज डालें</string>
-    <string name="webhooks_error_header_name">सही हेडर नाम डालें</string>
-    <string name="webhooks_error_header_line_breaks">हेडर की वैल्यू में लाइन ब्रेक नहीं हो सकते</string>
-    <string name="webhooks_error_header_managed">यह हेडर अपने-आप मैनेज होता है</string>
-    <string name="webhooks_error_header_unique">हेडर के नाम अलग-अलग होने चाहिए</string>
-    <!-- %1$d = minimum hours, %2$d = maximum hours -->
-    <string name="webhooks_error_interval">%1$d से %2$d के बीच कोई संख्या डालें</string>
     <!-- ══ FAQ screen ══ -->
     <string name="faq_title">सामान्य प्रश्न</string>
     <string name="faq_back">वापस</string>

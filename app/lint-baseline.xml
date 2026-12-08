@@ -749,27 +749,7 @@
             column="86"/>
     </issue>
 
-    <issue
-        id="NetworkSecurityConfig"
-        message="Missing `includeSubdomains` attribute"
-        errorLine1="        &lt;domain>localhost&lt;/domain>"
-        errorLine2="         ~~~~~~">
-        <location
-            file="src/main/res/xml/network_security_config.xml"
-            line="5"
-            column="10"/>
-    </issue>
 
-    <issue
-        id="NetworkSecurityConfig"
-        message="Missing `includeSubdomains` attribute"
-        errorLine1="        &lt;domain>127.0.0.1&lt;/domain>"
-        errorLine2="         ~~~~~~">
-        <location
-            file="src/main/res/xml/network_security_config.xml"
-            line="6"
-            column="10"/>
-    </issue>
 
     <issue
         id="NonObservableLocale"
@@ -3939,93 +3919,13 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;es&quot; (Spanish) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;webhooks_history_batches&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-es/strings_settings.xml"
-            line="321"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;fr&quot; (French) the following quantity should also be defined: `many` (e.g. &quot;1000000 de jours&quot;)"
-        errorLine1="    &lt;plurals name=&quot;webhooks_history_batches&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-fr-rFR/strings_settings.xml"
-            line="323"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;webhooks_history_batches&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rBR/strings_settings.xml"
-            line="327"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;webhooks_history_batches&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rPT/strings_settings.xml"
-            line="327"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;es&quot; (Spanish) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;webhooks_editor_auto_on_warning&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-es/strings_settings.xml"
-            line="331"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;fr&quot; (French) the following quantity should also be defined: `many` (e.g. &quot;1000000 de jours&quot;)"
-        errorLine1="    &lt;plurals name=&quot;webhooks_editor_auto_on_warning&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-fr-rFR/strings_settings.xml"
-            line="333"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;webhooks_editor_auto_on_warning&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rBR/strings_settings.xml"
-            line="337"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;webhooks_editor_auto_on_warning&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rPT/strings_settings.xml"
-            line="337"
-            column="5"/>
-    </issue>
 
     <issue
         id="MissingQuantity"
@@ -7778,16 +7678,6 @@
             column="13"/>
     </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;settings_webhooks_title&quot; is not translated in &quot;de&quot; (German), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;settings_webhooks_title&quot;>Webhooks&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="265"
-            column="13"/>
-    </issue>
 
     <issue
         id="MissingTranslation"
@@ -8240,82 +8130,12 @@
             column="13"/>
     </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;webhooks_title&quot; is not translated in &quot;de&quot; (German), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;webhooks_title&quot;>Webhooks&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="371"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;webhooks_history_meta&quot; is not translated in &quot;cs&quot; (Czech), &quot;ar&quot; (Arabic), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;webhooks_history_meta&quot;>%1$s · %2$s&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="410"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;webhooks_reason_manual&quot; is not translated in &quot;pt&quot; (Portuguese) or &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;webhooks_reason_manual&quot;>Manual&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="415"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;webhooks_reason_test&quot; is not translated in &quot;de&quot; (German) or &quot;fr&quot; (French)"
-        errorLine1="    &lt;string name=&quot;webhooks_reason_test&quot;>Test&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="418"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;webhooks_editor_name&quot; is not translated in &quot;de&quot; (German)"
-        errorLine1="    &lt;string name=&quot;webhooks_editor_name&quot;>Name&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="421"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;webhooks_data_transactions&quot; is not translated in &quot;fr&quot; (French)"
-        errorLine1="    &lt;string name=&quot;webhooks_data_transactions&quot;>Transactions&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="433"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;webhooks_data_budgets&quot; is not translated in &quot;de&quot; (German) or &quot;fr&quot; (French)"
-        errorLine1="    &lt;string name=&quot;webhooks_data_budgets&quot;>Budgets&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="434"
-            column="13"/>
-    </issue>
 
     <issue
         id="MissingTranslation"
@@ -8889,16 +8709,6 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;and&quot;): This should probably be a plural rather than a string"
-        errorLine1="    &lt;string name=&quot;webhooks_error_interval&quot;>Enter a number between %1$d and %2$d&lt;/string>"
-        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="481"
-            column="5"/>
-    </issue>
 
     <issue
         id="PluralsCandidate"

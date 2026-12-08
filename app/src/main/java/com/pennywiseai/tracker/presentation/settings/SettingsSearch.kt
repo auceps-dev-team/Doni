@@ -115,8 +115,8 @@ private class Row(
 // nor skips. Left out: rows that hang on something elsewhere (main account needs an account,
 // Budgets/Subscriptions a hidden Plan tab, the conscience nudge the app language,
 // Mascot Playground developer mode), the Pro/support row, which differs by flavor,
-// and the Help links, which leave the app. Pro-gated screens (AI access, webhooks)
-// point at their page so its upgrade gate applies.
+// and the Help links, which leave the app. AI access, a Pro screen, points
+// at its page so its upgrade gate applies.
 internal fun settingsSearchIndex(sdkInt: Int = Build.VERSION.SDK_INT): List<SettingsSearchEntry> = buildList {
     fun page(title: Int, subtitle: Int?, icon: ImageVector, target: NavKey, vararg rows: Row) {
         add(SettingsSearchEntry(title, subtitle, null, icon, target))
@@ -246,7 +246,6 @@ internal fun settingsSearchIndex(sdkInt: Int = Build.VERSION.SDK_INT): List<Sett
     )
     section(
         R.string.settings_developer_section, R.string.settings_developer_summary, Icons.Default.Code, SettingsSection.DEVELOPER,
-        Row(R.string.settings_webhooks_title),
         Row(R.string.settings_developer_mode_title, R.string.settings_developer_mode_subtitle),
     )
     page(R.string.settings_help_faq_title, R.string.settings_help_faq_subtitle, Icons.AutoMirrored.Filled.Help, Faq)

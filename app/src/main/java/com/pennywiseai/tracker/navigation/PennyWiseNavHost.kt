@@ -228,12 +228,6 @@ fun PennyWiseNavHost(
                         )
                     }
 
-                    entry<Webhooks> { key ->
-                        com.pennywiseai.tracker.presentation.settings.webhooks.WebhooksScreen(
-                            onNavigateBack = { backStack.pop(key) }
-                        )
-                    }
-
                     // Settings opens it inside its tab; a taught message's notification opens it here.
                     entry<UnrecognizedSms> { key ->
                         com.pennywiseai.tracker.presentation.unrecognized.UnrecognizedSmsScreen(
