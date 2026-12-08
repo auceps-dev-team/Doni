@@ -694,14 +694,9 @@ class HomeViewModel @Inject constructor(
                 val rawCreditCards = balances.filter { it.isCreditCard }
                 cardsRaw.value = rawCreditCards
 
-                // Check if we have multiple currencies and refresh exchange rates if needed
                 val accountCurrencies = rawRegularAccounts.map { it.currency }.distinct()
                 val creditCardCurrencies = rawCreditCards.map { it.currency }.distinct()
                 val allAccountCurrencies = (accountCurrencies + creditCardCurrencies).distinct()
-
-                if (allAccountCurrencies.size > 1 && allAccountCurrencies.isNotEmpty()) {
-                    currencyConversionService.refreshExchangeRatesForAccount(allAccountCurrencies)
-                }
 
                 val selectedCurrency = if (isUnified) displayCurrency else _uiState.value.selectedCurrency
 
@@ -904,11 +899,6 @@ class HomeViewModel @Inject constructor(
 
                 val (loans, isUnified, displayCurrency) = summary
                 val selectedCurrency = if (isUnified) displayCurrency else _uiState.value.selectedCurrency
-
-                val loanCurrencies = loans.map { it.currency }.distinct()
-                if (isUnified && loanCurrencies.size > 1) {
-                    currencyConversionService.refreshExchangeRatesForAccount((loanCurrencies + selectedCurrency).distinct())
-                }
 
                 val loansForTotals = if (isUnified) {
                     loans
@@ -1277,14 +1267,6 @@ class HomeViewModel @Inject constructor(
             spendableRaw.value = rawRegularAccounts
             val rawCreditCards = balances.filter { it.isCreditCard }
             cardsRaw.value = rawCreditCards
-
-            val accountCurrencies = rawRegularAccounts.map { it.currency }.distinct()
-            val creditCardCurrencies = rawCreditCards.map { it.currency }.distinct()
-            val allAccountCurrencies = (accountCurrencies + creditCardCurrencies).distinct()
-
-            if (allAccountCurrencies.size > 1 && allAccountCurrencies.isNotEmpty()) {
-                currencyConversionService.refreshExchangeRatesForAccount(allAccountCurrencies)
-            }
 
             val selectedCurrency = _uiState.value.selectedCurrency
             val isUnified = _uiState.value.isUnifiedMode

@@ -79,7 +79,7 @@ class AllSpendingSubCategoryTotalTest {
             mockk<IgnoredAccountsStore> { every { keysFlow } returns flowOf(emptySet()) }, mockk(), mockk()
         )
         val conversion = mockk<CurrencyConversionService> {
-            coEvery { convertAmountOrNull(any(), any(), any(), any()) } answers { firstArg() }
+            coEvery { convertAmountOrNull(any(), any(), any()) } answers { firstArg() }
             every { getAllRatesFlow() } returns flowOf(emptyList())
         }
         val prefs = mockk<CurrencyPreferences> {

@@ -83,8 +83,8 @@ class MoneyAlertChecker @Inject constructor(
  * Runs after a new transaction: live, added by hand or from chat, a bill marked
  * paid, or a recurring one booked. Never after a scan, an edit or a restore:
  * those change the past, they aren't news. A budget they pushed over the limit
- * is reported by the next new transaction, still true. A worker because the
- * unified-currency figures may fetch a rate over the network.
+ * is reported by the next new transaction, still true. A worker from when the
+ * unified-currency figures could fetch a rate over the network, which T02 removed.
  */
 @HiltWorker
 class MoneyAlertWorker @AssistedInject constructor(

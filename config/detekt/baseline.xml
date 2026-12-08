@@ -89,13 +89,6 @@
     <ID>ComplexCondition:WebhookValidation.kt$WebhookValidation$draft.rangePreset == WebhookRangePreset.CUSTOM &amp;&amp; (draft.customStart == null || draft.customEnd == null || draft.customStart &gt; draft.customEnd)</ID>
     <ID>ComplexCondition:XlsxReader.kt$XlsxReader$bytes.size &gt;= 2 &amp;&amp; (bytes[0] == 0xFE.toByte() &amp;&amp; bytes[1] == 0xFF.toByte() || bytes[0] == 0xFF.toByte() &amp;&amp; bytes[1] == 0xFE.toByte())</ID>
     <ID>ComplexCondition:XlsxReader.kt$XlsxReader$name == SHARED_STRINGS || name == WORKBOOK || name == WORKBOOK_RELS || (name.startsWith("xl/worksheets/") &amp;&amp; name.endsWith(".xml"))</ID>
-    <ID>ConstructorParameterNaming:ExchangeRateProvider.kt$ExchangeRateApiResponse$val base_code: String</ID>
-    <ID>ConstructorParameterNaming:ExchangeRateProvider.kt$ExchangeRateApiResponse$val terms_of_use: String</ID>
-    <ID>ConstructorParameterNaming:ExchangeRateProvider.kt$ExchangeRateApiResponse$val time_eol_unix: Long</ID>
-    <ID>ConstructorParameterNaming:ExchangeRateProvider.kt$ExchangeRateApiResponse$val time_last_update_unix: Long</ID>
-    <ID>ConstructorParameterNaming:ExchangeRateProvider.kt$ExchangeRateApiResponse$val time_last_update_utc: String</ID>
-    <ID>ConstructorParameterNaming:ExchangeRateProvider.kt$ExchangeRateApiResponse$val time_next_update_unix: Long</ID>
-    <ID>ConstructorParameterNaming:ExchangeRateProvider.kt$ExchangeRateApiResponse$val time_next_update_utc: String</ID>
     <ID>ConstructorParameterNaming:LicenseClient.kt$LicenseClient.ActivateRequest$val license_key: String</ID>
     <ID>ConstructorParameterNaming:LicenseClient.kt$LicenseClient.DeactivateRequest$val license_key: String</ID>
     <ID>ConstructorParameterNaming:LicenseClient.kt$LicenseClient.DeactivateRequest$val license_key_instance_id: String</ID>
@@ -165,7 +158,6 @@
     <ID>CyclomaticComplexMethod:CreateRuleScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CreateRuleScreen( onNavigateBack: () -&gt; Unit, onSaveRule: (TransactionRule) -&gt; Unit, existingRule: TransactionRule? = null, // True only when editing a saved rule. A duplicate passes a prefilled [existingRule] // (carrying a fresh id) but isEditing = false, so it saves as a brand-new rule. // Defaults to false: a non-null prefill must NOT imply edit, or a duplicate that // omits this flag would overwrite its source. Callers state edit intent explicitly. isEditing: Boolean = false, allAccounts: List&lt;RulesViewModel.AccountInfo&gt; = emptyList() )</ID>
     <ID>CyclomaticComplexMethod:CreditCardItem.kt$@Composable internal fun CreditCardItem( card: com.pennywiseai.tracker.data.database.entity.AccountBalanceEntity, isHidden: Boolean, onToggleVisibility: () -&gt; Unit, onUpdateBalance: () -&gt; Unit, onViewHistory: () -&gt; Unit, onDeleteAccount: () -&gt; Unit, onEditAccount: () -&gt; Unit = {}, onSetStatementDay: (Int?) -&gt; Unit = {} )</ID>
     <ID>CyclomaticComplexMethod:CsvTransactionImporter.kt$CsvTransactionImporter$private fun parseRow( row: Array&lt;String&gt;, dateIdx: Int, timeIdx: Int?, merchantIdx: Int?, categoryIdx: Int?, typeIdx: Int, amountIdx: Int, currencyIdx: Int?, bankIdx: Int?, accountIdx: Int?, balanceIdx: Int?, descriptionIdx: Int?, defaultCurrency: String ): TransactionEntity</ID>
-    <ID>CyclomaticComplexMethod:CurrencyConversionService.kt$CurrencyConversionService$private suspend fun fetchAndStoreRates(currencies: List&lt;String&gt;)</ID>
     <ID>CyclomaticComplexMethod:DetectBalanceDiscrepancyUseCase.kt$DetectBalanceDiscrepancyUseCase$suspend fun execute(tx: TransactionEntity): BalanceDiscrepancy?</ID>
     <ID>CyclomaticComplexMethod:EverestBankParser.kt$EverestBankParser$override fun extractMerchant(message: String, sender: String): String?</ID>
     <ID>CyclomaticComplexMethod:ExportTransactionsDialog.kt$@Composable fun ExportTransactionsDialog( transactions: List&lt;TransactionEntity&gt;, onDismiss: () -&gt; Unit, viewModel: ExportViewModel = hiltViewModel() )</ID>
@@ -432,13 +424,12 @@
     <ID>LongMethod:CreditCardItem.kt$@Composable internal fun CreditCardItem( card: com.pennywiseai.tracker.data.database.entity.AccountBalanceEntity, isHidden: Boolean, onToggleVisibility: () -&gt; Unit, onUpdateBalance: () -&gt; Unit, onViewHistory: () -&gt; Unit, onDeleteAccount: () -&gt; Unit, onEditAccount: () -&gt; Unit = {}, onSetStatementDay: (Int?) -&gt; Unit = {} )</ID>
     <ID>LongMethod:CsvTransactionImporter.kt$CsvTransactionImporter$fun parse(reader: Reader, defaultCurrency: String): ImportParseResult</ID>
     <ID>LongMethod:CsvTransactionImporter.kt$CsvTransactionImporter$private fun parseRow( row: Array&lt;String&gt;, dateIdx: Int, timeIdx: Int?, merchantIdx: Int?, categoryIdx: Int?, typeIdx: Int, amountIdx: Int, currencyIdx: Int?, bankIdx: Int?, accountIdx: Int?, balanceIdx: Int?, descriptionIdx: Int?, defaultCurrency: String ): TransactionEntity</ID>
-    <ID>LongMethod:CurrencyConversionService.kt$CurrencyConversionService$private suspend fun fetchAndStoreRates(currencies: List&lt;String&gt;)</ID>
     <ID>LongMethod:CustomDateRangePicker.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomDateRangePickerDialog( onDismiss: () -&gt; Unit, onConfirm: (startDate: LocalDate, endDate: LocalDate) -&gt; Unit, initialStartDate: LocalDate? = null, initialEndDate: LocalDate? = null, modifier: Modifier = Modifier )</ID>
     <ID>LongMethod:CustomTitleTopAppBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun LargerTopAppBar( modifier: Modifier = Modifier, scrollBehaviorLarge: TopAppBarScrollBehavior, title: String, subtitle: String?, isHomeScreen: Boolean, hasBackButton: Boolean = false, collapsedFraction: Float, extraInfoCard: @Composable () -&gt; Unit = {}, actionContent: @Composable () -&gt; Unit = {}, navigationContent: @Composable () -&gt; Unit = {}, hazeState: HazeState, blurEffects: Boolean = true, themeColors: ColorScheme, )</ID>
     <ID>LongMethod:CustomTitleTopAppBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun RegularTopAppBar( modifier: Modifier = Modifier, scrollBehaviorSmall: TopAppBarScrollBehavior, title: String, subtitle: String?, isHomeScreen: Boolean, hasBackButton: Boolean = false, actionContent: @Composable () -&gt; Unit = {}, navigationContent: @Composable () -&gt; Unit = {}, userName: String = "", profileImageUri: String? = null, profileBackgroundColor: Int = 0, collapsedFraction: Float, hazeState: HazeState, blurEffects: Boolean = true )</ID>
     <ID>LongMethod:DailySummaryWorker.kt$DailySummaryWorker$override suspend fun doWork(): Result</ID>
-    <ID>LongMethod:ExchangeRatesScreen.kt$@Composable private fun EditRateDialog( rate: ExchangeRateSnapshot, cancelLabel: String, onDismiss: () -&gt; Unit, onSetCustomRate: (BigDecimal) -&gt; Unit, onResetToAuto: () -&gt; Unit )</ID>
-    <ID>LongMethod:ExchangeRatesScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class) @Composable fun ExchangeRatesScreen( topBar: @Composable ( title: String, scrollBehaviorSmall: TopAppBarScrollBehavior, scrollBehaviorLarge: TopAppBarScrollBehavior, hazeState: HazeState, actions: @Composable () -&gt; Unit, ) -&gt; Unit, formatDateTime: (LocalDateTime) -&gt; String, currencySymbol: (String) -&gt; String, cancelLabel: String, viewModel: ExchangeRatesViewModel = hiltViewModel(), )</ID>
+    <ID>LongMethod:ExchangeRatesScreen.kt$@Composable private fun EditRateDialog( rate: ExchangeRateSnapshot, cancelLabel: String, onDismiss: () -&gt; Unit, onSetCustomRate: (BigDecimal) -&gt; Unit )</ID>
+    <ID>LongMethod:ExchangeRatesScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class) @Composable fun ExchangeRatesScreen( topBar: @Composable ( title: String, scrollBehaviorSmall: TopAppBarScrollBehavior, scrollBehaviorLarge: TopAppBarScrollBehavior, hazeState: HazeState, ) -&gt; Unit, currencySymbol: (String) -&gt; String, cancelLabel: String, viewModel: ExchangeRatesViewModel = hiltViewModel(), )</ID>
     <ID>LongMethod:ExportTransactionsDialog.kt$@Composable fun ExportTransactionsDialog( transactions: List&lt;TransactionEntity&gt;, onDismiss: () -&gt; Unit, viewModel: ExportViewModel = hiltViewModel() )</ID>
     <ID>LongMethod:FABParser.kt$FABParser$override fun extractMerchant(message: String, sender: String): String?</ID>
     <ID>LongMethod:FABParser.kt$FABParser$override fun isTransactionMessage(message: String): Boolean</ID>
@@ -1193,10 +1184,8 @@
     <ID>MagicNumber:CsvExporter.kt$CsvExporter$1000</ID>
     <ID>MagicNumber:CsvExporter.kt$CsvExporter$24</ID>
     <ID>MagicNumber:CsvExporter.kt$CsvExporter$60</ID>
-    <ID>MagicNumber:CurrencyConversionService.kt$CurrencyConversionService$10</ID>
     <ID>MagicNumber:CurrencyConversionService.kt$CurrencyConversionService$100</ID>
     <ID>MagicNumber:CurrencyConversionService.kt$CurrencyConversionService$1000</ID>
-    <ID>MagicNumber:CurrencyConversionService.kt$CurrencyConversionService$24</ID>
     <ID>MagicNumber:CurrencyFormatter.kt$CurrencyFormatter$10_000_000</ID>
     <ID>MagicNumber:CurrencyFormatter.kt$CurrencyFormatter$1_000</ID>
     <ID>MagicNumber:CurrencyFormatter.kt$CurrencyFormatter$1_000_000</ID>
@@ -1208,9 +1197,6 @@
     <ID>MagicNumber:DeviceSecretBox.kt$DeviceSecretBox$256</ID>
     <ID>MagicNumber:DiamondTrustBankParser.kt$DiamondTrustBankParser$3</ID>
     <ID>MagicNumber:EverestBankParser.kt$EverestBankParser$3</ID>
-    <ID>MagicNumber:ExchangeRateProvider.kt$FreeExchangeRateProvider$10_000</ID>
-    <ID>MagicNumber:ExchangeRateProvider.kt$FreeExchangeRateProvider$20_000</ID>
-    <ID>MagicNumber:ExchangeRateProvider.kt$FreeExchangeRateProvider$6</ID>
     <ID>MagicNumber:ExchangeRatesScreen.kt$4</ID>
     <ID>MagicNumber:ExchangeRatesScreen.kt$6</ID>
     <ID>MagicNumber:ExportTransactionsDialog.kt$1024</ID>
@@ -1698,8 +1684,6 @@
     <ID>NestedBlockDepth:BudgetWidgetUpdateWorker.kt$BudgetWidgetUpdateWorker$override suspend fun doWork(): Result</ID>
     <ID>NestedBlockDepth:CategoryPieWidgetUpdateWorker.kt$CategoryPieWidgetUpdateWorker$override suspend fun doWork(): Result</ID>
     <ID>NestedBlockDepth:ContactsResolver.kt$ContactsResolver$private fun queryContactName(phoneLast10: String): String?</ID>
-    <ID>NestedBlockDepth:CurrencyConversionService.kt$CurrencyConversionService$private suspend fun fetchAndCacheRateLocked(fromCurrency: String, toCurrency: String): BigDecimal?</ID>
-    <ID>NestedBlockDepth:CurrencyConversionService.kt$CurrencyConversionService$private suspend fun fetchAndStoreRates(currencies: List&lt;String&gt;)</ID>
     <ID>NestedBlockDepth:EverestBankParser.kt$EverestBankParser$override fun extractMerchant(message: String, sender: String): String?</ID>
     <ID>NestedBlockDepth:FABParser.kt$FABParser$override fun extractAmount(message: String): BigDecimal?</ID>
     <ID>NestedBlockDepth:FABParser.kt$FABParser$override fun extractMerchant(message: String, sender: String): String?</ID>
@@ -1749,7 +1733,6 @@
     <ID>NewLineAtEndOfFile:CityUnionBankParser.kt$com.pennywiseai.parser.core.bank.CityUnionBankParser.kt</ID>
     <ID>NewLineAtEndOfFile:CollapsibleFilterRow.kt$com.pennywiseai.tracker.ui.components.CollapsibleFilterRow.kt</ID>
     <ID>NewLineAtEndOfFile:CredParser.kt$com.pennywiseai.parser.core.bank.CredParser.kt</ID>
-    <ID>NewLineAtEndOfFile:CurrencyConversionService.kt$com.pennywiseai.tracker.data.currency.CurrencyConversionService.kt</ID>
     <ID>NewLineAtEndOfFile:CurrencyFormatter.kt$com.pennywiseai.tracker.utils.CurrencyFormatter.kt</ID>
     <ID>NewLineAtEndOfFile:CurrencyGroupedTotals.kt$com.pennywiseai.tracker.presentation.common.CurrencyGroupedTotals.kt</ID>
     <ID>NewLineAtEndOfFile:CurrencyUtils.kt$com.pennywiseai.tracker.utils.CurrencyUtils.kt</ID>
@@ -1958,10 +1941,8 @@
     <ID>ReturnCount:CrdbBankParser.kt$CrdbBankParser$override fun extractMerchant(message: String, sender: String): String?</ID>
     <ID>ReturnCount:CrdbBankParser.kt$CrdbBankParser$override fun extractReference(message: String): String?</ID>
     <ID>ReturnCount:CsvTransactionImporter.kt$CsvTransactionImporter$fun parse(reader: Reader, defaultCurrency: String): ImportParseResult</ID>
-    <ID>ReturnCount:CurrencyConversionService.kt$CurrencyConversionService$private suspend fun fetchAndCacheRateLocked(fromCurrency: String, toCurrency: String): BigDecimal?</ID>
-    <ID>ReturnCount:CurrencyConversionService.kt$CurrencyConversionService$suspend fun convertAmountOrNull( amount: BigDecimal, fromCurrency: String, toCurrency: String, forceRefresh: Boolean = false ): BigDecimal?</ID>
-    <ID>ReturnCount:CurrencyConversionService.kt$CurrencyConversionService$suspend fun getExchangeRate( fromCurrency: String, toCurrency: String, forceRefresh: Boolean = false ): BigDecimal?</ID>
-    <ID>ReturnCount:CurrencyConversionService.kt$CurrencyConversionService$suspend fun hasValidRate(fromCurrency: String, toCurrency: String): Boolean</ID>
+    <ID>ReturnCount:CurrencyConversionService.kt$CurrencyConversionService$suspend fun convertAmountOrNull( amount: BigDecimal, fromCurrency: String, toCurrency: String ): BigDecimal?</ID>
+    <ID>ReturnCount:CurrencyConversionService.kt$CurrencyConversionService$suspend fun getExchangeRate(fromCurrency: String, toCurrency: String): BigDecimal?</ID>
     <ID>ReturnCount:CurrencyFormatter.kt$CurrencyFormatter$fun formatByCurrency( totalsByCurrency: Map&lt;String, Money&gt;, signPrefix: String = "", fallbackCurrency: String = "INR", maskIfHidden: Boolean = true ): String</ID>
     <ID>ReturnCount:CurrencyFormatter.kt$CurrencyFormatter$private fun formatCurrencyRaw(amount: BigDecimal, currencyCode: String): String</ID>
     <ID>ReturnCount:D360BankParser.kt$D360BankParser$override fun extractMerchant(message: String, sender: String): String?</ID>
@@ -2460,10 +2441,8 @@
     <ID>TooGenericExceptionCaught:Converters.kt$Converters$e: Exception</ID>
     <ID>TooGenericExceptionCaught:CsvExporter.kt$CsvExporter$e: Exception</ID>
     <ID>TooGenericExceptionCaught:CsvTransactionImporter.kt$CsvTransactionImporter$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:CurrencyConversionService.kt$CurrencyConversionService$e: Exception</ID>
     <ID>TooGenericExceptionCaught:CurrencyFormatter.kt$CurrencyFormatter$e: Exception</ID>
     <ID>TooGenericExceptionCaught:DeviceEncryption.kt$DeviceEncryption$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:ExchangeRateProvider.kt$FreeExchangeRateProvider$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ExchangeRatesViewModel.kt$ExchangeRatesViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:FederalBankParser.kt$FederalBankParser$e: Exception</ID>
     <ID>TooGenericExceptionCaught:FolderBackupWriter.kt$FolderBackupWriter$e: Exception</ID>
@@ -2554,7 +2533,6 @@
     <ID>TooManyFunctions:ConscienceDetectors.kt$ConscienceDetectors</ID>
     <ID>TooManyFunctions:Converters.kt$Converters</ID>
     <ID>TooManyFunctions:CrdbBankParser.kt$CrdbBankParser : BankParser</ID>
-    <ID>TooManyFunctions:CurrencyConversionService.kt$CurrencyConversionService</ID>
     <ID>TooManyFunctions:CurrencyFormatter.kt$CurrencyFormatter</ID>
     <ID>TooManyFunctions:DatabaseModule.kt$DatabaseModule</ID>
     <ID>TooManyFunctions:DiamondTrustBankParser.kt$DiamondTrustBankParser : BankParser</ID>
@@ -2686,7 +2664,6 @@
     <ID>UnusedPrivateProperty:BudgetGroupEditScreen.kt$val catInfo = CategoryMapping.categories[option.displayName] ?: CategoryMapping.categories["Others"]!!</ID>
     <ID>UnusedPrivateProperty:BudgetGroupEditScreen.kt$val categoryInfo = CategoryMapping.categories[categoryName] ?: CategoryMapping.categories["Others"]!!</ID>
     <ID>UnusedPrivateProperty:BudgetGroupsScreen.kt$val categoryInfo = CategoryMapping.categories[catSpending.categoryName] ?: CategoryMapping.categories["Others"]!!</ID>
-    <ID>UnusedPrivateProperty:CurrencyConversionService.kt$CurrencyConversionService$private val userPreferencesRepository: CurrencyPreferences</ID>
     <ID>UnusedPrivateProperty:FABParser.kt$FABParser$val currencyCode = match.groupValues[1].uppercase()</ID>
     <ID>UnusedPrivateProperty:InAppReviewManager.kt$InAppReviewManager$@ApplicationContext private val context: Context</ID>
     <ID>UnusedPrivateProperty:InAppReviewManager.kt$InAppReviewManager$private val userPreferencesRepository: UserPreferencesRepository</ID>

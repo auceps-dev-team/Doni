@@ -1,0 +1,8 @@
+# Hosts Doni has cut off (rule R1, T02). The CI runs check-apk-hosts.py on the two
+# universal debug APKs: it fails when either still names one of these hosts.
+#
+# Full host names only. A parent domain can sit in a library's own data: bare
+# "r2.dev" is in OkHttp's public suffix list (measured on 07/12/2026).
+# The commit that removes a call adds its host here.
+
+open.er-api.com

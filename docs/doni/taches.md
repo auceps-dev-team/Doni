@@ -76,7 +76,7 @@ S1 à S4 désignent les quatre semaines du MVP.
   - retrait du signalement d'erreur d'analyse (`SmsReportUrlBuilder`), qui ouvre `pennywise.zynth.dev` avec le texte du message et l'expéditeur ;
   - retrait du relais et de l'accès des assistants IA (`aiaccess/`, `relay/`, réglages associés) ;
   - retrait des webhooks, avec l'exception `localhost` au trafic en clair, qui ne servait qu'à eux ; leurs tables restent déclarées (D62) ;
-  - retrait de l'appel aux taux de change en ligne (`open.er-api.com`) ; l'écran `feature:exchangerates` reste, car on y saisit ses propres taux ;
+  - retrait de l'appel aux taux de change en ligne (`open.er-api.com`) ; l'écran `feature:exchangerates` reste : il liste chaque paire des devises de l'utilisateur, et l'on y saisit ses propres taux ;
   - retrait du lien vers le guide et de l'adresse imprimée sur les cartes de partage, qui mènent au site de l'amont.
 
   Le téléchargement du modèle d'IA et la voix passent en T04, qui retire le chat qu'ils servent : les couper ici laisserait un chat sans modèle possible. La licence et le lien Pro restent à T03.

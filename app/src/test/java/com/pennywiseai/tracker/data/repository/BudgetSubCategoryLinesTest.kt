@@ -99,7 +99,7 @@ class BudgetSubCategoryLinesTest {
     )
 
     private val conversion = mockk<CurrencyConversionService> {
-        coEvery { convertAmountOrNull(any(), any(), any(), any()) } answers { firstArg() }
+        coEvery { convertAmountOrNull(any(), any(), any()) } answers { firstArg() }
         every { getAllRatesFlow() } returns flowOf(emptyList())
     }
 

@@ -125,7 +125,7 @@ class BudgetRolloverRoutingTest {
 
     // USD converts at half; XYZ has never had a rate.
     private val conversion = mockk<CurrencyConversionService> {
-        coEvery { convertAmountOrNull(any(), any(), any(), any()) } answers {
+        coEvery { convertAmountOrNull(any(), any(), any()) } answers {
             when (secondArg<String>()) {
                 "XYZ" -> null
                 "USD" -> firstArg<BigDecimal>().divide(BigDecimal(2))

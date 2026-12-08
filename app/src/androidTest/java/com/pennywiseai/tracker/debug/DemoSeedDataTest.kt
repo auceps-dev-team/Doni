@@ -8,7 +8,6 @@ import androidx.sqlite.driver.AndroidSQLiteDriver
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.pennywiseai.tracker.data.currency.CurrencyConversionService
-import com.pennywiseai.tracker.data.currency.ExchangeRateProvider
 import com.pennywiseai.tracker.data.database.PennyWiseDatabase
 import com.pennywiseai.tracker.data.database.entity.ChatMessage
 import com.pennywiseai.tracker.data.database.entity.TransactionType
@@ -23,9 +22,6 @@ import com.pennywiseai.tracker.domain.service.RuleEngine
 import com.pennywiseai.tracker.domain.service.RuleTemplateService
 import com.pennywiseai.tracker.domain.spending.RecurringCharge
 import com.pennywiseai.tracker.domain.usecase.InitializeRuleTemplatesUseCase
-import io.mockk.Called
-import io.mockk.mockk
-import io.mockk.verify
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -116,11 +112,9 @@ class DemoSeedDataTest {
         assertTrue(preferences.userPreferences.first().hasCompletedOnboarding)
         assertEquals("JOD", preferences.baseCurrency.first())
 
-        val provider = mockk<ExchangeRateProvider>()
-        val conversion = CurrencyConversionService(db.exchangeRateDao(), provider, preferences)
+        val conversion = CurrencyConversionService(db.exchangeRateDao())
         assertEquals(BigDecimal("177.500"), conversion.convertAmountOrNull(BigDecimal("250.00"), "USD", "JOD"))
         assertEquals(BigDecimal("140.000"), conversion.convertAmountOrNull(BigDecimal("175.00"), "EUR", "JOD"))
-        verify { provider wasNot Called }
     }
 
     @Test

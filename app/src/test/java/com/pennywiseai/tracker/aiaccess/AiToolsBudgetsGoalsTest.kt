@@ -119,7 +119,7 @@ class AiToolsBudgetsGoalsTest {
         }
         val conversion = mockk<CurrencyConversionService> {
             // INR is the base; one INR is half a USD.
-            coEvery { convertAmountOrNull(any(), any(), any(), any()) } answers {
+            coEvery { convertAmountOrNull(any(), any(), any()) } answers {
                 if (secondArg<String>() == thirdArg<String>()) firstArg<BigDecimal>() else firstArg<BigDecimal>().multiply(BigDecimal("0.5"))
             }
             every { getAllRatesFlow() } returns flowOf(emptyList())

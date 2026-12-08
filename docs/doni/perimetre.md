@@ -78,7 +78,7 @@ Le plan initial prévoyait « fork et renommage » en une semaine. L'amont a bea
 | Webhooks | Réglages › Developer › Webhooks | Ils envoient des données financières vers une adresse externe. Règle R1, et c'est une fonction Pro. | `docs/webhooks.md` |
 | Assistant IA embarqué | Dépendance LiteRT-LM, modèle Qwen 2.5 d'environ 1,5 Go téléchargé | Hors périmètre ; téléchargement lourd. | `build.gradle.kts`, `PRIVACY.md` |
 | Saisie vocale du chat | `ui/voice/VoiceInput.kt`, permission `RECORD_AUDIO` | Elle sert l'assistant retiré, et la voix « en ligne » passe par un service tiers. | Code, `PRIVACY.md` |
-| Taux de change en ligne | `ExchangeRateProvider`, appel à `open.er-api.com`. L'écran `feature:exchangerates` reste, car on y saisit ses propres taux. | Règle R1, et le franc CFA est à parité fixe avec l'euro. | `PRIVACY.md`, puis le code (mesuré le 07/12/2026, [#3](https://github.com/auceps-dev-team/Doni/issues/3)) |
+| Taux de change en ligne | `ExchangeRateProvider`, appel à `open.er-api.com`. L'écran `feature:exchangerates` reste : il liste chaque paire des devises de l'utilisateur, et l'on y saisit ses propres taux. | Règle R1, et le franc CFA est à parité fixe avec l'euro. | `PRIVACY.md`, puis le code (mesuré le 07/12/2026, [#3](https://github.com/auceps-dev-team/Doni/issues/3)) |
 | Offre Pro et Google Play Billing | Dépendance `billing-ktx` (variante standard) | Règle R6 (D9). | `build.gradle.kts` |
 | Lecture des SMS | Permissions `READ_SMS`, `RECEIVE_SMS` | Règle R2 et politique de Google Play. | Manifeste |
 | Recherche dans les contacts | Permission `READ_CONTACTS`, qui sert à une fonction indienne (UPI) | Règle R2. | Manifeste, `PRIVACY.md` |

@@ -138,12 +138,6 @@ class AccountDetailViewModel @Inject constructor(
                     .distinct()
                     .size > 1
 
-                // Refresh exchange rates if we have multiple currencies
-                if (hasMultipleCurrencies || isUnified) {
-                    val accountCurrencies = filteredTransactions.map { it.currency }.distinct()
-                    currencyConversionService.refreshExchangeRatesForAccount(accountCurrencies)
-                }
-
                 // Calculate total income and expenses with currency conversion
                 var totalIncome = BigDecimal.ZERO
                 var totalExpenses = BigDecimal.ZERO
