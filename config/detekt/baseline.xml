@@ -4,7 +4,6 @@
   <CurrentIssues>
     <ID>ComplexCondition:AMEXBankParser.kt$AMEXBankParser$lowerMessage.contains("offer") || lowerMessage.contains("reward") || lowerMessage.contains("membership") || lowerMessage.contains("statement") || lowerMessage.contains("due date")</ID>
     <ID>ComplexCondition:AccountBalanceRepository.kt$AccountBalanceRepository$bankName != null &amp;&amp; accountLast4 != null &amp;&amp; (balance != null || creditLimit != null)</ID>
-    <ID>ComplexCondition:AiTools.kt$AiTools$problem != null || merchant == null || category == null || from == null</ID>
     <ID>ComplexCondition:AirtelPaymentsBankParser.kt$AirtelPaymentsBankParser$lowerMessage.contains("credited with") || lowerMessage.contains("debited from") || lowerMessage.contains("airtel payments bank") &amp;&amp; (lowerMessage.contains("credited") || lowerMessage.contains("debited"))</ID>
     <ID>ComplexCondition:AirtelPaymentsBankParser.kt$AirtelPaymentsBankParser$lowerMessage.contains("otp") || lowerMessage.contains("verification") || lowerMessage.contains("request") || lowerMessage.contains("failed")</ID>
     <ID>ComplexCondition:AlRajhiBankParser.kt$AlRajhiBankParser$!isEnglishPosFormat(message) &amp;&amp; (isPurchaseMessage(message) || isRefundOrReversalMessage(message) || isCashbackMessage(message))</ID>
@@ -101,11 +100,6 @@
     <ID>CyclomaticComplexMethod:AccountItem.kt$@Composable internal fun AccountItem( account: com.pennywiseai.tracker.data.database.entity.AccountBalanceEntity, linkedCards: List&lt;com.pennywiseai.tracker.data.database.entity.CardEntity&gt; = emptyList(), isHidden: Boolean, isUnanchored: Boolean = false, onToggleVisibility: () -&gt; Unit, onUpdateBalance: () -&gt; Unit, onViewHistory: () -&gt; Unit, onUnlinkCard: (cardId: Long) -&gt; Unit = {}, onDeleteAccount: () -&gt; Unit = {}, onEditAccount: () -&gt; Unit = {}, onSetProfile: (Long) -&gt; Unit = {}, onSetAlias: (String?) -&gt; Unit = {}, onSetLowBalanceThreshold: (BigDecimal?) -&gt; Unit = {} )</ID>
     <ID>CyclomaticComplexMethod:AddToGoalSheet.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AddToGoalSheet( transaction: TransactionEntity, goals: List&lt;GoalProgress&gt;, state: AddToGoalState, onDismiss: () -&gt; Unit, onSave: (goal: GoalEntity, share: BigDecimal?, note: String, manual: BigDecimal?) -&gt; Unit, onCreateGoal: () -&gt; Unit, onEdited: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:AddViewModel.kt$AddViewModel$fun saveTransaction(onSuccess: () -&gt; Unit)</ID>
-    <ID>CyclomaticComplexMethod:AiAccessScreen.kt$@Composable fun AiAccessScreen(onNavigateBack: () -&gt; Unit, viewModel: AiAccessViewModel = hiltViewModel())</ID>
-    <ID>CyclomaticComplexMethod:AiSessionService.kt$AiSessionService$private suspend fun lineLoop()</ID>
-    <ID>CyclomaticComplexMethod:AiToolLogic.kt$AiToolLogic$fun searchTransactions( all: List&lt;TransactionEntity&gt;, query: String?, category: String?, type: String?, limit: Int, account: String? = null, offset: Int = 0, sort: String? = null, aliases: Map&lt;String, String&gt; = emptyMap(), ): JsonObject</ID>
-    <ID>CyclomaticComplexMethod:AiToolLogic.kt$AiToolLogic$fun spendingSummary(all: List&lt;TransactionEntity&gt;, groupBy: String, type: String, account: String? = null, limit: Int? = null): JsonObject</ID>
-    <ID>CyclomaticComplexMethod:AiTools.kt$AiTools$suspend fun call(name: String, args: JsonObject): JsonObject</ID>
     <ID>CyclomaticComplexMethod:AlRajhiBankParser.kt$AlRajhiBankParser$override fun extractMerchant(message: String, sender: String): String?</ID>
     <ID>CyclomaticComplexMethod:AnalyticsRows.kt$internal suspend fun refundNetting( rows: List&lt;TransactionWithSplits&gt;, filter: TransactionTypeFilter, categoryFilter: Set&lt;String&gt;?, parentOf: Map&lt;String, String&gt;, amountOf: suspend (TransactionEntity) -&gt; BigDecimal? ): RefundNetting</ID>
     <ID>CyclomaticComplexMethod:AnalyticsScreen.kt$@Composable private fun AnalyticsFilterBar( selectedPeriod: TimePeriod, customRangeLabel: String?, periodChipLabel: String, timePeriods: List&lt;TimePeriod&gt;, transactionTypeFilter: TransactionTypeFilter, defaultTypeFilter: TransactionTypeFilter, selectedCurrency: String, availableCurrencies: List&lt;String&gt;, isUnifiedMode: Boolean, categoryFilter: String?, availableCategories: List&lt;String&gt;, profiles: List&lt;ProfileEntity&gt;, selectedProfileId: Long?, accountOptions: List&lt;com.pennywiseai.tracker.presentation.common.AccountOption&gt;, accountFilter: String?, groupBy: AnalyticsGroupBy, isProEntitled: Boolean, showGroupByMenu: Boolean, showPeriodMenu: Boolean, showTypeMenu: Boolean, showCurrencyMenu: Boolean, showCategoryMenu: Boolean, showProfileMenu: Boolean, showAccountMenu: Boolean, hasActiveFilter: Boolean, onGroupByClick: () -&gt; Unit, onGroupByDismiss: () -&gt; Unit, onGroupBySelected: (AnalyticsGroupBy) -&gt; Unit, onPeriodClick: () -&gt; Unit, onPeriodDismiss: () -&gt; Unit, onPeriodSelected: (TimePeriod) -&gt; Unit, onTypeClick: () -&gt; Unit, onTypeDismiss: () -&gt; Unit, onTypeSelected: (TransactionTypeFilter) -&gt; Unit, onCurrencyClick: () -&gt; Unit, onCurrencyDismiss: () -&gt; Unit, onCurrencySelected: (String) -&gt; Unit, onCategoryClick: () -&gt; Unit, onCategoryDismiss: () -&gt; Unit, onCategorySelected: (String?) -&gt; Unit, onProfileClick: () -&gt; Unit, onProfileDismiss: () -&gt; Unit, onProfileSelected: (Long?) -&gt; Unit, onAccountClick: () -&gt; Unit, onAccountDismiss: () -&gt; Unit, onAccountSelected: (String?) -&gt; Unit, onResetFilters: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
@@ -321,8 +315,6 @@
     <ID>ImplicitDefaultLocale:TransactionDetailEditFields.kt$String.format("%02d", minute)</ID>
     <ID>ImplicitDefaultLocale:TransactionTabContent.kt$String.format("%02d", hour)</ID>
     <ID>ImplicitDefaultLocale:TransactionTabContent.kt$String.format("%02d", minute)</ID>
-    <ID>InstanceOfCheckForException:AiSessionService.kt$AiSessionService$e is kotlinx.coroutines.CancellationException</ID>
-    <ID>InstanceOfCheckForException:AiTools.kt$AiTools$e is kotlinx.coroutines.CancellationException</ID>
     <ID>InstanceOfCheckForException:LlmRepository.kt$LlmRepository$e is CancellationException</ID>
     <ID>InstanceOfCheckForException:ModelDownloader.kt$ModelDownloader$e is DiscardDownload</ID>
     <ID>InstanceOfCheckForException:ScanTransactionWriter.kt$ScanTransactionWriter$e is CancellationException</ID>
@@ -354,7 +346,6 @@
     <ID>LongMethod:AddReviewCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ReviewRowEditSheet( draft: TransactionDraft, categories: List&lt;CategoryEntity&gt;, onDismiss: () -&gt; Unit, onSave: (TransactionDraft) -&gt; Unit )</ID>
     <ID>LongMethod:AddToGoalSheet.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AddToGoalSheet( transaction: TransactionEntity, goals: List&lt;GoalProgress&gt;, state: AddToGoalState, onDismiss: () -&gt; Unit, onSave: (goal: GoalEntity, share: BigDecimal?, note: String, manual: BigDecimal?) -&gt; Unit, onCreateGoal: () -&gt; Unit, onEdited: () -&gt; Unit, )</ID>
     <ID>LongMethod:AddViewModel.kt$AddViewModel$fun saveTransaction(onSuccess: () -&gt; Unit)</ID>
-    <ID>LongMethod:AiAccessScreen.kt$@Composable fun AiAccessScreen(onNavigateBack: () -&gt; Unit, viewModel: AiAccessViewModel = hiltViewModel())</ID>
     <ID>LongMethod:AlRajhiBankParser.kt$AlRajhiBankParser$override fun extractMerchant(message: String, sender: String): String?</ID>
     <ID>LongMethod:AnalyticsScreen.kt$@Composable private fun AnalyticsFilterBar( selectedPeriod: TimePeriod, customRangeLabel: String?, periodChipLabel: String, timePeriods: List&lt;TimePeriod&gt;, transactionTypeFilter: TransactionTypeFilter, defaultTypeFilter: TransactionTypeFilter, selectedCurrency: String, availableCurrencies: List&lt;String&gt;, isUnifiedMode: Boolean, categoryFilter: String?, availableCategories: List&lt;String&gt;, profiles: List&lt;ProfileEntity&gt;, selectedProfileId: Long?, accountOptions: List&lt;com.pennywiseai.tracker.presentation.common.AccountOption&gt;, accountFilter: String?, groupBy: AnalyticsGroupBy, isProEntitled: Boolean, showGroupByMenu: Boolean, showPeriodMenu: Boolean, showTypeMenu: Boolean, showCurrencyMenu: Boolean, showCategoryMenu: Boolean, showProfileMenu: Boolean, showAccountMenu: Boolean, hasActiveFilter: Boolean, onGroupByClick: () -&gt; Unit, onGroupByDismiss: () -&gt; Unit, onGroupBySelected: (AnalyticsGroupBy) -&gt; Unit, onPeriodClick: () -&gt; Unit, onPeriodDismiss: () -&gt; Unit, onPeriodSelected: (TimePeriod) -&gt; Unit, onTypeClick: () -&gt; Unit, onTypeDismiss: () -&gt; Unit, onTypeSelected: (TransactionTypeFilter) -&gt; Unit, onCurrencyClick: () -&gt; Unit, onCurrencyDismiss: () -&gt; Unit, onCurrencySelected: (String) -&gt; Unit, onCategoryClick: () -&gt; Unit, onCategoryDismiss: () -&gt; Unit, onCategorySelected: (String?) -&gt; Unit, onProfileClick: () -&gt; Unit, onProfileDismiss: () -&gt; Unit, onProfileSelected: (Long?) -&gt; Unit, onAccountClick: () -&gt; Unit, onAccountDismiss: () -&gt; Unit, onAccountSelected: (String?) -&gt; Unit, onResetFilters: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
     <ID>LongMethod:AnalyticsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AnalyticsScreen( viewModel: AnalyticsViewModel = hiltViewModel(), onNavigateToChat: () -&gt; Unit = {}, onNavigateToTransactions: (TransactionsDrillDown) -&gt; Unit = {}, onNavigateToHome: () -&gt; Unit = {} )</ID>
@@ -618,8 +609,6 @@
     <ID>LongParameterList:AddTransactionUseCase.kt$AddTransactionUseCase$( amount: BigDecimal, fromBankName: String, fromLast4: String, toBankName: String, toLast4: String, date: LocalDateTime )</ID>
     <ID>LongParameterList:AddTransactionUseCase.kt$AddTransactionUseCase$( amount: BigDecimal, merchant: String, category: String, type: TransactionType, date: LocalDateTime, notes: String? = null, reference: String? = null, tags: List&lt;String&gt; = emptyList(), isRecurring: Boolean = false, bankName: String? = null, accountLast4: String? = null, currency: String = "INR", receiptPath: String? = null, budgetCategory: String? = null, budgetImpactType: BudgetImpactType? = null )</ID>
     <ID>LongParameterList:AddViewModel.kt$AddViewModel$( @ApplicationContext private val appContext: Context, private val addTransactionUseCase: AddTransactionUseCase, private val addSubscriptionUseCase: AddSubscriptionUseCase, private val categoryRepository: CategoryRepository, private val accountBalanceRepository: AccountBalanceRepository, private val budgetGroupRepository: BudgetGroupRepository, private val userPreferencesRepository: CurrencyPreferences, private val transactionRepository: TransactionRepository, private val merchantMappingRepository: MerchantMappingRepository, private val tagRepository: TagRepository, private val receiptManager: ReceiptManager, private val unrecognizedSmsRepository: UnrecognizedSmsRepository, private val learnedSendersStore: LearnedSendersStore, savedStateHandle: SavedStateHandle )</ID>
-    <ID>LongParameterList:AiToolLogic.kt$AiToolLogic$( all: List&lt;TransactionEntity&gt;, query: String?, category: String?, type: String?, limit: Int, account: String? = null, offset: Int = 0, sort: String? = null, aliases: Map&lt;String, String&gt; = emptyMap(), )</ID>
-    <ID>LongParameterList:AiTools.kt$AiTools$( private val transactions: TransactionRepository, private val balances: AccountBalanceRepository, private val subscriptions: SubscriptionRepository, private val entitlementGate: EntitlementGate, private val categories: CategoryRepository, private val mappings: MerchantMappingRepository, private val aliases: MerchantAliasRepository, private val rules: RuleRepository, private val applyRulesToPast: ApplyRulesToPastTransactionsUseCase, private val database: PennyWiseDatabase, private val writeAccess: AiWriteAccess, )</ID>
     <ID>LongParameterList:AnalyticsScreen.kt$( selectedPeriod: TimePeriod, customRangeLabel: String?, periodChipLabel: String, timePeriods: List&lt;TimePeriod&gt;, transactionTypeFilter: TransactionTypeFilter, defaultTypeFilter: TransactionTypeFilter, selectedCurrency: String, availableCurrencies: List&lt;String&gt;, isUnifiedMode: Boolean, categoryFilter: String?, availableCategories: List&lt;String&gt;, profiles: List&lt;ProfileEntity&gt;, selectedProfileId: Long?, accountOptions: List&lt;com.pennywiseai.tracker.presentation.common.AccountOption&gt;, accountFilter: String?, groupBy: AnalyticsGroupBy, isProEntitled: Boolean, showGroupByMenu: Boolean, showPeriodMenu: Boolean, showTypeMenu: Boolean, showCurrencyMenu: Boolean, showCategoryMenu: Boolean, showProfileMenu: Boolean, showAccountMenu: Boolean, hasActiveFilter: Boolean, onGroupByClick: () -&gt; Unit, onGroupByDismiss: () -&gt; Unit, onGroupBySelected: (AnalyticsGroupBy) -&gt; Unit, onPeriodClick: () -&gt; Unit, onPeriodDismiss: () -&gt; Unit, onPeriodSelected: (TimePeriod) -&gt; Unit, onTypeClick: () -&gt; Unit, onTypeDismiss: () -&gt; Unit, onTypeSelected: (TransactionTypeFilter) -&gt; Unit, onCurrencyClick: () -&gt; Unit, onCurrencyDismiss: () -&gt; Unit, onCurrencySelected: (String) -&gt; Unit, onCategoryClick: () -&gt; Unit, onCategoryDismiss: () -&gt; Unit, onCategorySelected: (String?) -&gt; Unit, onProfileClick: () -&gt; Unit, onProfileDismiss: () -&gt; Unit, onProfileSelected: (Long?) -&gt; Unit, onAccountClick: () -&gt; Unit, onAccountDismiss: () -&gt; Unit, onAccountSelected: (String?) -&gt; Unit, onResetFilters: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
     <ID>LongParameterList:AnalyticsSummaryCard.kt$( totalAmount: BigDecimal, transactionCount: Int, averageAmount: BigDecimal, topCategory: String?, topCategoryPercentage: Float, currency: String, isLoading: Boolean = false, forecast: SpendForecast? = null, modifier: Modifier = Modifier )</ID>
     <ID>LongParameterList:AnalyticsViewModel.kt$AnalyticsViewModel$( @dagger.hilt.android.qualifiers.ApplicationContext private val context: Context, private val transactionRepository: TransactionRepository, private val userPreferencesRepository: UserPreferencesRepository, private val currencyConversionService: CurrencyConversionService, private val accountBalanceRepository: AccountBalanceRepository, private val profileRepository: ProfileRepository, private val categoryRepository: CategoryRepository, private val tagRepository: TagRepository, private val ignoredAccountsStore: IgnoredAccountsStore, entitlementGate: com.pennywiseai.tracker.billing.EntitlementGate, private val savedStateHandle: androidx.lifecycle.SavedStateHandle )</ID>
@@ -769,7 +758,6 @@
     <ID>LongParameterList:UnrecognizedSmsScreen.kt$( message: UnrecognizedSmsEntity, suggestion: ParsedTransaction?, onAddSuggestion: (ParsedTransaction) -&gt; Unit, formatChanged: Boolean, onTeach: () -&gt; Unit, onDelete: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
     <ID>LongParameterList:UnrecognizedSmsViewModel.kt$UnrecognizedSmsViewModel$( @param:ApplicationContext private val context: Context, private val unrecognizedSmsRepository: UnrecognizedSmsRepository, private val learnedSendersStore: LearnedSendersStore, private val trackedAppsStore: TrackedNotificationAppsStore, private val taughtTemplatesStore: TaughtTemplatesStore, private val taughtMessageBooker: TaughtMessageBooker, private val smsInboxReader: SmsInboxReader )</ID>
     <ID>LongParameterList:UpgradeSheet.kt$( state: UpgradeUiState, onRestore: () -&gt; Unit, onCelebrationComplete: () -&gt; Unit, onShowLicenseDialog: () -&gt; Unit, onRemoveLicense: () -&gt; Unit, onHelp: () -&gt; Unit, )</ID>
-    <ID>LoopWithTooManyJumpStatements:AiSessionService.kt$AiSessionService$for</ID>
     <ID>LoopWithTooManyJumpStatements:AnalyticsRows.kt$for</ID>
     <ID>LoopWithTooManyJumpStatements:AnalyticsViewModel.kt$AnalyticsViewModel$for</ID>
     <ID>LoopWithTooManyJumpStatements:ApplyRulesToPastTransactionsUseCase.kt$ApplyRulesToPastTransactionsUseCase$for</ID>
@@ -815,30 +803,10 @@
     <ID>MagicNumber:AddAccountScreen.kt$0.7f</ID>
     <ID>MagicNumber:AddViewModel.kt$AddViewModel$4</ID>
     <ID>MagicNumber:AddViewModel.kt$AddViewModel$5000</ID>
-    <ID>MagicNumber:AiAccessScreen.kt$1000</ID>
-    <ID>MagicNumber:AiAccessScreen.kt$15</ID>
-    <ID>MagicNumber:AiAccessScreen.kt$1_000</ID>
-    <ID>MagicNumber:AiAccessScreen.kt$3</ID>
-    <ID>MagicNumber:AiAccessScreen.kt$30</ID>
-    <ID>MagicNumber:AiAccessScreen.kt$60</ID>
-    <ID>MagicNumber:AiAccessScreen.kt$6_000</ID>
-    <ID>MagicNumber:AiAccessViewModel.kt$AiAccessViewModel$30</ID>
     <ID>MagicNumber:AiContextRepository.kt$AiContextRepository$100</ID>
     <ID>MagicNumber:AiContextRepository.kt$AiContextRepository$23</ID>
     <ID>MagicNumber:AiContextRepository.kt$AiContextRepository$4</ID>
     <ID>MagicNumber:AiContextRepository.kt$AiContextRepository$59</ID>
-    <ID>MagicNumber:AiRelayClient.kt$AiRelayClient$15_000</ID>
-    <ID>MagicNumber:AiRelayClient.kt$AiRelayClient$20_000</ID>
-    <ID>MagicNumber:AiSessionService.kt$AiSessionService$1_000L</ID>
-    <ID>MagicNumber:AiSessionService.kt$AiSessionService$29</ID>
-    <ID>MagicNumber:AiSessionService.kt$AiSessionService$30</ID>
-    <ID>MagicNumber:AiSessionService.kt$AiSessionService$30_000L</ID>
-    <ID>MagicNumber:AiSessionService.kt$AiSessionService$60_000L</ID>
-    <ID>MagicNumber:AiSessionTileService.kt$AiSessionTileService$29</ID>
-    <ID>MagicNumber:AiSessionTileService.kt$AiSessionTileService$30</ID>
-    <ID>MagicNumber:AiToolLogic.kt$AiToolLogic$4</ID>
-    <ID>MagicNumber:AiToolLogic.kt$AiToolLogic$7</ID>
-    <ID>MagicNumber:AiTools.kt$AiTools$20</ID>
     <ID>MagicNumber:AnalyticsGrouping.kt$100</ID>
     <ID>MagicNumber:AnalyticsGrouping.kt$100f</ID>
     <ID>MagicNumber:AnalyticsGrouping.kt$4</ID>
@@ -1779,9 +1747,6 @@
     <ID>ReturnCount:AccountBalanceRepository.kt$AccountBalanceRepository$suspend fun applyTransactionToBalance( bankName: String, accountLast4: String, amount: BigDecimal, type: TransactionType, transactionId: Long )</ID>
     <ID>ReturnCount:AccountBalanceRepository.kt$AccountBalanceRepository$suspend fun balanceAsOf(bankName: String, accountLast4: String, end: LocalDateTime): BigDecimal?</ID>
     <ID>ReturnCount:AccountBalanceRepository.kt$AccountBalanceRepository$suspend fun isManualAccount(bankName: String, accountLast4: String): Boolean</ID>
-    <ID>ReturnCount:AiRelayClient.kt$AiRelayClient$private fun load(): Device?</ID>
-    <ID>ReturnCount:AiTools.kt$AiTools$private suspend fun inRange(args: JsonObject): List&lt;com.pennywiseai.tracker.data.database.entity.TransactionEntity&gt;?</ID>
-    <ID>ReturnCount:AiTools.kt$AiTools$suspend fun call(name: String, args: JsonObject): JsonObject</ID>
     <ID>ReturnCount:AirtelPaymentsBankParser.kt$AirtelPaymentsBankParser$override fun extractBalance(message: String): BigDecimal?</ID>
     <ID>ReturnCount:AirtelPaymentsBankParser.kt$AirtelPaymentsBankParser$override fun extractReference(message: String): String?</ID>
     <ID>ReturnCount:AirtelPaymentsBankParser.kt$AirtelPaymentsBankParser$override fun isTransactionMessage(message: String): Boolean</ID>
@@ -2335,7 +2300,6 @@
     <ID>SpreadOperator:LatinDigits.kt$(*Array(locales.size()) { locales[it].withLatinDigits() })</ID>
     <ID>SpreadOperator:UiText.kt$UiText$(id, *args.resolved())</ID>
     <ID>SpreadOperator:UiText.kt$UiText$(id, count, *args.resolved())</ID>
-    <ID>SwallowedException:AiTools.kt$AiTools$e: IllegalArgumentException</ID>
     <ID>SwallowedException:BackupExporter.kt$BackupExporter$e: OutOfMemoryError</ID>
     <ID>SwallowedException:BackupReceipts.kt$BackupReceipts$e: Exception</ID>
     <ID>SwallowedException:BancolombiaParser.kt$BancolombiaParser$e: Exception</ID>
@@ -2380,8 +2344,6 @@
     <ID>ThrowsCount:ResumableFetch.kt$ResumableFetch$suspend fun into(part: File)</ID>
     <ID>ThrowsCount:SmsScanCleanup.kt$SmsScanCleanup$suspend fun run(savedAny: Boolean)</ID>
     <ID>TooGenericExceptionCaught:AddViewModel.kt$AddViewModel$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:AiSessionService.kt$AiSessionService$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:AiTools.kt$AiTools$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ApplyRulesToPastTransactionsUseCase.kt$ApplyRulesToPastTransactionsUseCase$e: Exception</ID>
     <ID>TooGenericExceptionCaught:BackupExporter.kt$BackupExporter$e: Exception</ID>
     <ID>TooGenericExceptionCaught:BackupExporter.kt$BackupExporter$e: Throwable</ID>
@@ -2460,9 +2422,6 @@
     <ID>TooManyFunctions:AccountBalanceDao.kt$AccountBalanceDao</ID>
     <ID>TooManyFunctions:AccountBalanceRepository.kt$AccountBalanceRepository</ID>
     <ID>TooManyFunctions:AddViewModel.kt$AddViewModel : ViewModel</ID>
-    <ID>TooManyFunctions:AiAccessViewModel.kt$AiAccessViewModel : ViewModel</ID>
-    <ID>TooManyFunctions:AiToolLogic.kt$AiToolLogic</ID>
-    <ID>TooManyFunctions:AiTools.kt$AiTools</ID>
     <ID>TooManyFunctions:AlRajhiBankParser.kt$AlRajhiBankParser : BankParser</ID>
     <ID>TooManyFunctions:AnalyticsViewModel.kt$AnalyticsViewModel : ViewModel</ID>
     <ID>TooManyFunctions:AppLockViewModel.kt$AppLockViewModel : ViewModel</ID>

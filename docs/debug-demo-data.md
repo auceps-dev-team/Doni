@@ -55,4 +55,4 @@ Open Chat in the seeded app. You can try the budget and bill quick actions immed
 
 Check the date range in the reply before comparing figures. Month comparisons use the same elapsed days in both months. The previous month's EUR purchase is on day 24, so it appears in the full-month total and in comparisons seeded on or after the 24th.
 
-The seed requires no bank messages, license or connector credentials. For external AI pairing and the Dashboard, use the [relay's local fake phone](../relay/README.md).
+The seed requires no bank messages, license or connector credentials.

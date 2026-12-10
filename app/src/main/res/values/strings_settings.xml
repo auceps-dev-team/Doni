@@ -365,7 +365,6 @@
 
     <!-- Settings hub: the profile block and shortcut tiles -->
     <string name="settings_profile_privacy_pill">Your data never leaves this phone</string>
-    <string name="settings_profile_privacy_pill_sharing">Shared only where you turned it on</string>
     <string name="settings_profile_edit">Edit profile</string>
     <string name="settings_profile_picture">Picture</string>
     <!-- %1$d = position of the color in the picker, e.g. 3 -->
@@ -401,7 +400,7 @@
     <string name="settings_notifications_summary">Daily summary, alert types</string>
     <string name="settings_security_summary">App lock, hiding amounts</string>
     <string name="settings_data_summary">Backup, restore, import, delete</string>
-    <string name="settings_ai_summary">On-device chat, connecting AI apps</string>
+    <string name="settings_ai_summary">On-device chat</string>
     <string name="settings_developer_summary">Technical details in chat</string>
 
     <!-- Settings pages: the short explanation at the top of each page -->
@@ -413,7 +412,7 @@
     <string name="settings_notifications_intro">Choose what PennyWise tells you about. Each alert type can also be silenced on its own in system settings.</string>
     <string name="settings_security_intro">Keep your finances private when someone else has your phone.</string>
     <string name="settings_data_intro">Your data lives only on this phone, so back it up before you switch or reset your device.</string>
-    <string name="settings_ai_intro">AI chat runs entirely on your phone. Connected AI apps can read your data only while you allow it.</string>
+    <string name="settings_ai_intro">AI chat runs entirely on your phone.</string>
     <string name="settings_developer_intro">Tools for technical users.</string>
 
     <!-- Settings pages: groups and rows -->
@@ -510,7 +509,7 @@
     <!-- Privacy & Data -->
     <string name="faq_privacy_section">Privacy &amp; Data</string>
     <string name="faq_data_secure_question">Is my financial data secure?</string>
-    <string name="faq_data_secure_answer">Yes. Your transactions and SMS are stored only on your phone, and the AI model runs on it too. The app goes online only to download the model and, if you turn it on, let an AI assistant you connect ask your phone questions through a relay that stores none of the answers.</string>
+    <string name="faq_data_secure_answer">Yes. Your transactions and SMS are stored only on your phone, and the AI model runs on it too. The app goes online only to download the model.</string>
     <string name="faq_backup_question">Can I backup my data?</string>
     <string name="faq_backup_answer">Currently, data is stored locally only. Export/backup features are planned for future updates.</string>
     <string name="faq_data_access_question">What data does the app access?</string>

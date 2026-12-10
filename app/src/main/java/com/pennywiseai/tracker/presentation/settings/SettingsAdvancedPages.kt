@@ -21,9 +21,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import com.pennywiseai.tracker.R
 import com.pennywiseai.tracker.core.Constants
-import com.pennywiseai.tracker.navigation.AiAccess
 import com.pennywiseai.tracker.navigation.MascotPlayground
-import com.pennywiseai.tracker.presentation.paywall.UpgradeSheet
 import com.pennywiseai.tracker.ui.animations.pwCollapse
 import com.pennywiseai.tracker.ui.animations.pwExpand
 import com.pennywiseai.tracker.ui.components.cards.GroupedColumn
@@ -38,15 +36,12 @@ import com.pennywiseai.tracker.ui.theme.Spacing
 
 @Composable
 internal fun AiPage(
-    onNavigate: (NavKey) -> Unit,
     settingsViewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val downloadState by settingsViewModel.downloadState.collectAsStateWithLifecycle()
     val downloadProgress by settingsViewModel.downloadProgress.collectAsStateWithLifecycle()
     val downloadedMB by settingsViewModel.downloadedMB.collectAsStateWithLifecycle()
     val totalMB by settingsViewModel.totalMB.collectAsStateWithLifecycle()
-    val isProEntitled by settingsViewModel.isProEntitled.collectAsStateWithLifecycle()
-    var showUpgradeSheet by remember { mutableStateOf(false) }
 
     LaunchedEffect(settingsViewModel) { settingsViewModel.watchModelStatus() }
 
@@ -60,19 +55,6 @@ internal fun AiPage(
             onCancel = { settingsViewModel.cancelDownload() },
             onDelete = { settingsViewModel.deleteModel() }
         )
-    }
-    SettingsGroup {
-        SettingsNavItem(
-            icon = Icons.Default.AutoAwesome,
-            title = stringResource(R.string.ai_access_settings_title),
-            subtitle = stringResource(if (isProEntitled) R.string.ai_access_settings_subtitle else R.string.ai_access_settings_subtitle_pro),
-            onClick = { if (isProEntitled) onNavigate(AiAccess) else showUpgradeSheet = true },
-            position = ListItemPosition.Single
-        )
-    }
-
-    if (showUpgradeSheet) {
-        UpgradeSheet(onDismiss = { showUpgradeSheet = false })
     }
 }
 

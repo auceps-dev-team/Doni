@@ -11,14 +11,13 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /**
- * Seals a secret with an AES-GCM key that never leaves the Android Keystore: the relay device
- * secret by default, or another secret under its own key [alias].
+ * Seals a secret with an AES-GCM key that never leaves the Android Keystore, one key per
+ * [alias]: the caller chooses it and stores it beside the sealed value.
  *
  * Only [seal] creates a key. [open] never does: a missing key can't open anything sealed
  * before, so it fails instead of quietly replacing the key.
  */
 internal object DeviceSecretBox {
-    private const val ALIAS = "pennywise_ai_access_device"
     private const val TRANSFORM = "AES/GCM/NoPadding"
     private const val IV_BYTES = 12
     private const val TAG_BITS = 128
@@ -39,7 +38,7 @@ internal object DeviceSecretBox {
         }.generateKey()
 
     /** `base64(iv) + "." + base64(ciphertext)`, creating the [alias] key if it doesn't exist yet. */
-    fun seal(plain: String, alias: String = ALIAS): String {
+    fun seal(plain: String, alias: String): String {
         val cipher = Cipher.getInstance(TRANSFORM).apply { init(Cipher.ENCRYPT_MODE, keyForSealing(alias)) }
         val out = cipher.doFinal(plain.toByteArray(Charsets.UTF_8))
         return encode(cipher.iv) + "." + encode(out)
@@ -50,7 +49,7 @@ internal object DeviceSecretBox {
      *
      * @throws GeneralSecurityException when the key is gone or doesn't open it, or [sealed] is malformed.
      */
-    fun open(sealed: String, alias: String = ALIAS): String {
+    fun open(sealed: String, alias: String): String {
         val (iv, data) = parse(sealed)
         val key = existingKey(alias) ?: throw GeneralSecurityException("No Keystore key for this secret")
         val cipher = Cipher.getInstance(TRANSFORM).apply { init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(TAG_BITS, iv)) }

@@ -7,7 +7,6 @@ import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pennywiseai.tracker.R
-import com.pennywiseai.tracker.aiaccess.AiSessionState
 import com.pennywiseai.tracker.data.preferences.DEFAULT_USER_NAME
 import com.pennywiseai.tracker.data.preferences.UserPreferencesRepository
 import com.pennywiseai.tracker.data.repository.AccountBalanceRepository
@@ -41,19 +40,14 @@ class SettingsHubViewModel @Inject constructor(
     accountBalanceRepository: AccountBalanceRepository,
     ruleRepository: RuleRepository,
     categoryRepository: CategoryRepository,
-    aiSessionState: AiSessionState,
 ) : ViewModel() {
-
-    // Data leaves the phone only through a running AI access session.
-    private val isSharing = aiSessionState.session.map { it != null }
 
     val state: StateFlow<SettingsHubState> = combine(
         userPreferencesRepository.userPreferences,
         accountBalanceRepository.getAllLatestBalances().map { it.size },
         ruleRepository.getAllRules().map { rules -> rules.count { it.isActive } },
         categoryRepository.getVisibleCategories().map { it.size },
-        isSharing,
-    ) { prefs, accounts, activeRules, categories, sharing ->
+    ) { prefs, accounts, activeRules, categories ->
         SettingsHubState(
             name = prefs.userName,
             imageUri = prefs.profileImageUri,
@@ -63,7 +57,6 @@ class SettingsHubViewModel @Inject constructor(
             accountCount = accounts,
             activeRuleCount = activeRules,
             categoryCount = categories,
-            isSharing = sharing,
             isLoaded = true,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SettingsHubState())
@@ -111,8 +104,6 @@ data class SettingsHubState(
     val accountCount: Int? = null,
     val activeRuleCount: Int? = null,
     val categoryCount: Int? = null,
-    /** AI access is on, so some data does leave the phone. Null until known. */
-    val isSharing: Boolean? = null,
     /** False until the stored profile has been read; editing waits for it. */
     val isLoaded: Boolean = false,
 )

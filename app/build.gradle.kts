@@ -307,9 +307,8 @@ dependencies {
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.serialization.kotlinx.json)
-    // AI access: WebSocket line to the relay (ADR 0002). The WebSockets plugin ships
-    // in ktor-client-core; ktor-client-websockets is an empty artifact.
-    implementation(libs.ktor.client.okhttp) // platform TLS; CIO rejects Cloudflare certs
+    // Engine of billing/license/LicenseClient only: T03 removes both.
+    implementation(libs.ktor.client.okhttp)
 
     // DataStore
     implementation(libs.androidx.datastore.preferences)

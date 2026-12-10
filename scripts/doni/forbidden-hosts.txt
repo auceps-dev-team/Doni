@@ -6,3 +6,4 @@
 # The commit that removes a call adds its host here.
 
 open.er-api.com
+ai.pennywise.zynth.dev

@@ -535,13 +535,13 @@ private fun SettingsProfileHeader(state: SettingsHubState, onEdit: () -> Unit, m
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        // No "never leaves this phone" claim until the sharing sources have reported.
-        state.isSharing?.let { PrivacyPill(isSharing = it) }
+        // Its "shared" variant followed AI access, which T02 removed: it now waits only for the hub.
+        if (state.isLoaded) PrivacyPill()
     }
 }
 
 @Composable
-private fun PrivacyPill(isSharing: Boolean) {
+private fun PrivacyPill() {
     val success = MaterialTheme.colorScheme.success
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
@@ -560,9 +560,7 @@ private fun PrivacyPill(isSharing: Boolean) {
                 modifier = Modifier.size(Dimensions.Icon.small),
             )
             Text(
-                text = stringResource(
-                    if (isSharing) R.string.settings_profile_privacy_pill_sharing else R.string.settings_profile_privacy_pill,
-                ),
+                text = stringResource(R.string.settings_profile_privacy_pill),
                 style = MaterialTheme.typography.labelLarge,
             )
         }

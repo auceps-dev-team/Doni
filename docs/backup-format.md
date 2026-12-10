@@ -590,5 +590,5 @@ device; Android 13+), and FULL-only `tracked_notification_apps` and
   then re-syncs the daily/weekly recap workers and redraws the widgets, and the
   app language is applied last.
 - **Not backed up:** webhook profiles, logs and cursors (headers can hold
-  credentials, and a restore would start posting data), AI relay pairing,
-  voice-input language/consent, GPU fallback, widget caches.
+  credentials, and a restore would start posting data), voice-input
+  language/consent, GPU fallback, widget caches.
