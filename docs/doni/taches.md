@@ -1,7 +1,7 @@
 # Tâches
 
-> Mis à jour le 7 décembre 2026. Pour travailler sur une tâche, suivez la marche à suivre de [CONTRIBUTING.md](../../CONTRIBUTING.md#4-la-marche-à-suivre) : ticket, fiche, branche, demande de fusion, preuve.
-> Statuts : **à faire**, **en cours**, **fait**, **bloqué** (avec la raison).
+> Mis à jour le 10 décembre 2026. Pour travailler sur une tâche, suivez la marche à suivre de [CONTRIBUTING.md](../../CONTRIBUTING.md#4-la-marche-à-suivre) : ticket, fiche, branche, demande de fusion, preuve.
+> Statuts : **à faire**, **en cours**, **en attente** (de la preuve qui manque, et de qui), **fait**, **bloqué** (avec la raison).
 > Branche : chaque tâche travaille sur `tNN-nom-tests` (les tests, écrits d'abord) puis sur `tNN-nom` (le code) ; la colonne donne `tNN-nom`.
 > Incrément : celui que la tâche ajoute à la version, selon la règle de [CONTRIBUTING.md](../../CONTRIBUTING.md#la-version-et-le-journal). Il est prévu ici et confirmé par la fiche de la tâche ; la version exacte dépend de l'ordre des fusions.
 
@@ -18,7 +18,7 @@
 | ID | Tâche | Phase | Dépend de | Branche | Incrément | Statut |
 |---|---|---|---|---|---|---|
 | T01 | Importer PennyWise comme base du dépôt | 0 | D43, D44 | `t01-import-pennywise` | 1.0.0, la version de départ | fait le 07/12/2026, avec deux réserves (voir T01) |
-| T02 | Couper toutes les sorties de données | 0 | T01 | `t02-sorties-donnees` | +0.1.0 | en cours ([#3](https://github.com/auceps-dev-team/Doni/issues/3)) |
+| T02 | Couper toutes les sorties de données | 0 | T01 | `t02-sorties-donnees` | +0.1.0 | en attente de la preuve 2, la capture réseau du collaborateur ([#3](https://github.com/auceps-dev-team/Doni/issues/3), [#6](https://github.com/auceps-dev-team/Doni/pull/6)) |
 | T03 | Retirer l'offre Pro et Google Play Billing | 0 | T01 | `t03-offre-pro` | +0.1.0 | à faire |
 | T04 | Retirer l'assistant IA, la voix, iOS et le site web | 0 | T01 | `t04-ia-ios-web` | +0.1.0 | à faire |
 | T05 | Réduire les permissions au strict nécessaire | 0 | T02, T04, D45 | `t05-permissions` | +0.1.0 | à faire |
@@ -82,6 +82,9 @@ S1 à S4 désignent les quatre semaines du MVP.
 - **Preuve de fin** :
   1. à chaque commit, un contrôle de la CI ne trouve ni `ai.pennywise.zynth.dev` ni `open.er-api.com` dans aucune entrée des deux APK de debug (standard et F-Droid). Son auto-test montre qu'il trouve une adresse cachée en UTF-8, en UTF-16LE ou dans une entrée compressée. Les APK de debug contiennent tout le code, sans réduction par R8, et la release n'ajoute ni dossier source ni dépendance (mesuré le 07/12/2026) : une adresse absente du debug l'est aussi de la release. `pennywise.zynth.dev` entre dans la liste quand T02, T03 et T06 sont fusionnées toutes les trois : la dernière des trois l'y ajoute ;
   2. une capture réseau sur un vrai téléphone avec un outil tiers (par exemple PCAPdroid), pendant une séance complète (capture, modification, budget, défis), ne montre aucune connexion de l'appli.
+- **Bilan, mesuré le 10/12/2026** : en attente de la preuve 2. La [demande #6](https://github.com/auceps-dev-team/Doni/pull/6) attend en brouillon la capture réseau du collaborateur, dont elle donne le mode opératoire ; elle ne se fusionne qu'une fois cette preuve jointe.
+  - Preuve 1 obtenue : la CI est entièrement verte sur chaque commit poussé (liens dans #6). Sur `6c3737fb`, le contrôle lit 2066 entrées de l'APK standard et 1999 de l'APK F-Droid, sans aucun hôte interdit ; sur les APK de `main` d'avant les retraits (`aa25913f`), il trouve les deux hôtes et échoue.
+  - Réserve : Detekt échoue toujours en silence, avec 2457 points pondérés hors de la baseline (2491 lors de T01). À traiter par T07.
 
 ### T03 — Retirer l'offre Pro et Google Play Billing
 
