@@ -68,6 +68,16 @@ Branche `t02-sorties-donnees-tests` ([#3](https://github.com/auceps-dev-team/Don
 
 Mesuré le 07/12/2026 sur un brouillon du contrôle : sans lui, les deux cas qui doivent passer échouent ; avec lui, les 12 cas passent. Quatre versions volontairement fautives sont chacune prises en défaut par leur propre cas : recherche en UTF-8 seulement, sensible à la casse, sans refus d'un APK sans dex, sans refus d'une liste vide. L'hôte du cas compressé n'apparaît pas dans les octets bruts du fichier : une recherche brute dans l'APK serait prise en défaut.
 
+## Note - 2026-12-07 - Tâches menées en parallèle
+
+Branche `doc-taches-paralleles`, documentation seule : la version ne change pas. Elle reporte les propositions de relecture validées le 07/12/2026, pour qu'un second contributeur puisse mener T04 ou T07 pendant T02. Chaque fait est lu ou mesuré dans le code le même jour.
+
+- `docs/doni/taches.md` :
+  - le lien vers le guide (`USER_GUIDE_URL`) et l'adresse imprimée sur les cartes de partage (`SHARE_CARD_URL`) passent de T02 à T06. Ils mènent à `pennywise.zynth.dev` sans envoyer aucune donnée : ils relèvent de la marque, et T06 remplacera l'adresse de la carte par le domaine de Doni en une seule fois ([#3](https://github.com/auceps-dev-team/Doni/issues/3)). `pennywise.zynth.dev` n'est donc interdit dans l'APK qu'une fois T02, T03 et T06 fusionnées ; les preuves des trois tâches le disent. T02 garde la valeur de l'adresse, sur laquelle `PRO_PAGE_URL` est construit jusqu'à T03 ;
+  - T07 commence dès maintenant par les points 4 (valeurs fictives communes) et 6 (déclencheurs des workflows), et finit après T02 à T05. La raison de chaque attente est écrite : la facturation est encore une dépendance (point 2), la liste autorisée serait calculée sur des adresses retirées ensuite (point 3), la baseline de Detekt compte 38 entrées liées aux webhooks (point 5), et la preuve suppose `READ_CONTACTS` déjà retiré par T05 (point 1) ;
+  - T04 note que la saisie rapide se sert aussi de la voix et renvoie au chat quand le modèle est présent.
+- `CONTRIBUTING.md` : quand deux tâches visent le même numéro de version, celle qui fusionne en second prend le suivant dans le commit qui intègre `main`. Les contrôles l'acceptent : ce commit modifie bien le journal, et sa version est la plus récente.
+
 ## Note - 2026-12-07 - T02, plan corrigé par l'inventaire
 
 Branche `doc-t02-plan`, documentation seule : la version ne change pas. Le ticket [#3](https://github.com/auceps-dev-team/Doni/issues/3) porte la fiche de T02 et l'inventaire des sorties réseau, mesuré le 07/12/2026 dans le code et dans les APK de debug de `main`. L'inventaire corrige le plan, choix validés le même jour :

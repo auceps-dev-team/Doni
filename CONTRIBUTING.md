@@ -97,6 +97,7 @@ Doni commence en **1.0.0**. La seule version qu'on écrit est `doniVersion`, dan
 
 - **Chaque commit écrit son entrée avant d'être commité**, en tête du journal, et son message la reprend.
 - Une tâche monte la version **une seule fois**, dans le commit qui livre son code. Ses autres commits écrivent une note, ou complètent la section de cette version tant que la tâche n'est pas fusionnée.
+- Deux tâches menées en même temps visent le même numéro, 1.1.0 par exemple. Celle qui fusionne en second intègre d'abord `main`, car la protection exige une branche à jour, et prend le numéro suivant dans ce commit de fusion : sa section passe en tête du journal en 1.2.0, au-dessus de celle de l'autre tâche, et `doniVersion` suit.
 - La CI vérifie que chaque commit touche `CHANGELOG.md`, et que `doniVersion` est la version de la section `## [x.y.z]` la plus récente.
 - Après la fusion, le commit de `main` qui porte la version reçoit le tag `vx.y.z`. On pousse les tags un par un : GitHub ne crée aucun événement quand plus de trois tags sont poussés d'un coup ([lu le 07/12/2026](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)).
 
