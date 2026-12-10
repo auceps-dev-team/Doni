@@ -7,6 +7,15 @@ Chaque commit de Doni écrit ici son entrée avant d'être commité, et son mess
 
 Règles complètes : [CONTRIBUTING.md](CONTRIBUTING.md#la-version-et-le-journal). La CI vérifie que chaque commit touche ce fichier et que la version la plus récente ici est celle du build.
 
+## [1.0.1] - 2026-12-10
+
+Branche `fix-nom-test-windows`. Les tests de l'appli compilent désormais sous Windows, et peuvent donc y tourner.
+
+- `ChatTurnTest` avait un test nommé `…even when it reads like "all"`. Kotlin donne ce nom à la classe du lambda `runTest`, et Windows refuse le caractère `"` dans un nom de fichier : `:app:compileStandardDebugUnitTestKotlin` échouait avec `InvalidPathException: Illegal char <">` (mesuré le 10/12/2026 sur Windows 11, JDK 21). Le nom passe à `'all'`, et un commentaire en donne la raison. Linux, où tourne la CI, accepte ce caractère.
+- Deux autres tests portent un `"` dans leur nom, `BrandIconsTest` et `TestOpayBankParser`. Ils n'ont pas de lambda, aucune classe ne prend donc leur nom, et ils compilent et passent sous Windows (mesuré le même jour). Ils restent tels quels, pour ne pas s'écarter de l'amont sans raison.
+- `./init.sh app` reste rouge sous Windows, pour des raisons de poste et non de code (mesuré le 10/12/2026, 3527 tests de l'appli). Sur un Windows en français, 47 échecs : 9 viennent des dates, écrites « nov. » au lieu de « Nov » ; avec `-Duser.language=en -Duser.country=US`, il en reste 38. 37 viennent de DataStore, qui ne peut pas remplacer son fichier sous Windows (`IOException: Unable to rename …preferences_pb.tmp`), et un d'`AccountBalanceRepositoryAccountTypeTest` (239000.00 attendu, 238000.00 obtenu), non élucidé. La CI, sous Linux, les passe tous.
+- `ChatTurnTest` partira avec le chat en T04.
+
 ## Note - 2026-12-07 - Tâches menées en parallèle
 
 Branche `doc-taches-paralleles`, documentation seule : la version ne change pas. Elle reporte les propositions de relecture validées le 07/12/2026, pour qu'un second contributeur puisse mener T04 ou T07 pendant T02. Chaque fait est lu ou mesuré dans le code le même jour.
