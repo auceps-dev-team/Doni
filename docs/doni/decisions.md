@@ -1,6 +1,6 @@
 # Décisions
 
-> Mis à jour le 7 décembre 2026.
+> Mis à jour le 10 décembre 2026.
 > Partie A : décisions validées qui encadrent le code. Celles du dossier projet gardent leur numéro (D1, D2…) ; les suivantes, prises pour le développement, continuent la série à partir de D43.
 > Partie B : ce qui reste à préciser. Une nouvelle question reçoit un numéro provisoire (P14, P15…), puis le numéro D suivant une fois validée.
 
@@ -67,6 +67,10 @@ Leur mode d'emploi est au §4 de [CONTRIBUTING.md](../../CONTRIBUTING.md#4-la-ma
 | N° | Décision | Effet sur le code |
 |---|---|---|
 | D62 | Retirer une fonction retire son code, pas ses tables : le schéma de la base reste celui de l'amont (version 75), sans migration. Les migrations que PennyWise ajoutera se fusionnent ainsi sans renumérotation (D44). Ces tables ne contiennent aucune donnée de Doni, qui n'est pas publiée et dont l'`applicationId` change en T06 (D47). Validée le 7 décembre 2026, au départ de T02 ([#3](https://github.com/auceps-dev-team/Doni/issues/3)). | Les classes d'entité des fonctions retirées restent, avec un commentaire qui renvoie à D62 : les webhooks (T02), les messages du chat (T04). |
+| D63 | Un export que l'utilisateur déclenche lui-même respecte la règle R1 : fichier CSV, fichier de sauvegarde, rapport PDF, image du studio de partage. Le fichier part là où l'utilisateur le choisit, par la feuille de partage ou le sélecteur de fichiers du système ; Doni n'envoie rien de lui-même. La sauvegarde programmée écrit dans un dossier choisi avec ce sélecteur : si ce dossier est synchronisé avec un service en ligne, c'est le choix explicite de l'utilisateur. Validée le 10 décembre 2026, avec l'inventaire de PennyWise ([perimetre.md](perimetre.md), §5). | Ces exports restent. T03 ouvre à tous ceux que l'offre Pro limite : le CSV au-delà de 100 lignes par mois, le rapport PDF, la sauvegarde programmée. |
+| D64 | Noter un prêt ou une dette entre proches, un remboursement ou le partage d'une addition ne propose aucun crédit : la règle R3 vise un prêt que Doni proposerait, mettrait en avant ou donnerait en récompense. Ces fonctions restent. Le partage d'une addition prend un nom saisi à la main, ou choisi dans le sélecteur de contacts du système, qui ne transmet que le contact choisi, sans `READ_CONTACTS`. Validée le 10 décembre 2026, avec l'inventaire. | Les prêts (`Loans`), les remboursements (`Reimbursements`) et le partage d'une addition (`SplitBill`) restent ; [perimetre.md](perimetre.md), §4, précise la ligne du crédit. Le sélecteur sans permission est lu dans le code, à confirmer sur un appareil après T05. |
+| D65 | Le moteur de la mascotte de PennyWise (`ui/components/mascot/` : humeurs, clignements, regard, formes) est du code sous AGPL : il reste et prendra l'apparence de Doni. Son personnage actuel, la chouette de PennyWise (`MascotShape.Owl`), relève de la marque de l'amont. La mention MIT d'open-bot-avatar, dont viennent les constantes de rythme, reste dans `MascotPose.kt`. Validée le 10 décembre 2026, avec l'inventaire. | T06 retire la chouette. Le moment où Doni est dessiné dans le moteur dépend de P14 (partie B). La mascotte apparaît aujourd'hui dans onze fichiers d'écran (budgets, objectifs, défis, abonnements, reçus, conscience…), en plus de l'onglet du chat que retire T04 et de l'écran d'essai du mode développeur (mesuré le 10/12/2026) : ses apparitions se relisent alors selon D28, Doni reste rare. |
+| D66 | Les fonctions propres à l'Inde restent tant qu'elles ne demandent ni permission ni connexion : les analyseurs indiens, l'import des relevés PDF de GPay, ICICI, Paytm, PhonePe et Slice, le QR de paiement UPI du partage d'une addition. Les garder facilite les fusions avec l'amont (D46). Celles qui enfreignent une règle partent quand même. Validée le 10 décembre 2026, avec l'inventaire. | Partent : le réglage qui remplace les identifiants UPI par le nom des contacts (`READ_CONTACTS`, règle R2, T05) et le pourboire par UPI au développeur de l'amont, propre à la variante F-Droid (T03, avec l'offre Pro). |
 
 ## B. Ce qui reste à préciser
 
@@ -75,6 +79,7 @@ Classé par urgence : la colonne « Bloque » indique les tâches qui attendent 
 | Point | Décision | Ce qui manque | Bloque |
 |---|---|---|---|
 | Domaine de l'`applicationId` | D47 | Le domaine d'Auceps, pour en tirer l'identifiant définitif. | T06 |
+| Doni dessiné dans le moteur de la mascotte | P14 (D55, D65) | Savoir si un dessin de Doni écrit dans le code du moteur est un « fichier source de la mascotte », que D55 tient hors du dépôt jusqu'à la recherche d'antériorité à l'OAPI. | T06 : ce que montre le moteur une fois la chouette retirée |
 | Avis juridique sur la collecte | D50 | Le formulaire de consentement et l'avis du juriste (loi ivoirienne n° 2013-450, ARTCI). | T08 |
 | SMS lus par la messagerie | D48 | Le relevé des formats (T09) et la relecture des règles de Google Play. | T12 à T15 |
 | Seuils de la météo | D52 | Le nombre de jours du grand soleil et la définition de la dépense inhabituelle. | T19 |
