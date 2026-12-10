@@ -338,10 +338,9 @@ data class SettingsSnapshot(
     val stringSets: Map<String, List<String>?> = emptyMap(),
 
     // Settings kept outside the main store. Null = leave the device's alone.
-    // Doni has no webhooks since T02: always written as null and never read. The key
-    // stays so the format keeps every key it has shipped (backup-maintainer skill).
-    @SerialName("webhook_interval_hours")
-    val webhookIntervalHours: Int? = null,
+    // Backups from before Doni 1.1.0 also carry `webhook_interval_hours`, dropped
+    // with the webhooks: decoding ignores it. Never reuse that key, or their old
+    // values would land in the new field.
 
     // BCP 47 tags; "" = follow the device language. Android 13+ only.
     @SerialName("app_language")

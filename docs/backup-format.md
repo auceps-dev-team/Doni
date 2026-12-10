@@ -558,10 +558,10 @@ the list, and in the next export, but reads nothing. Restore is additive by `id`
 Every portable setting travels in one defaulted, nullable `SettingsSnapshot`,
 keyed by its on-device DataStore name in typed maps (`booleans`, `ints`,
 `longs`, `strings`, `string_sets`), plus a few settings kept elsewhere:
-`webhook_interval_hours` (always null in Doni, which has no webhooks since
-T02; the key stays in the format), `app_language` (BCP 47 tags, `""` = follow the
-device; Android 13+), and FULL-only `tracked_notification_apps` and
-`learned_senders`.
+`app_language` (BCP 47 tags, `""` = follow the device; Android 13+), and
+FULL-only `tracked_notification_apps` and `learned_senders`. Backups from
+before Doni 1.1.0 also carry `webhook_interval_hours`, dropped with the
+webhooks: decoding ignores it, and the key must never be reused.
 
 ```json
 "settings": {
