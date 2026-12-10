@@ -13,6 +13,8 @@ Branche `t02-sorties-donnees-tests` ([#3](https://github.com/auceps-dev-team/Don
 
 Mesuré le 07/12/2026 sur un brouillon du contrôle : sans lui, les deux cas qui doivent passer échouent ; avec lui, les 12 cas passent. Quatre versions volontairement fautives sont chacune prises en défaut par leur propre cas : recherche en UTF-8 seulement, sensible à la casse, sans refus d'un APK sans dex, sans refus d'une liste vide. L'hôte du cas compressé n'apparaît pas dans les octets bruts du fichier : une recherche brute dans l'APK serait prise en défaut.
 
+Ajouté le 10/12/2026 : `BackupWebhookIntervalKeyTest`, pour le retrait de la clé de sauvegarde `webhook_interval_hours`, accepté le même jour par le mainteneur. Une ancienne sauvegarde qui porte la clé, avec une valeur, doit toujours se décoder : ce cas passe déjà et doit continuer de passer. Une sauvegarde neuve ne doit plus écrire la clé : ce cas est en attente, sous `@Ignore`, car les tests de l'appli sont en JUnit 4, et le commit qui retire la clé l'active.
+
 ## Note - 2026-12-07 - T01 terminée
 
 Branche `doc-t01-statut`, documentation seule : la version ne change pas. Dans `docs/doni/taches.md`, T01 passe à « fait » et reçoit son bilan mesuré : la demande de fusion #1, le commit de fusion `cd8fd8c8` entièrement vert et taggé `v1.0.0`, les preuves de fin obtenues, et deux réserves écrites telles quelles. Le commit d'amorçage n'a pas eu une CI entièrement verte (graphe des dépendances désactivé, puis activé ; Coverage coupé à 20 minutes, corrigé par `b499671d`). Detekt échoue en silence sur le code hérité de l'amont, ce que T07 doit traiter.
