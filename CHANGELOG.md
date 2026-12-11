@@ -38,6 +38,16 @@ Branche `t03-offre-pro-quotas`. Elle retire trois contrôles de l'inventaire de 
   - `UpgradeSheet` sert encore aux contrôles des autres briques.
   - `app/lint-baseline.xml` garde quatre entrées `MissingQuantity` du pluriel retiré, qui ne correspondent plus à rien. Lint n'échoue que sur une erreur absente de la baseline ([AGENTS.md](AGENTS.md#verification--definition-of-done)). La brique `facturation` rafraîchit la baseline.
 
+### fichiers
+
+Branche `t03-offre-pro-fichiers-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Les tests de la brique `fichiers` sont écrits avant le code et mis en attente sous `@Ignore("en attente : T03")` jusqu'au commit qui retire les contrôles.
+
+- **Import de relevé limité à un par mois** (contrôle 2). `StatementImportWithoutProTest` : sans Pro et après un import déjà effectué dans le mois, un second import reste permis dans le même mois.
+- **Export CSV limité à 100 lignes** (contrôle 3). `CsvExportWithoutProTest` : `ExportTransactionsDialog` ne lit ni `isProEntitled` ni `FreeTierLimits`.
+- **Rapport PDF des bilans** (contrôle 8). `PeriodReviewViewModelTest` (`without Pro the report is written`) : sans Pro, `exportPdf` écrit le rapport.
+- **Sauvegarde programmée** (contrôle 10). `ScheduledBackupWithoutProTest` : `SettingsPrivacyDataPages` ne lit plus `isProEntitled`.
+- **Ensemble de la brique et rappel de pourboire F-Droid, dans le code source.** `FilesWithoutProTest` : aucun fichier de la brique (`presentation/statement/`, `ExportTransactionsDialog`, `ExportViewModel`, `presentation/review/`, `SettingsPrivacyDataPages`) ne lit `EntitlementGate`, `ProEntitlement`, `FreeTierLimits`, `UpgradeSheet`, `isPro`, `isProEntitled`, `BillingPreferences`, `markStatementImported`, `claimSupportNudge`, `SupportDevelopmentDialog` ni `SupportNudgeCard`.
+
 ## Note - 2026-12-11 - T03, tests de la brique quotas en attente
 
 Branche `t03-offre-pro-quotas-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Les tests de la brique `quotas` sont écrits avant le code, un par contrôle Pro qu'elle retire, et mis en attente jusqu'au commit qui retire ce contrôle.
