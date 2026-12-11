@@ -343,10 +343,6 @@
         <item quantity="one">Jina %1$d lililojirudia kwenye faili limeunganishwa.</item>
         <item quantity="other">Majina %1$d yaliyojirudia kwenye faili yameunganishwa.</item>
     </plurals>
-    <plurals name="rules_import_blocked_by_limit">
-        <item quantity="one">%1$d zaidi inahitaji Pro — umefikia kikomo cha bure cha %2$d.</item>
-        <item quantity="other">%1$d zaidi zinahitaji Pro — umefikia kikomo cha bure cha %2$d.</item>
-    </plurals>
     <string name="rules_import_failed">Uingizaji umeshindwa.</string>
     <!-- Apply rule to past transactions -->
     <string name="rules_batch_applying">Inatumia Kanuni...</string>

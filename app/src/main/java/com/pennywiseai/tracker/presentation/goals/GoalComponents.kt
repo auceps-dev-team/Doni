@@ -51,7 +51,6 @@ import com.pennywiseai.tracker.domain.goals.GoalTone
 import com.pennywiseai.tracker.domain.goals.fraction
 import com.pennywiseai.tracker.domain.goals.pill
 import com.pennywiseai.tracker.domain.goals.tone
-import com.pennywiseai.tracker.presentation.paywall.UpgradeSheet
 import com.pennywiseai.tracker.presentation.plan.PlanIconBadge
 import com.pennywiseai.tracker.ui.components.DockNavAction
 import com.pennywiseai.tracker.ui.components.GoalRing
@@ -184,10 +183,8 @@ fun GoalCard(
 }
 
 /**
- * The Goals section at the top of the Budgets screen. Owns the Pro gate for
- * "New goal" (#914): free users get [com.pennywiseai.tracker.core.entitlement.FreeTierLimits.MAX_ACTIVE_GOALS].
- * With no goals, its empty card shows the jar [mascot], or a plain icon where another
- * mascot already has the screen.
+ * The Goals section at the top of the Budgets screen (#914). With no goals, its empty
+ * card shows the jar [mascot], or a plain icon where another mascot already has the screen.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -203,13 +200,11 @@ fun GoalsSection(
 ) {
     val goals by viewModel.activeGoals.collectAsStateWithLifecycle()
     val archived by viewModel.archivedGoals.collectAsStateWithLifecycle()
-    var showUpgrade by rememberSaveable { mutableStateOf(false) }
     var showArchived by rememberSaveable { mutableStateOf(false) }
     val active = goals ?: return
-    val create = { viewModel.requestCreate(onAllowed = onCreateGoal, onBlocked = { showUpgrade = true }) }
-    // The goals widget's "+": start "New goal" once, through the same Pro gate.
+    // The goals widget's "+": start "New goal" once.
     LaunchedEffect(createOnOpen) {
-        if (createOnOpen) viewModel.createOnOpenOnce(onAllowed = onCreateGoal, onBlocked = { showUpgrade = true })
+        if (createOnOpen) viewModel.createOnOpenOnce(onCreateGoal)
     }
 
     // In the Plan tab "New goal" docks beside the nav bar like the other sections' add.
@@ -219,7 +214,7 @@ fun GoalsSection(
             NavDockAction(
                 icon = Icons.Default.Add,
                 contentDescription = stringResource(R.string.goals_new),
-                onClick = create,
+                onClick = onCreateGoal,
             )
         )
     }
@@ -234,7 +229,7 @@ fun GoalsSection(
                 topSpacing = Spacing.none,
                 action = if (active.isNotEmpty()) {
                     {
-                        TextButton(onClick = create, shapes = ButtonDefaults.shapes()) {
+                        TextButton(onClick = onCreateGoal, shapes = ButtonDefaults.shapes()) {
                             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(Dimensions.Icon.small))
                             Spacer(Modifier.width(Spacing.xs))
                             Text(stringResource(R.string.goals_new))
@@ -244,7 +239,7 @@ fun GoalsSection(
             )
         }
         if (active.isEmpty()) {
-            GoalsEmptyCard(onCreate = create, mascot = mascot)
+            GoalsEmptyCard(onCreate = onCreateGoal, mascot = mascot)
         } else {
             GroupedList {
                 active.forEachIndexed { i, goal ->
@@ -313,8 +308,6 @@ fun GoalsSection(
             }
         }
     }
-
-    if (showUpgrade) UpgradeSheet(onDismiss = { showUpgrade = false })
 }
 
 @Composable

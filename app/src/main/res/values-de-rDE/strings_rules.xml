@@ -346,10 +346,6 @@
         <item quantity="one">%1$d wiederholter Name in der Datei wurde zusammengebrochen.</item>
         <item quantity="other">%1$d wiederholte Namen in der Datei wurden zusammengebrochen.</item>
     </plurals>
-    <plurals name="rules_import_blocked_by_limit">
-        <item quantity="one">%1$d mehr brauche Pro — du hast das kostenlose Limit von %2$d erreicht.</item>
-        <item quantity="other">%1$d mehr brauche Pro — du hast das kostenlose Limit von %2$d erreicht.</item>
-    </plurals>
     <string name="rules_import_failed">Import fehlgeschlagen.</string>
     <!-- Apply rule to past transactions -->
     <string name="rules_batch_applying">Regel anwenden...</string>

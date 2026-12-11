@@ -342,10 +342,6 @@
         <item quantity="one">फ़ाइल में %1$d दोहराया गया नाम एक कर दिया गया।</item>
         <item quantity="other">फ़ाइल में %1$d दोहराए गए नाम एक कर दिए गए।</item>
     </plurals>
-    <plurals name="rules_import_blocked_by_limit">
-        <item quantity="one">%1$d और के लिए Pro चाहिए — आप %2$d की फ़्री लिमिट पर हैं।</item>
-        <item quantity="other">%1$d और के लिए Pro चाहिए — आप %2$d की फ़्री लिमिट पर हैं।</item>
-    </plurals>
     <string name="rules_import_failed">इंपोर्ट नहीं हो पाया।</string>
     <!-- Apply rule to past transactions -->
     <string name="rules_batch_applying">नियम लागू किया जा रहा है...</string>

@@ -7,6 +7,47 @@ Chaque commit de Doni écrit ici son entrée avant d'être commité, et son mess
 
 Règles complètes : [CONTRIBUTING.md](CONTRIBUTING.md#la-version-et-le-journal). La CI vérifie que chaque commit touche ce fichier et que la version la plus récente ici est celle du build.
 
+## [1.2.0] - 2026-12-11
+
+T03 retire l'offre Pro ([#10](https://github.com/auceps-dev-team/Doni/issues/10)) : Doni est gratuit pour tous, sans quota. Elle est menée en briques, qui entrent chacune dans `t03-offre-pro` par une demande de fusion. La version monte une seule fois pour toute la tâche, ici, dans son premier commit de code : retirer l'offre Pro est une modification importante (+0.1.0). Chaque brique ajoute ses entrées sous son propre titre `### <brique>`, à la suite des titres déjà là, dans l'ordre où les briques fusionnent.
+
+### quotas
+
+Branche `t03-offre-pro-quotas`. Elle retire trois contrôles de l'inventaire de #10. Chacun refusait une création une fois le quota gratuit atteint, et ouvrait à la place la feuille de mise à niveau (`UpgradeSheet`).
+
+- **Contrôle 1, les règles, limitées à trois.**
+  - `RulesViewModel` n'injecte plus `EntitlementGate`. `isProEntitled` et `canCreateMoreRules` partent.
+  - L'import ajoute toutes les règles dont le nom n'existe pas encore, au lieu de s'arrêter au quota.
+  - L'écran des règles crée et duplique une règle sans condition.
+  - Le pluriel `rules_import_blocked_by_limit`, qui annonçait les règles refusées par le quota, part des 14 langues.
+- **Contrôle 4, les modèles récurrents, limités à un.** `RecurringTransactionsViewModel` n'injecte plus `EntitlementGate`. `isProEntitled` et `canAddMore` partent, et le bouton d'ajout ouvre toujours l'éditeur.
+- **Contrôle 5, les objectifs, limités à un objectif actif.**
+  - `GoalRules.canCreateGoal` et `GoalRepository.canCreateGoal` partent.
+  - `GoalsViewModel` et `GoalDetailViewModel` n'injectent plus `EntitlementGate`. `requestCreate` part : « Nouvel objectif » ouvre directement la création.
+  - `createOnOpenOnce` ne garde que son rôle propre : ne lancer la création qu'une fois quand le « + » du widget ouvre les budgets.
+  - `repeatForNextYear` n'a plus de voie refusée.
+- **Les tests.**
+  - Les trois tests en attente s'activent, et perdent leur simulation du Pro : `QuotasWithoutProTest`, `RulesImportWithoutProTest` et `GoalCreationWithoutProTest`. Ce dernier garde un objectif actif dans le dépôt simulé : un plafond remis sur le nombre d'objectifs le ferait échouer.
+  - `GoalRulesTest.freeTierAllowsOneActiveGoal_proIsUnlimited` et `GoalRepositoryTest.canCreateGoalCountsOnlyActiveGoals` partent avec la fonction qu'ils testaient.
+  - `GoalMomentsViewModelTest` suit le constructeur de `GoalDetailViewModel`.
+  - Un second commit corrige deux défauts que le premier avait laissés dans ses tests, sans changer la version, puisque 1.2.0 n'est pas encore fusionnée :
+    - `RulesImportWithoutProTest` attendait les règles importées dans l'ordre où le test les écrit. Or le fichier les range par date de création, puis par identifiant (`RuleSharing.kt:83`). Les deux règles du test sont créées dans la même milliseconde, et se départagent donc par leur identifiant, tiré au hasard. La CI de `1eb534fc` a ainsi reçu `[Shop E, Shop D]`, et le test a échoué (mesuré le 11/12/2026). Il compare désormais les noms triés, puisqu'il affirme que toutes les règles nouvelles entrent, quel que soit leur ordre.
+    - `GoalRepositoryTest` perd son import de `flowOf`, que seul le test retiré utilisait. ktlint ne signale pas un import inutilisé. Un script qui cherche chaque import dans le reste de son fichier l'a trouvé (mesuré le 11/12/2026).
+- **Laissé aux briques suivantes, comme le prévoit le découpage de #10.**
+  - `FreeTierLimits.kt` garde `MAX_RULES`, `MAX_RECURRING_TEMPLATES` et `MAX_ACTIVE_GOALS`. Plus rien ne les lit, mais le fichier est réservé à la brique `traces`, qui le retire.
+  - `UpgradeSheet` sert encore aux contrôles des autres briques.
+  - `app/lint-baseline.xml` garde quatre entrées `MissingQuantity` du pluriel retiré, qui ne correspondent plus à rien. Lint n'échoue que sur une erreur absente de la baseline ([AGENTS.md](AGENTS.md#verification--definition-of-done)). La brique `facturation` rafraîchit la baseline.
+
+## Note - 2026-12-11 - T03, tests de la brique quotas en attente
+
+Branche `t03-offre-pro-quotas-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Les tests de la brique `quotas` sont écrits avant le code, un par contrôle Pro qu'elle retire, et mis en attente jusqu'au commit qui retire ce contrôle.
+
+- **Les règles**, limitées à trois. `RulesImportWithoutProTest` : sans Pro et avec trois règles, l'import d'un fichier ajoute toutes les règles nouvelles. Aujourd'hui, il n'en ajoute aucune.
+- **Les objectifs**, limités à un objectif actif. `GoalCreationWithoutProTest` : sans Pro et avec un objectif actif, un nouvel objectif s'ouvre, et un objectif se répète pour l'année suivante. Aujourd'hui, les deux ouvrent la feuille de mise à niveau.
+- **Les règles, les modèles récurrents et les objectifs, dans le code source.** `QuotasWithoutProTest` : aucun de leurs fichiers ne lit le Pro, ses quotas ni la feuille de mise à niveau. Il lit le code source parce que les tests de l'appli ne pilotent pas les écrans, et que les quotas des règles et des modèles récurrents n'étaient vérifiés qu'à l'écran.
+
+Ce qu'un test simule est la situation d'aujourd'hui : pas de Pro, quota atteint. Le commit qui retire le contrôle retire aussi cette simulation.
+
 ## Note - 2026-12-11 - T03 ouverte, menée à plusieurs
 
 Branche `t03-offre-pro`, documentation seule : la version ne change pas. T03 s'ouvre sur son ticket [#10](https://github.com/auceps-dev-team/Doni/issues/10). Il porte la fiche, l'inventaire mesuré le 11/12/2026 dans `d44a2ebc`, et le découpage en briques entre trois personnes. Le mainteneur a accepté le même jour le retrait des clés de sauvegarde `license_key` et `license_instance_id`, comme celui de `webhook_interval_hours` en T02.

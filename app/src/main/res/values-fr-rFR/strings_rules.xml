@@ -346,10 +346,6 @@
         <item quantity="one">%1$d nom en double dans le fichier a été regroupé.</item>
         <item quantity="other">%1$d noms en double dans le fichier ont été regroupés.</item>
     </plurals>
-    <plurals name="rules_import_blocked_by_limit">
-        <item quantity="one">%1$d besoin de plus de Pro — vous êtes à la limite gratuite de %2$d.</item>
-        <item quantity="other">%1$d besoin de plus de Pro — vous êtes à la limite gratuite de %2$d.</item>
-    </plurals>
     <string name="rules_import_failed">Échec de l\'importation.</string>
     <!-- Apply rule to past transactions -->
     <string name="rules_batch_applying">Application de la règle...</string>

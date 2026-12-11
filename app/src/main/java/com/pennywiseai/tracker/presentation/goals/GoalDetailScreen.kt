@@ -77,7 +77,6 @@ import com.pennywiseai.tracker.data.repository.GoalProgress
 import com.pennywiseai.tracker.data.repository.GoalStatus
 import com.pennywiseai.tracker.domain.goals.crossedMilestone
 import com.pennywiseai.tracker.domain.goals.toAmountIn
-import com.pennywiseai.tracker.presentation.paywall.UpgradeSheet
 import com.pennywiseai.tracker.ui.components.AmountBarHost
 import com.pennywiseai.tracker.ui.components.GoalRing
 import com.pennywiseai.tracker.ui.components.PennyWiseScaffold
@@ -129,7 +128,6 @@ fun GoalDetailScreen(
     val celebrate by viewModel.celebrate.collectAsStateWithLifecycle()
     var mode by remember { mutableStateOf<MoneySheetMode?>(null) }
     var showDelete by rememberSaveable { mutableStateOf(false) }
-    var showUpgrade by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(state) { if (state is GoalDetailState.Gone) onNavigateBack() }
     // Set only by the user's own Add money; the ring clears it once the new portion settles.
@@ -197,7 +195,7 @@ fun GoalDetailScreen(
                     GoalManagement(
                         progress = progress,
                         onEdit = { onEdit(progress.goal.id) },
-                        onRepeat = { viewModel.repeatForNextYear(onCreated = onOpenGoal, onBlocked = { showUpgrade = true }) },
+                        onRepeat = { viewModel.repeatForNextYear(onCreated = onOpenGoal) },
                         onArchive = { viewModel.setArchived(progress.status != GoalStatus.ARCHIVED) },
                         onDelete = { showDelete = true },
                     )
@@ -244,8 +242,6 @@ fun GoalDetailScreen(
             dismissButton = { TextButton(onClick = { showDelete = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.goal_action_cancel)) } },
         )
     }
-
-    if (showUpgrade) UpgradeSheet(onDismiss = { showUpgrade = false })
 }
 
 /** What the goal screen says when an Add crosses [milestone] (25, 50 or 75). */

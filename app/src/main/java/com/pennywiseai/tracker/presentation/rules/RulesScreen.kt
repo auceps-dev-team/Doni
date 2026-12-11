@@ -74,9 +74,7 @@ fun RulesScreen(
     val batchApplyProgress by viewModel.batchApplyProgress.collectAsStateWithLifecycle()
     val batchApplyResult by viewModel.batchApplyResult.collectAsStateWithLifecycle()
     val dryRunResult by viewModel.dryRunResult.collectAsStateWithLifecycle()
-    val canCreateMoreRules by viewModel.canCreateMoreRules.collectAsStateWithLifecycle()
     val sharingMessage by viewModel.sharingMessage.collectAsStateWithLifecycle()
-    var showUpgradeSheet by remember { mutableStateOf(false) }
     var showOverflowMenu by remember { mutableStateOf(false) }
 
     // Rule sharing (#741). CreateDocument/OpenDocument keep the file in the
@@ -113,11 +111,6 @@ fun RulesScreen(
 
     // Reset dialog state needs to be outside the lambda
     var showResetDialog by remember { mutableStateOf(false) }
-
-    val createRule = {
-        if (canCreateMoreRules) onNavigateToCreateRule()
-        else showUpgradeSheet = true
-    }
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehaviorLarge.nestedScrollConnection),
@@ -199,7 +192,7 @@ fun RulesScreen(
         floatingActionButton = {
             // Stays in reach however long the list grows (a starter set alone is a dozen rules).
             ExtendedFloatingActionButton(
-                onClick = createRule,
+                onClick = onNavigateToCreateRule,
                 icon = { Icon(Icons.Default.Add, contentDescription = null) },
                 text = { Text(stringResource(R.string.rules_new_rule)) },
                 containerColor = MaterialTheme.colorScheme.primary,
@@ -299,8 +292,7 @@ fun RulesScreen(
                             onNavigateToEditRule(rule.id)
                         },
                         onDuplicate = {
-                            // A duplicate saves as a new rule, so it counts against the free-tier quota.
-                            if (canCreateMoreRules) onNavigateToDuplicateRule(rule.id) else showUpgradeSheet = true
+                            onNavigateToDuplicateRule(rule.id)
                         },
                         onDelete = {
                             viewModel.deleteRule(rule.id)
@@ -350,12 +342,6 @@ fun RulesScreen(
             onApplyToUncategorized = {
                 viewModel.applyRuleToPastTransactions(selectedRuleForBatch!!, applyToUncategorizedOnly = true)
             }
-        )
-    }
-
-    if (showUpgradeSheet) {
-        com.pennywiseai.tracker.presentation.paywall.UpgradeSheet(
-            onDismiss = { showUpgradeSheet = false },
         )
     }
 }

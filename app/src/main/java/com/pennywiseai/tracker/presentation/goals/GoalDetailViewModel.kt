@@ -3,7 +3,6 @@ package com.pennywiseai.tracker.presentation.goals
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.pennywiseai.tracker.billing.EntitlementGate
 import com.pennywiseai.tracker.data.currency.CurrencyConversionService
 import com.pennywiseai.tracker.data.database.entity.GoalContributionEntity
 import com.pennywiseai.tracker.data.events.MascotMoments
@@ -49,7 +48,6 @@ data class MoneySheetState(
 class GoalDetailViewModel @Inject constructor(
     private val goalRepository: GoalRepository,
     private val conversionService: CurrencyConversionService,
-    private val entitlementGate: EntitlementGate,
     private val preferences: UserPreferencesRepository,
     private val mascotMoments: MascotMoments,
     savedStateHandle: SavedStateHandle,
@@ -166,10 +164,9 @@ class GoalDetailViewModel @Inject constructor(
         viewModelScope.launch { goalRepository.deleteGoal(goalId) }
     }
 
-    /** Repeat creates a new goal, so it passes the same Pro gate as creating one. */
-    fun repeatForNextYear(onCreated: (Long) -> Unit, onBlocked: () -> Unit) {
+    /** Starts the same goal over for next year; [onCreated] gets the new goal's id. */
+    fun repeatForNextYear(onCreated: (Long) -> Unit) {
         viewModelScope.launch {
-            if (!goalRepository.canCreateGoal(entitlementGate.isProEntitled.value)) { onBlocked(); return@launch }
             runCatching { goalRepository.repeatForNextYear(goalId) }.onSuccess(onCreated)
         }
     }
