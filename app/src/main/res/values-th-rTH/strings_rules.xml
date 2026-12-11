@@ -332,9 +332,6 @@
     <plurals name="rules_import_collapsed">
         <item quantity="other">รวมชื่อที่ซ้ำกันในไฟล์ %1$d ชื่อ</item>
     </plurals>
-    <plurals name="rules_import_blocked_by_limit">
-        <item quantity="other">อีก %1$d กฎต้องใช้ Pro เพราะคุณใช้ครบโควตาฟรี %2$d กฎแล้ว</item>
-    </plurals>
     <string name="rules_import_failed">นำเข้าไม่สำเร็จ</string>
     <!-- Apply rule to past transactions -->
     <string name="rules_batch_applying">กำลังใช้กฎ...</string>

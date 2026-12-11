@@ -366,12 +366,6 @@
         <item quantity="many">%1$d opakované názvy v souboru byly sbaleny.</item>
         <item quantity="other">%1$d opakované názvy v souboru byly sbaleny.</item>
     </plurals>
-    <plurals name="rules_import_blocked_by_limit">
-        <item quantity="one">%1$d další potřeba Pro — jsi na volném limitu %2$d.</item>
-        <item quantity="few">%1$d další potřeba Pro — jsi na volném limitu %2$d.</item>
-        <item quantity="many">%1$d další potřeba Pro — jsi na volném limitu %2$d.</item>
-        <item quantity="other">%1$d další potřeba Pro — jsi na volném limitu %2$d.</item>
-    </plurals>
     <string name="rules_import_failed">Import se nezdařil.</string>
     <!-- Apply rule to past transactions -->
     <string name="rules_batch_applying">Aplikuji pravidlo...</string>

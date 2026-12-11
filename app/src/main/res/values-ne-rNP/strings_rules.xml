@@ -342,10 +342,6 @@
         <item quantity="one">फाइलमा दोहोरिएको %1$d नाम एउटै बनाइयो।</item>
         <item quantity="other">फाइलमा दोहोरिएका %1$d नाम एउटै बनाइए।</item>
     </plurals>
-    <plurals name="rules_import_blocked_by_limit">
-        <item quantity="one">थप %1$d का लागि Pro चाहिन्छ — तपाईं %2$d को निःशुल्क सीमामा पुग्नुभयो।</item>
-        <item quantity="other">थप %1$d का लागि Pro चाहिन्छ — तपाईं %2$d को निःशुल्क सीमामा पुग्नुभयो।</item>
-    </plurals>
     <string name="rules_import_failed">आयात असफल भयो।</string>
     <!-- Apply rule to past transactions -->
     <string name="rules_batch_applying">नियम लागू गर्दै...</string>

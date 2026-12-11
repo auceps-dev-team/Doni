@@ -1,22 +1,24 @@
 package com.pennywiseai.tracker.presentation.goals
 
 import androidx.lifecycle.SavedStateHandle
-import com.pennywiseai.tracker.billing.EntitlementGate
+import com.pennywiseai.tracker.data.database.entity.GoalEntity
 import com.pennywiseai.tracker.data.repository.GoalRepository
+import com.pennywiseai.tracker.data.repository.GoalRules
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
-import org.junit.Ignore
 import org.junit.Test
+import java.math.BigDecimal
+import java.time.LocalDate
 
 /**
  * T03 (#10): the free tier allowed one active goal. Creating a second one, or
@@ -30,41 +32,44 @@ class GoalCreationWithoutProTest {
 
     @After fun tearDown() = Dispatchers.resetMain()
 
-    // The free tier as it stood, with its one active goal already used. The code
-    // commit drops the quota and this gate together.
+    // One goal already active: the free tier's whole allowance. A cap brought
+    // back on the number of goals would stop both creations below.
+    private val today = LocalDate.of(2026, 12, 11)
+    private val activeGoal = GoalRules.progress(
+        GoalEntity(
+            id = GOAL_ID, name = "Goal", targetAmount = BigDecimal("1200"), currency = "INR",
+            dueDate = today.plusMonths(6), createdAt = today.atStartOfDay(),
+        ),
+        emptyList(),
+        today,
+    )
     private val repository = mockk<GoalRepository>(relaxed = true) {
-        coEvery { canCreateGoal(false, any()) } returns false
+        every { observeGoals(any()) } returns flowOf(listOf(activeGoal))
+        every { observeActiveGoals(any()) } returns flowOf(listOf(activeGoal))
         coEvery { repeatForNextYear(GOAL_ID) } returns NEXT_YEAR_GOAL_ID
     }
-    private val notPro = mockk<EntitlementGate> { every { isProEntitled } returns MutableStateFlow(false) }
 
-    @Ignore("en attente : T03")
     @Test
     fun `a new goal opens with a goal already active`() {
         var opened = 0
-        var blocked = 0
-        val viewModel = GoalsViewModel(repository, notPro)
+        val viewModel = GoalsViewModel(repository)
 
-        viewModel.createOnOpenOnce(onAllowed = { opened++ }, onBlocked = { blocked++ })
+        viewModel.createOnOpenOnce(onCreate = { opened++ })
 
         assertEquals(1, opened)
-        assertEquals(0, blocked)
     }
 
-    @Ignore("en attente : T03")
     @Test
     fun `a goal repeats for next year with a goal already active`() {
         var created: Long? = null
-        var blocked = 0
         val viewModel = GoalDetailViewModel(
-            repository, mockk(relaxed = true), notPro, mockk(relaxed = true), mockk(relaxed = true),
+            repository, mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true),
             SavedStateHandle(mapOf("goalId" to GOAL_ID)),
         )
 
-        viewModel.repeatForNextYear(onCreated = { created = it }, onBlocked = { blocked++ })
+        viewModel.repeatForNextYear(onCreated = { created = it })
 
         assertEquals(NEXT_YEAR_GOAL_ID, created)
-        assertEquals(0, blocked)
     }
 
     private companion object {

@@ -10,7 +10,7 @@ import java.math.BigDecimal
 import java.time.LocalDate
 import java.time.LocalDateTime
 
-/** #914: Goal progress math, cap scaling, ordering and the free-tier check. */
+/** #914: Goal progress math, cap scaling and ordering. */
 class GoalRulesTest {
 
     private val today = LocalDate.of(2026, 10, 16)
@@ -126,13 +126,6 @@ class GoalRulesTest {
 
         val ordered = GoalRules.orderForDisplay(listOf(late, reachedSoonest, archived, soon, missed))
         assertEquals(listOf(4L, 2L, 1L, 3L), ordered.map { it.goal.id })
-    }
-
-    @Test
-    fun freeTierAllowsOneActiveGoal_proIsUnlimited() {
-        assertTrue(GoalRules.canCreateGoal(isPro = false, activeGoalCount = 0))
-        assertFalse(GoalRules.canCreateGoal(isPro = false, activeGoalCount = 1))
-        assertTrue(GoalRules.canCreateGoal(isPro = true, activeGoalCount = 7))
     }
 
     @Test

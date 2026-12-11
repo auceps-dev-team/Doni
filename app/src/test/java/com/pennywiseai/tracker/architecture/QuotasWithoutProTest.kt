@@ -3,7 +3,6 @@ package com.pennywiseai.tracker.architecture
 import com.lemonappdev.konsist.api.Konsist
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 import org.junit.Assert.assertTrue
-import org.junit.Ignore
 import org.junit.Test
 
 /**
@@ -16,15 +15,12 @@ import org.junit.Test
  */
 class QuotasWithoutProTest {
 
-    @Ignore("en attente : T03")
     @Test
     fun `rules read no Pro quota`() = assertNoPro(filesIn("$APP.presentation.rules"))
 
-    @Ignore("en attente : T03")
     @Test
     fun `recurring templates read no Pro quota`() = assertNoPro(filesIn("$APP.presentation.recurring"))
 
-    @Ignore("en attente : T03")
     @Test
     fun `goals read no Pro quota`() = assertNoPro(
         filesIn("$APP.presentation.goals") +

@@ -3,7 +3,6 @@ package com.pennywiseai.tracker.presentation.rules
 import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
-import com.pennywiseai.tracker.billing.EntitlementGate
 import com.pennywiseai.tracker.data.rules.RuleSharingCodec
 import com.pennywiseai.tracker.domain.model.rule.ActionType
 import com.pennywiseai.tracker.domain.model.rule.ConditionOperator
@@ -18,7 +17,6 @@ import io.mockk.mockk
 import io.mockk.slot
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -28,7 +26,6 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
-import org.junit.Ignore
 import org.junit.Test
 
 /**
@@ -49,7 +46,6 @@ class RulesImportWithoutProTest {
         actions = listOf(RuleAction(field = TransactionField.CATEGORY, actionType = ActionType.SET, value = "Food & Dining")),
     )
 
-    @Ignore("en attente : T03")
     @Test
     fun `an import past three rules adds every new rule`() = runTest {
         val uri = mockk<Uri>()
@@ -61,11 +57,9 @@ class RulesImportWithoutProTest {
         }
         val inserted = slot<List<TransactionRule>>()
         coEvery { repository.insertRules(capture(inserted)) } returns Unit
-        // The free tier as it stood: no Pro. The code commit drops this with the gate.
-        val notPro = mockk<EntitlementGate> { every { isProEntitled } returns MutableStateFlow(false) }
         val viewModel = RulesViewModel(
             context, repository, mockk(relaxed = true), mockk(relaxed = true),
-            mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true), notPro,
+            mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true),
         )
 
         viewModel.importRules(uri)

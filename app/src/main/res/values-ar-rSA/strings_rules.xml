@@ -527,14 +527,6 @@
         <item quantity="many">تم دمج %1$d اسمًا مكررًا في الملف.</item>
         <item quantity="other">تم دمج %1$d اسم مكرر في الملف.</item>
     </plurals>
-    <plurals name="rules_import_blocked_by_limit">
-        <item quantity="zero">%1$d أخرى تحتاج إلى Pro، فقد بلغت الحد المجاني البالغ %2$d.</item>
-        <item quantity="one">%1$d أخرى تحتاج إلى Pro، فقد بلغت الحد المجاني البالغ %2$d.</item>
-        <item quantity="two">قاعدتان أخريان تحتاجان إلى Pro، فقد بلغت الحد المجاني البالغ %2$d.</item>
-        <item quantity="few">%1$d أخرى تحتاج إلى Pro، فقد بلغت الحد المجاني البالغ %2$d.</item>
-        <item quantity="many">%1$d أخرى تحتاج إلى Pro، فقد بلغت الحد المجاني البالغ %2$d.</item>
-        <item quantity="other">%1$d أخرى تحتاج إلى Pro، فقد بلغت الحد المجاني البالغ %2$d.</item>
-    </plurals>
     <string name="rules_import_failed">فشل الاستيراد.</string>
     <!-- Apply rule to past transactions -->
     <string name="rules_batch_applying">جارٍ تطبيق القاعدة...</string>

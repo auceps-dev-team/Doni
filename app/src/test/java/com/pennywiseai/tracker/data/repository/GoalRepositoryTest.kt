@@ -174,21 +174,6 @@ class GoalRepositoryTest {
     }
 
     @Test
-    fun canCreateGoalCountsOnlyActiveGoals() = runBlocking {
-        val today = LocalDate.of(2026, 10, 16)
-        val reached = goal.copy(id = 2)
-        coEvery { goalDao.observeGoals() } returns flowOf(listOf(reached, goal.copy(id = 3, isArchived = true)))
-        coEvery { goalDao.observeEffectiveContributions() } returns flowOf(
-            listOf(GoalContributionEntity(goalId = 2, amount = BigDecimal("1000")))
-        )
-        assertTrue(repo.canCreateGoal(isPro = false, today = today))
-
-        coEvery { goalDao.observeGoals() } returns flowOf(listOf(reached, goal))
-        assertFalse(repo.canCreateGoal(isPro = false, today = today))
-        assertTrue(repo.canCreateGoal(isPro = true, today = today))
-    }
-
-    @Test
     fun repeatForNextYearStartsFreshAYearLater() = runBlocking {
         val inserted = slot<GoalEntity>()
         coEvery { goalDao.insertGoal(capture(inserted)) } returns 7
