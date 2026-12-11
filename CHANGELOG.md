@@ -7,6 +7,12 @@ Chaque commit de Doni écrit ici son entrée avant d'être commité, et son mess
 
 Règles complètes : [CONTRIBUTING.md](CONTRIBUTING.md#la-version-et-le-journal). La CI vérifie que chaque commit touche ce fichier et que la version la plus récente ici est celle du build.
 
+## Note - 2026-12-11 - Un commit rouge reste dans l'historique
+
+Branche `doc-commit-rouge`, documentation seule : la version ne change pas. `CONTRIBUTING.md`, à la section de la CI, reçoit une règle que le mainteneur a décidée le 11/12/2026 : un commit poussé avec une CI rouge reste dans l'historique, et sa correction vient dans un commit suivant, qui écrit dans le journal l'erreur et sa cause. On ne réécrit pas une branche publiée. Un historique qui garde les erreurs et leurs corrections aide à ne pas les reproduire.
+
+Le cas qui l'a fait décider est T03, sur la branche `t03-offre-pro-quotas` ([demande #11](https://github.com/auceps-dev-team/Doni/pull/11)). La CI de `1eb534fc` a échoué sur un test qui attendait un ordre que le code ne garantit pas : deux règles créées dans la même milliseconde, que départage un identifiant tiré au hasard. Ce test, en attente dans le commit de tests, n'avait jamais tourné avant. Sa correction, `864698d1`, est venue dans le commit suivant.
+
 ## Note - 2026-12-11 - T02 terminée
 
 Branche `doc-t02-statut`, documentation seule : la version ne change pas. Dans `docs/doni/taches.md`, T02 passe à « fait ». La [demande #6](https://github.com/auceps-dev-team/Doni/pull/6) l'a fusionnée par le commit `4cd831aa`, dont la CI est entièrement verte, et qui porte le tag `v1.1.0`. Deux réserves sont écrites telles quelles. D'abord, la preuve 2 ne voit pas les noms que le DNS privé chiffre, et ne couvre pas la voie des notifications : le téléphone de test n'y avait pas donné l'accès, et PennyWise n'a aucun outil de debug pour y faire passer une notification fictive (mesuré le 11/12/2026 dans `app/src/debug`). Ensuite, Detekt échoue toujours en silence, ce que T07 doit traiter. Décidé le 11/12/2026 : T24 construit cet outil de debug, comme `SmsProbeReceiver` pour les SMS, et sa preuve refait la capture réseau sur la voie des notifications, avec PCAPdroid et le compteur réseau d'Android.
