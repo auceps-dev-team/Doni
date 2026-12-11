@@ -185,7 +185,7 @@ object CurrencyFormatter {
      * - notifications (their lock-screen privacy is handled separately)
      * - AI prompts and stored chat messages
      * - text saved to the database (e.g. a balance adjustment's description)
-     * - exports, backups, webhook payloads and shared text or images
+     * - exports, backups and shared text or images
      * - logs
      * - widgets, which apply their own rule
      */

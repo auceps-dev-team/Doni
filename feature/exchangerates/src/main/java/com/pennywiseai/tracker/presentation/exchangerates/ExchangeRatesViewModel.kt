@@ -11,15 +11,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
-import java.time.LocalDateTime
 import javax.inject.Inject
 
 data class ExchangeRatesUiState(
     val rates: List<ExchangeRateSnapshot> = emptyList(),
-    val userCurrencies: List<String> = emptyList(),
     val isLoading: Boolean = true,
-    val isRefreshing: Boolean = false,
-    val lastUpdated: LocalDateTime? = null,
     @StringRes val error: Int? = null
 )
 
@@ -40,17 +36,8 @@ class ExchangeRatesViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = true, error = null) }
             try {
                 val currencies = exchangeRatesData.getUserCurrencies()
-                val rates = exchangeRatesData.getActiveRates(currencies)
-                val lastUpdated = rates.map { it.updatedAt }.maxOrNull()
-
-                _uiState.update {
-                    it.copy(
-                        rates = rates,
-                        userCurrencies = currencies,
-                        isLoading = false,
-                        lastUpdated = lastUpdated
-                    )
-                }
+                val rates = withMissingPairs(currencies, exchangeRatesData.getActiveRates(currencies))
+                _uiState.update { it.copy(rates = rates, isLoading = false) }
             } catch (e: Exception) {
                 _uiState.update {
                     it.copy(isLoading = false, error = R.string.exchange_rates_error_load)
@@ -59,60 +46,32 @@ class ExchangeRatesViewModel @Inject constructor(
         }
     }
 
-    fun refreshRates() {
-        viewModelScope.launch {
-            _uiState.update { it.copy(isRefreshing = true, error = null) }
-            try {
-                val currencies = _uiState.value.userCurrencies.ifEmpty {
-                    exchangeRatesData.getUserCurrencies()
-                }
-                exchangeRatesData.refreshExchangeRates(currencies)
-                val rates = exchangeRatesData.getActiveRates(currencies)
-                val lastUpdated = rates.map { it.updatedAt }.maxOrNull()
-
-                _uiState.update {
-                    it.copy(
-                        rates = rates,
-                        userCurrencies = currencies,
-                        isRefreshing = false,
-                        lastUpdated = lastUpdated
-                    )
-                }
-            } catch (e: Exception) {
-                _uiState.update {
-                    it.copy(isRefreshing = false, error = R.string.exchange_rates_error_refresh)
-                }
-            }
-        }
-    }
-
     fun setCustomRate(fromCurrency: String, toCurrency: String, rate: BigDecimal) {
-        mutate(R.string.exchange_rates_error_set_custom) {
-            exchangeRatesData.setCustomRate(fromCurrency, toCurrency, rate)
-        }
-    }
-
-    fun clearCustomRate(fromCurrency: String, toCurrency: String) {
-        mutate(R.string.exchange_rates_error_clear_custom) {
-            exchangeRatesData.clearCustomRate(fromCurrency, toCurrency)
-        }
-    }
-
-    fun clearAllCustomRates() {
-        mutate(R.string.exchange_rates_error_clear_all_custom) {
-            exchangeRatesData.clearAllCustomRates()
-        }
-    }
-
-    /** Runs [action], then reloads the rates; a failure shows [error] instead. */
-    private fun mutate(@StringRes error: Int, action: suspend () -> Unit) {
         viewModelScope.launch {
             try {
-                action()
+                exchangeRatesData.setCustomRate(fromCurrency, toCurrency, rate)
                 loadRates()
             } catch (e: Exception) {
-                _uiState.update { it.copy(error = error) }
+                _uiState.update { it.copy(error = R.string.exchange_rates_error_set_custom) }
             }
         }
     }
+}
+
+/**
+ * The stored [rates], plus a rate-less row for each pair of [currencies] that has
+ * none, sorted by pair. Nothing fetches a rate any more (T02): without these rows,
+ * a missing rate could not be entered at all.
+ */
+internal fun withMissingPairs(
+    currencies: List<String>,
+    rates: List<ExchangeRateSnapshot>
+): List<ExchangeRateSnapshot> {
+    val stored = rates.mapTo(HashSet()) { it.fromCurrency to it.toCurrency }
+    val distinct = currencies.distinct()
+    val missing = distinct.flatMap { from ->
+        distinct.filter { to -> to != from && (from to to) !in stored }
+            .map { to -> ExchangeRateSnapshot(from, to, rate = null) }
+    }
+    return (rates + missing).sortedWith(compareBy({ it.fromCurrency }, { it.toCurrency }))
 }

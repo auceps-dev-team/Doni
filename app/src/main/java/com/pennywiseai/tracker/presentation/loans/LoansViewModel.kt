@@ -59,11 +59,6 @@ class LoansViewModel @Inject constructor(
                 val active = all.filter { it.status == LoanStatus.ACTIVE }
                 val summaryCurrency = if (isUnified) displayCurrency else baseCurrency
 
-                val loanCurrencies = active.map { it.currency }.distinct()
-                if (isUnified && loanCurrencies.size > 1) {
-                    currencyConversionService.refreshExchangeRatesForAccount((loanCurrencies + summaryCurrency).distinct())
-                }
-
                 val loansForTotals = if (isUnified) {
                     active
                 } else {

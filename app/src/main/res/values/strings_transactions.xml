@@ -143,7 +143,6 @@
     <string name="txn_detail_label_date">Date</string>
     <string name="txn_detail_label_note">Note</string>
     <string name="txn_detail_note_add">Add</string>
-    <string name="txn_detail_report_mistake">Report a reading mistake</string>
     <string name="txn_detail_delete_transaction">Delete transaction</string>
     <string name="txn_detail_uncategorized_hint">I couldn\'t tell what this was. Pick a category above and I can remember it for next time.</string>
     <string name="txn_detail_remember_prompt">Always put %1$s in %2$s?</string>

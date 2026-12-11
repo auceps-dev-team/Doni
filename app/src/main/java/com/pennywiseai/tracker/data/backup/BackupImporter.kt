@@ -19,7 +19,6 @@ import com.pennywiseai.tracker.data.preferences.TaughtTemplatesStore
 import com.pennywiseai.tracker.data.preferences.TrackedNotificationAppsStore
 import com.pennywiseai.tracker.data.preferences.UserPreferencesRepository
 import com.pennywiseai.tracker.data.trip.demoteIfOverlapping
-import com.pennywiseai.tracker.data.webhook.WebhookPreferences
 import com.pennywiseai.tracker.utils.setAppLanguageTags
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -44,8 +43,7 @@ class BackupImporter @Inject constructor(
     private val licenseRestorer: LicenseRestorer,
     private val ignoredAccountsStore: IgnoredAccountsStore,
     private val trackedNotificationAppsStore: TrackedNotificationAppsStore,
-    private val learnedSendersStore: LearnedSendersStore,
-    private val webhookPreferences: WebhookPreferences
+    private val learnedSendersStore: LearnedSendersStore
 ) {
 
     /**
@@ -1375,7 +1373,6 @@ class BackupImporter @Inject constructor(
         // backup's value wins where both carry one.
         preferences.settings?.let { settings ->
             userPreferencesRepository.restoreSettings(settings, profileId)
-            settings.webhookIntervalHours?.takeIf { it in 1..24 }?.let { webhookPreferences.setInterval(it) }
             settings.trackedNotificationApps?.let { trackedNotificationAppsStore.replaceAll(it.toSet()) }
             settings.learnedSenders?.let { learnedSendersStore.restore(it) }
         }

@@ -47,7 +47,7 @@ class BudgetConversionPromptTest {
             baseCurrency.value = firstArg()
         }
         coEvery { budgets.hasActiveBudgets() } returns true
-        coEvery { conversion.getExchangeRate("JOD", "INR", any()) } coAnswers { rate.await() }
+        coEvery { conversion.getExchangeRate("JOD", "INR") } coAnswers { rate.await() }
         viewModel = SettingsViewModel(
             context = mockk(relaxed = true),
             modelRepository = mockk(relaxed = true),
@@ -130,7 +130,7 @@ class BudgetConversionPromptTest {
         viewModel.updateBaseCurrency("INR")
         saved.complete(Unit)
         rate.complete(BigDecimal("133.9"))
-        coEvery { conversion.getExchangeRate("INR", "USD", any()) } coAnswers { CompletableDeferred<BigDecimal?>().await() }
+        coEvery { conversion.getExchangeRate("INR", "USD") } coAnswers { CompletableDeferred<BigDecimal?>().await() }
 
         viewModel.updateBaseCurrency("USD")
 
@@ -147,7 +147,7 @@ class BudgetConversionPromptTest {
             usdSaved.await()
             baseCurrency.value = "USD"
         }
-        coEvery { conversion.getExchangeRate("INR", "USD", any()) } returns null
+        coEvery { conversion.getExchangeRate("INR", "USD") } returns null
 
         viewModel.updateBaseCurrency("USD")
         viewModel.resolveBudgetConversion(convert = true)

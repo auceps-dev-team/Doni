@@ -13,12 +13,9 @@ import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
 import java.math.BigDecimal
-import java.time.LocalDateTime
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ExchangeRatesViewModelTest {
-    private val older = LocalDateTime.of(2026, 1, 1, 9, 0)
-    private val newer = LocalDateTime.of(2026, 1, 2, 9, 0)
 
     private class FakeData : ExchangeRatesData {
         val calls = mutableListOf<String>()
@@ -33,18 +30,14 @@ class ExchangeRatesViewModelTest {
 
         override suspend fun getUserCurrencies() = currencies.also { call("getUserCurrencies") }
         override suspend fun getActiveRates(currencies: List<String>) = rates.also { call("getActiveRates$currencies") }
-        override suspend fun refreshExchangeRates(currencies: List<String>) = call("refresh$currencies")
         override suspend fun setCustomRate(fromCurrency: String, toCurrency: String, rate: BigDecimal) =
             call("set $fromCurrency $toCurrency $rate")
-        override suspend fun clearCustomRate(fromCurrency: String, toCurrency: String) =
-            call("clear $fromCurrency $toCurrency")
-        override suspend fun clearAllCustomRates() = call("clearAll")
     }
 
     private val data = FakeData().apply {
         rates = listOf(
-            ExchangeRateSnapshot("INR", "USD", BigDecimal("0.012"), older, false),
-            ExchangeRateSnapshot("USD", "INR", BigDecimal("83.25"), newer, true)
+            ExchangeRateSnapshot("INR", "USD", BigDecimal("0.012")),
+            ExchangeRateSnapshot("USD", "INR", BigDecimal("83.25"))
         )
     }
 
@@ -52,15 +45,38 @@ class ExchangeRatesViewModelTest {
     @After fun tearDown() = Dispatchers.resetMain()
 
     @Test
-    fun `init loads currencies then rates, with the newest timestamp`() {
+    fun `init loads currencies then rates`() {
         val state = ExchangeRatesViewModel(data).uiState.value
 
         assertEquals(listOf("getUserCurrencies", "getActiveRates[INR, USD]"), data.calls)
         assertEquals(data.rates, state.rates)
-        assertEquals(listOf("INR", "USD"), state.userCurrencies)
-        assertEquals(newer, state.lastUpdated)
         assertFalse(state.isLoading)
         assertNull(state.error)
+    }
+
+    @Test
+    fun `a pair without a stored rate is listed without one, so it can be set`() {
+        data.currencies = listOf("XOF", "EUR", "INR")
+        data.rates = listOf(ExchangeRateSnapshot("EUR", "XOF", BigDecimal("655.957")))
+
+        val rates = ExchangeRatesViewModel(data).uiState.value.rates
+
+        assertEquals(
+            listOf(
+                ExchangeRateSnapshot("EUR", "INR", null),
+                ExchangeRateSnapshot("EUR", "XOF", BigDecimal("655.957")),
+                ExchangeRateSnapshot("INR", "EUR", null),
+                ExchangeRateSnapshot("INR", "XOF", null),
+                ExchangeRateSnapshot("XOF", "EUR", null),
+                ExchangeRateSnapshot("XOF", "INR", null)
+            ),
+            rates
+        )
+    }
+
+    @Test
+    fun `a single currency has no pair to set`() {
+        assertEquals(emptyList<ExchangeRateSnapshot>(), withMissingPairs(listOf("XOF", "XOF"), emptyList()))
     }
 
     @Test
@@ -69,26 +85,6 @@ class ExchangeRatesViewModelTest {
         val state = ExchangeRatesViewModel(data).uiState.value
         assertFalse(state.isLoading)
         assertEquals(R.string.exchange_rates_error_load, state.error)
-    }
-
-    @Test
-    fun `refresh reuses loaded currencies and refetches rates`() {
-        val vm = ExchangeRatesViewModel(data)
-        data.calls.clear()
-        vm.refreshRates()
-        assertEquals(listOf("refresh[INR, USD]", "getActiveRates[INR, USD]"), data.calls)
-        assertFalse(vm.uiState.value.isRefreshing)
-    }
-
-    @Test
-    fun `refresh failure keeps old rates and sets the refresh error`() {
-        val vm = ExchangeRatesViewModel(data)
-        data.fail = "refresh[INR, USD]"
-        vm.refreshRates()
-        val state = vm.uiState.value
-        assertFalse(state.isRefreshing)
-        assertEquals(R.string.exchange_rates_error_refresh, state.error)
-        assertEquals(data.rates, state.rates)
     }
 
     @Test
@@ -107,29 +103,5 @@ class ExchangeRatesViewModelTest {
         vm.setCustomRate("USD", "INR", BigDecimal("84"))
         assertEquals(listOf("set USD INR 84"), data.calls)
         assertEquals(R.string.exchange_rates_error_set_custom, vm.uiState.value.error)
-    }
-
-    @Test
-    fun `clear custom rate writes then reloads, failure sets its error`() {
-        val vm = ExchangeRatesViewModel(data)
-        data.calls.clear()
-        vm.clearCustomRate("USD", "INR")
-        assertEquals(listOf("clear USD INR", "getUserCurrencies", "getActiveRates[INR, USD]"), data.calls)
-
-        data.fail = "clear USD INR"
-        vm.clearCustomRate("USD", "INR")
-        assertEquals(R.string.exchange_rates_error_clear_custom, vm.uiState.value.error)
-    }
-
-    @Test
-    fun `clear all writes then reloads, failure sets its error`() {
-        val vm = ExchangeRatesViewModel(data)
-        data.calls.clear()
-        vm.clearAllCustomRates()
-        assertEquals(listOf("clearAll", "getUserCurrencies", "getActiveRates[INR, USD]"), data.calls)
-
-        data.fail = "clearAll"
-        vm.clearAllCustomRates()
-        assertEquals(R.string.exchange_rates_error_clear_all_custom, vm.uiState.value.error)
     }
 }

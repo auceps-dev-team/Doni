@@ -45,7 +45,7 @@ fun SettingsSectionScreen(
             SettingsSection.NOTIFICATIONS -> NotificationsPage(onNavigate)
             SettingsSection.SECURITY -> SecurityPage()
             SettingsSection.DATA -> DataPage(onNavigate)
-            SettingsSection.AI -> AiPage(onNavigate)
+            SettingsSection.AI -> AiPage()
             SettingsSection.DEVELOPER -> DeveloperPage(onNavigate)
         }
     }

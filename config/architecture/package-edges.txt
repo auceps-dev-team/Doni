@@ -16,8 +16,8 @@
 #
 # Seeded in November 2026 with the union of the edges on main (c8f6e741) and
 # on the merged round-5 refactor PRs, so those PRs pass in any merge order.
-# Until all of them land, the test lists a few edges they add as stale (for
-# example worker -> billing). Keep those; delete the ones they remove.
+# Until all of them land, the test lists a few edges they add as stale. Keep
+# those; delete the ones they remove.
 
 (root) -> billing
 (root) -> data
@@ -28,12 +28,6 @@
 (root) -> utils
 (root) -> widget
 (root) -> worker
-aiaccess -> (root)
-aiaccess -> billing
-aiaccess -> core
-aiaccess -> data
-aiaccess -> domain
-aiaccess -> utils
 billing -> core
 billing -> data
 data -> (root)
@@ -62,7 +56,6 @@ navigation -> presentation
 navigation -> ui
 navigation -> utils
 presentation -> (root)
-presentation -> aiaccess
 presentation -> backup
 presentation -> billing
 presentation -> core
@@ -100,7 +93,6 @@ widget -> ui
 widget -> utils
 worker -> (root)
 worker -> backup
-worker -> billing
 worker -> core
 worker -> data
 worker -> domain

@@ -28,7 +28,7 @@
       "groupName": "Gradle dependencies (non-major)"
     },
     {
-      "description": "One PR for all non-major npm updates (relay, dashboard, web, scripts).",
+      "description": "One PR for all non-major npm updates (web, scripts).",
       "matchManagers": [
         "npm"
       ],

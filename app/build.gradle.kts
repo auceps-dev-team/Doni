@@ -19,7 +19,7 @@ val localProperties = Properties().apply {
 
 // Doni's version, the only one to edit: the commit that makes a change bumps it and
 // writes the matching CHANGELOG.md entry (CONTRIBUTING.md, section 4).
-val doniVersion = "1.0.0"
+val doniVersion = "1.1.0"
 
 // Derived, never edited: 1.2.3 -> 1_002_003, so it can never disagree with doniVersion.
 // It grows with every version: Android refuses to install a lower versionCode over a
@@ -49,9 +49,6 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // RSA public key from local.properties (empty for CI/CD builds)
-        val rsaPublicKey = localProperties.getProperty("RSA_PUBLIC_KEY", "")
-        buildConfigField("String", "RSA_PUBLIC_KEY", "\"$rsaPublicKey\"")
         // Cloudflare Worker that frees a license key's activation so it
         // can move to a new phone. Empty = "Move to this device" hidden.
         val licenseMoveUrl = localProperties.getProperty("LICENSE_MOVE_URL", "")
@@ -310,9 +307,8 @@ dependencies {
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.serialization.kotlinx.json)
-    // AI access: WebSocket line to the relay (ADR 0002). The WebSockets plugin ships
-    // in ktor-client-core; ktor-client-websockets is an empty artifact.
-    implementation(libs.ktor.client.okhttp) // platform TLS; CIO rejects Cloudflare certs
+    // Engine of billing/license/LicenseClient only: T03 removes both.
+    implementation(libs.ktor.client.okhttp)
 
     // DataStore
     implementation(libs.androidx.datastore.preferences)

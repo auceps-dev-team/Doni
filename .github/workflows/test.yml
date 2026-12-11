@@ -95,6 +95,15 @@ jobs:
         path: app/build/outputs/apk/fdroid/debug/*.apk
         retention-days: 7
 
+    # Doni, rule R1 (T02): neither universal debug APK may still name a host Doni
+    # cut off. A debug APK holds all the code a release one does. After the uploads,
+    # so a failing APK can still be downloaded and inspected.
+    - name: Check APKs for removed hosts
+      run: >-
+        python3 scripts/doni/check-apk-hosts.py scripts/doni/forbidden-hosts.txt
+        app/build/outputs/apk/standard/debug/app-standard-universal-debug.apk
+        app/build/outputs/apk/fdroid/debug/app-fdroid-universal-debug.apk
+
     - name: Upload compile report
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()

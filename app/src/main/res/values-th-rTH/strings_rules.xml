@@ -35,22 +35,12 @@
     <string name="unrecognized_title">SMS ที่ไม่รู้จัก</string>
     <string name="unrecognized_back">กลับ</string>
     <string name="unrecognized_header_title">ข้อความธนาคารที่ไม่รู้จัก</string>
-    <string name="unrecognized_header_body">ข้อความเหล่านี้จากธนาคารที่อาจเกิดขึ้นไม่สามารถแยกวิเคราะห์โดยอัตโนมัติได้ ช่วยปรับปรุง PennyWise โดยรายงานพวกเขาเพื่อให้เราสนับสนุนธนาคารเพิ่มเติม</string>
-    <string name="unrecognized_show_reported">แสดงที่รายงานแล้ว</string>
-    <plurals name="unrecognized_new_count">
-        <item quantity="other">%1$d ใหม่</item>
-    </plurals>
-    <plurals name="unrecognized_reported_count">
-        <item quantity="other">%1$d รายงาน</item>
-    </plurals>
     <string name="unrecognized_empty_title">รู้จักข้อความทั้งหมดแล้ว</string>
     <string name="unrecognized_empty_body">ไม่พบข้อความธนาคารที่ไม่รู้จัก</string>
     <string name="unrecognized_delete_title">ลบข้อความ</string>
     <string name="unrecognized_delete_body">คุณแน่ใจหรือว่าต้องการลบข้อความที่ไม่รู้จักนี้? การกระทำนี้ไม่สามารถยกเลิกได้</string>
     <string name="unrecognized_delete">ลบ</string>
     <string name="unrecognized_cancel">ยกเลิก</string>
-    <string name="unrecognized_reported_badge">รายงานแล้ว</string>
-    <string name="unrecognized_report">รายงาน</string>
     <string name="unrecognized_suggestion">น่าจะเป็น: %1$s</string>
     <string name="unrecognized_suggestion_debit">เงินออก %1$s</string>
     <string name="unrecognized_suggestion_credit">เงินเข้า %1$s</string>

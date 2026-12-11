@@ -110,8 +110,8 @@ app/
 │   ├── presentation/            # One package per feature: screens + ViewModels
 │   │   │                        #   (home, accounts, add, transactions, analytics,
 │   │   │                        #   chat, budgetgroups, categories, subscriptions,
-│   │   │                        #   loans, groups, rules, settings (+ aiaccess/,
-│   │   │                        #   webhooks/), onboarding, unrecognized, applock,
+│   │   │                        #   loans, groups, rules, settings,
+│   │   │                        #   onboarding, unrecognized, applock,
 │   │   │                        #   permission, paywall, share, statement,
 │   │   │                        #   exchangerates, common)
 │   ├── ui/                      # Shared UI, imported by features and the shell
@@ -133,7 +133,7 @@ app/
 │   │   └── mapper/
 │   ├── di/                      # Hilt modules (DatabaseModule, etc.)
 │   ├── receiver/                # SMS / notification entry points
-│   ├── worker/                  # WorkManager jobs and the schedulers that enqueue them (SMS scan, webhook sync, scheduled backups)
+│   ├── worker/                  # WorkManager jobs and the schedulers that enqueue them (SMS scan, scheduled backups)
 │   │   └── smsscan/             # The SMS scan's stages: source, classifier, pipeline, writer, cleanup
 │   ├── widget/                  # Home-screen widgets
 │   ├── billing/                 # Play Billing, license keys, EntitlementGate
@@ -168,7 +168,7 @@ graph as a whole.
 | `domain` | Use cases, business rules, models, service interfaces | `presentation`, `ui`, Compose, Activities or other Android UI |
 | `data` | Room (`database`), repositories, DataStore (`preferences`), backup, SMS processing (`manager`) | `presentation`, `ui`, `worker`, `widget`, `receiver`, root classes but `R`/`BuildConfig` (declare a contract in `data` that `worker` or `receiver` implements, like `data/manager/MoneyAlerts` or `data/manager/ConscienceNotificationActions`; refresh widgets through `core/TransactionWidgets`; ask `core/AppForegroundState` rather than casting `PennyWiseApplication`) |
 | `utils`, `core` | Small helpers used across layers: money, currency, dates, the app language (`utils/AppLanguage.kt`). Helpers that need Room entities live in `data` (`data/ledger`); `core` also holds contracts that several layers call and an entry point implements (`TransactionWidgets`, `QuickAddIntent`, `AppForegroundState`) | `data`, `domain`, `presentation`, `ui`, Android entry points |
-| `worker`, `receiver`, `widget`, `tile`, `aiaccess` | Android entry points | Feature screen internals. Use `domain`/`data` instead |
+| `worker`, `receiver`, `widget`, `tile` | Android entry points | Feature screen internals. Use `domain`/`data` instead |
 | `di`, `navigation`, root (`MainActivity`, `PennyWiseApp`, `PennyWiseApplication`) | Wiring and the composition root. `navigation` also holds the app shell: `MainScreen`, `PennyWiseBottomNavigation` and `BottomNavItem` | (may import anything) |
 
 1. **No new cycles.** If two packages import each other, cut the edge that points
@@ -268,8 +268,8 @@ tests, so `./init.sh app` and CI fail on a new violation:
 |---|---|
 | `domain` | `presentation`, `ui`, Compose, Activity/Fragment, Room |
 | `data` | `presentation`, `ui` |
-| `utils`, `core` | `presentation`, `ui`, `worker`, `receiver`, `widget`, `tile`, `aiaccess`; and `data`, `domain` (`UtilsLeafBoundaryTest`) |
-| `worker`, `widget`, `receiver`, `tile`, `aiaccess` (one rule each) | `presentation` (launch an Activity by class name through a `core` intent contract such as `core/QuickAddIntent`; don't import it) |
+| `utils`, `core` | `presentation`, `ui`, `worker`, `receiver`, `widget`, `tile`; and `data`, `domain` (`UtilsLeafBoundaryTest`) |
+| `worker`, `widget`, `receiver`, `tile` (one rule each) | `presentation` (launch an Activity by class name through a `core` intent contract such as `core/QuickAddIntent`; don't import it) |
 | `ui.components`, `ui.icons`, `ui.animations`, `ui.effects` | `presentation`, `worker` |
 | `ui` and every package under it (`UiBoundaryTest`) | `presentation`, `navigation` |
 | ViewModels, files that declare a `@Composable` | DAOs, `PennyWiseDatabase`, Room |

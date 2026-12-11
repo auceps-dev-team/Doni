@@ -35,7 +35,7 @@ fixture in one Room transaction.
 | Bills and Recurring transactions | Upcoming and overdue bills, an installment plan, an ended subscription and a future recurring payment |
 | Goals and Loans | Contributions and a withdrawal, an archived goal, a borrowed amount and a lent share |
 | Categories, Learned Categories, Rules and Unrecognized SMS | A custom subcategory, a merchant mapping and alias, a rule with an application record and a synthetic bank message |
-| Chat and Webhooks | A short sample conversation and a disabled webhook with synthetic delivery history |
+| Chat | A short sample conversation |
 
 ## Check the real chat
 
@@ -55,4 +55,4 @@ Open Chat in the seeded app. You can try the budget and bill quick actions immed
 
 Check the date range in the reply before comparing figures. Month comparisons use the same elapsed days in both months. The previous month's EUR purchase is on day 24, so it appears in the full-month total and in comparisons seeded on or after the 24th.
 
-The seed performs no webhook delivery and requires no bank messages, license or connector credentials. For external AI pairing and the Dashboard, use the [relay's local fake phone](../relay/README.md).
+The seed requires no bank messages, license or connector credentials.

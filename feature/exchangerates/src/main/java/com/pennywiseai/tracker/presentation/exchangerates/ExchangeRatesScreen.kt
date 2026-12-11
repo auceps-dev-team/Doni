@@ -9,8 +9,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -30,15 +28,13 @@ import com.pennywiseai.tracker.ui.theme.*
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import java.math.BigDecimal
-import java.time.LocalDateTime
 
 /**
  * The app's shared pieces come in as parameters, so this module needs nothing from
  * :app. `navigation/ExchangeRatesEntry.kt` in :app supplies them.
  *
- * @param topBar the app's top bar, given the title, both scroll behaviors, the haze
- *   source and this screen's actions (the refresh button). It owns the back button.
- * @param formatDateTime the "last updated" date and time.
+ * @param topBar the app's top bar, given the title, both scroll behaviors and the
+ *   haze source. It owns the back button.
  * @param currencySymbol the symbol shown before a currency code.
  * @param cancelLabel the edit dialog's dismiss button.
  */
@@ -50,9 +46,7 @@ fun ExchangeRatesScreen(
         scrollBehaviorSmall: TopAppBarScrollBehavior,
         scrollBehaviorLarge: TopAppBarScrollBehavior,
         hazeState: HazeState,
-        actions: @Composable () -> Unit,
     ) -> Unit,
-    formatDateTime: (LocalDateTime) -> String,
     currencySymbol: (String) -> String,
     cancelLabel: String,
     viewModel: ExchangeRatesViewModel = hiltViewModel(),
@@ -74,15 +68,7 @@ fun ExchangeRatesScreen(
                 scrollBehaviorSmall,
                 scrollBehaviorLarge,
                 hazeState,
-            ) {
-                IconButton(
-                    onClick = { viewModel.refreshRates() },
-                    enabled = !uiState.isRefreshing,
-                    shapes = IconButtonDefaults.shapes()
-                ) {
-                    Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.exchange_rates_refresh))
-                }
-            }
+            )
         }
     ) { paddingValues ->
         when {
@@ -138,26 +124,6 @@ fun ExchangeRatesScreen(
                     verticalArrangement = Arrangement.spacedBy(Spacing.sm),
                     flingBehavior = rememberOverscrollFlingBehavior { lazyListState }
                 ) {
-                    // Last updated
-                    uiState.lastUpdated?.let { lastUpdated ->
-                        item {
-                            Text(
-                                text = stringResource(R.string.exchange_rates_last_updated, formatDateTime(lastUpdated)),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Spacer(modifier = Modifier.height(Spacing.sm))
-                        }
-                    }
-
-                    // Refreshing indicator
-                    if (uiState.isRefreshing) {
-                        item {
-                            LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth())
-                            Spacer(modifier = Modifier.height(Spacing.sm))
-                        }
-                    }
-
                     // Rate cards
                     items(
                         items = uiState.rates,
@@ -171,8 +137,7 @@ fun ExchangeRatesScreen(
                         )
                     }
 
-                    // Bottom info + reset button
-                    val hasCustomRates = uiState.rates.any { it.isCustomRate }
+                    // Bottom info
                     item {
                         Spacer(modifier = Modifier.height(Spacing.md))
                         Text(
@@ -180,18 +145,6 @@ fun ExchangeRatesScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-
-                        if (hasCustomRates) {
-                            Spacer(modifier = Modifier.height(Spacing.md))
-                            OutlinedButton(
-                                onClick = { viewModel.clearAllCustomRates() },
-                                modifier = Modifier.fillMaxWidth(),
-                                shapes = ButtonDefaults.shapes()
-                            ) {
-                                Text(stringResource(R.string.exchange_rates_reset_all))
-                            }
-                        }
-
                         Spacer(modifier = Modifier.height(Spacing.md))
                     }
                 }
@@ -207,10 +160,6 @@ fun ExchangeRatesScreen(
             onDismiss = { editingRate = null },
             onSetCustomRate = { newRate ->
                 viewModel.setCustomRate(rate.fromCurrency, rate.toCurrency, newRate)
-                editingRate = null
-            },
-            onResetToAuto = {
-                viewModel.clearCustomRate(rate.fromCurrency, rate.toCurrency)
                 editingRate = null
             }
         )
@@ -259,19 +208,18 @@ private fun ExchangeRateCard(
                 }
             }
 
-            Column(horizontalAlignment = Alignment.End) {
+            val value = rate.rate
+            if (value != null) {
                 Text(
-                    text = rate.rate.setScale(4, java.math.RoundingMode.HALF_UP).toPlainString(),
+                    text = value.setScale(4, java.math.RoundingMode.HALF_UP).toPlainString(),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
+            } else {
                 Text(
-                    text = if (rate.isCustomRate) stringResource(R.string.exchange_rates_badge_custom) else stringResource(R.string.exchange_rates_badge_api),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (rate.isCustomRate)
-                        MaterialTheme.colorScheme.primary
-                    else
-                        MaterialTheme.colorScheme.onSurfaceVariant
+                    text = stringResource(R.string.exchange_rates_no_rate),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
         }
@@ -283,13 +231,13 @@ private fun EditRateDialog(
     rate: ExchangeRateSnapshot,
     cancelLabel: String,
     onDismiss: () -> Unit,
-    onSetCustomRate: (BigDecimal) -> Unit,
-    onResetToAuto: () -> Unit
+    onSetCustomRate: (BigDecimal) -> Unit
 ) {
-    val rateState = rememberTextFieldState(rate.rate.setScale(6, java.math.RoundingMode.HALF_UP).toPlainString())
+    val rateState = rememberTextFieldState(rate.rate?.setScale(6, java.math.RoundingMode.HALF_UP)?.toPlainString().orEmpty())
     val rateText = rateState.text.toString()
-    val parsedRate = rateText.toBigDecimalOrNull()
-    val isError = parsedRate == null || parsedRate <= BigDecimal.ZERO
+    val validRate = rateText.toBigDecimalOrNull()?.takeIf { it > BigDecimal.ZERO }
+    // An empty field is not an error yet: a pair without a rate opens on one.
+    val isError = rateText.isNotEmpty() && validRate == null
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -321,27 +269,12 @@ private fun EditRateDialog(
                         unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent
                     )
                 )
-
-                if (rate.isCustomRate) {
-                    TextButton(
-                        onClick = onResetToAuto,
-                        modifier = Modifier.fillMaxWidth(),
-                        shapes = ButtonDefaults.shapes()
-                    ) {
-                        Text(stringResource(R.string.exchange_rates_reset))
-                    }
-                }
             }
         },
         confirmButton = {
             Button(
-                onClick = {
-                    val newRate = rateText.toBigDecimalOrNull()
-                    if (newRate != null && newRate > BigDecimal.ZERO) {
-                        onSetCustomRate(newRate)
-                    }
-                },
-                enabled = !isError,
+                onClick = { validRate?.let(onSetCustomRate) },
+                enabled = validRate != null,
                 shapes = ButtonDefaults.shapes()
             ) {
                 Text(stringResource(R.string.exchange_rates_set_custom))
