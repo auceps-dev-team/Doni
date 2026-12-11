@@ -30,6 +30,9 @@ Branche `t03-offre-pro-quotas`. Elle retire trois contrôles de l'inventaire de 
   - Les trois tests en attente s'activent, et perdent leur simulation du Pro : `QuotasWithoutProTest`, `RulesImportWithoutProTest` et `GoalCreationWithoutProTest`. Ce dernier garde un objectif actif dans le dépôt simulé : un plafond remis sur le nombre d'objectifs le ferait échouer.
   - `GoalRulesTest.freeTierAllowsOneActiveGoal_proIsUnlimited` et `GoalRepositoryTest.canCreateGoalCountsOnlyActiveGoals` partent avec la fonction qu'ils testaient.
   - `GoalMomentsViewModelTest` suit le constructeur de `GoalDetailViewModel`.
+  - Un second commit corrige deux défauts que le premier avait laissés dans ses tests, sans changer la version, puisque 1.2.0 n'est pas encore fusionnée :
+    - `RulesImportWithoutProTest` attendait les règles importées dans l'ordre où le test les écrit. Or le fichier les range par date de création, puis par identifiant (`RuleSharing.kt:83`). Les deux règles du test sont créées dans la même milliseconde, et se départagent donc par leur identifiant, tiré au hasard. La CI de `1eb534fc` a ainsi reçu `[Shop E, Shop D]`, et le test a échoué (mesuré le 11/12/2026). Il compare désormais les noms triés, puisqu'il affirme que toutes les règles nouvelles entrent, quel que soit leur ordre.
+    - `GoalRepositoryTest` perd son import de `flowOf`, que seul le test retiré utilisait. ktlint ne signale pas un import inutilisé. Un script qui cherche chaque import dans le reste de son fichier l'a trouvé (mesuré le 11/12/2026).
 - **Laissé aux briques suivantes, comme le prévoit le découpage de #10.**
   - `FreeTierLimits.kt` garde `MAX_RULES`, `MAX_RECURRING_TEMPLATES` et `MAX_ACTIVE_GOALS`. Plus rien ne les lit, mais le fichier est réservé à la brique `traces`, qui le retire.
   - `UpgradeSheet` sert encore aux contrôles des autres briques.

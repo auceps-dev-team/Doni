@@ -66,6 +66,8 @@ class RulesImportWithoutProTest {
         // The file is read off the main thread: the result message says the import is over.
         viewModel.sharingMessage.first { it != null }
 
-        assertEquals(listOf("Shop D", "Shop E"), inserted.captured.map { it.name })
+        // The file lists rules by creation time, then id. These two share a millisecond,
+        // so their order is the random tie-break on id: only which rules came in counts.
+        assertEquals(listOf("Shop D", "Shop E"), inserted.captured.map { it.name }.sorted())
     }
 }
