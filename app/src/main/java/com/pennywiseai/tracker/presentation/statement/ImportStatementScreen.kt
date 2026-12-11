@@ -50,8 +50,6 @@ import com.pennywiseai.tracker.ui.components.CustomTitleTopAppBar
 import com.pennywiseai.tracker.ui.components.FormSheetButtons
 import com.pennywiseai.tracker.ui.components.PennyWiseFormSheet
 import com.pennywiseai.tracker.ui.components.RoundedField
-import com.pennywiseai.tracker.ui.components.SupportDevelopmentDialog
-import com.pennywiseai.tracker.ui.components.SupportNudgeCard
 import com.pennywiseai.tracker.ui.components.cards.GroupedRow
 import com.pennywiseai.tracker.ui.components.cards.ListItemPosition
 import com.pennywiseai.tracker.ui.components.cards.PennyWiseCardV2
@@ -86,10 +84,6 @@ fun ImportStatementScreen(
     viewModel: ImportStatementViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val canImportThisMonth by viewModel.canImportThisMonth.collectAsStateWithLifecycle()
-    val showSupportNudge by viewModel.showSupportNudge.collectAsStateWithLifecycle()
-    var showUpgradeSheet by remember { mutableStateOf(false) }
-    var showSupportDialog by remember { mutableStateOf(false) }
 
     val pdfPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent(),
@@ -102,17 +96,8 @@ fun ImportStatementScreen(
         onResult = { uri -> uri?.let { viewModel.importSpreadsheet(it) } }
     )
 
-    // Free users get 1 import / calendar month; Pro is unlimited. Centralising
-    // the gate here means every "select file" entry point shares the same
-    // enforcement without sprinkling checks. PDFs and spreadsheets share it.
-    val onTryLaunchPicker: () -> Unit = {
-        if (canImportThisMonth) pdfPicker.launch("application/pdf")
-        else showUpgradeSheet = true
-    }
-    val onTryLaunchSpreadsheet: () -> Unit = {
-        if (canImportThisMonth) spreadsheetPicker.launch(SPREADSHEET_TYPES)
-        else showUpgradeSheet = true
-    }
+    val onLaunchPdfPicker: () -> Unit = { pdfPicker.launch("application/pdf") }
+    val onLaunchSpreadsheetPicker: () -> Unit = { spreadsheetPicker.launch(SPREADSHEET_TYPES) }
 
     val scrollBehaviorSmall = TopAppBarDefaults.pinnedScrollBehavior()
     val scrollBehaviorLarge = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -198,8 +183,8 @@ fun ImportStatementScreen(
         ) {
             when (val state = current) {
                 is ImportStatementUiState.Idle -> IdleContent(
-                    onSelectPdf = onTryLaunchPicker,
-                    onSelectSpreadsheet = onTryLaunchSpreadsheet
+                    onSelectPdf = onLaunchPdfPicker,
+                    onSelectSpreadsheet = onLaunchSpreadsheetPicker
                 )
                 is ImportStatementUiState.Loading -> LoadingContent()
                 is ImportStatementUiState.Mapping -> MappingContent(
@@ -215,18 +200,13 @@ fun ImportStatementScreen(
                     balanceCheck = state.balanceCheck,
                     balanceApplied = state.balanceApplied,
                     onApplyBalance = viewModel::applyStatementBalance,
-                    showSupportNudge = showSupportNudge,
-                    onSupportClick = {
-                        showSupportDialog = true
-                        viewModel.dismissSupportNudge()
-                    },
                     onImportAnother = {
                         viewModel.resetState()
                     },
                     onDone = onNavigateBack
                 )
                 is ImportStatementUiState.PasswordRequired -> {
-                    IdleContent(onSelectPdf = onTryLaunchPicker, onSelectSpreadsheet = onTryLaunchSpreadsheet)
+                    IdleContent(onSelectPdf = onLaunchPdfPicker, onSelectSpreadsheet = onLaunchSpreadsheetPicker)
                     PdfPasswordDialog(
                         wrongPassword = state.wrongPassword,
                         onSubmit = { password -> viewModel.importStatement(state.uri, password) },
@@ -241,16 +221,6 @@ fun ImportStatementScreen(
                 )
             }
         }
-    }
-
-    if (showUpgradeSheet) {
-        com.pennywiseai.tracker.presentation.paywall.UpgradeSheet(
-            onDismiss = { showUpgradeSheet = false },
-        )
-    }
-
-    if (showSupportDialog) {
-        SupportDevelopmentDialog(onDismiss = { showSupportDialog = false })
     }
 }
 
@@ -748,8 +718,6 @@ private fun SuccessContent(
     balanceCheck: StatementBalanceCheck?,
     balanceApplied: Boolean,
     onApplyBalance: () -> Unit,
-    showSupportNudge: Boolean = false,
-    onSupportClick: () -> Unit = {},
     onImportAnother: () -> Unit,
     onDone: () -> Unit
 ) {
@@ -845,11 +813,6 @@ private fun SuccessContent(
     }
 
     balanceCheck?.let { BalanceCheckCard(it, balanceApplied, onApplyBalance) }
-
-    if (showSupportNudge) {
-        Spacer(modifier = Modifier.height(Spacing.md))
-        SupportNudgeCard(onClick = onSupportClick)
-    }
 
     Spacer(modifier = Modifier.height(Spacing.lg))
 

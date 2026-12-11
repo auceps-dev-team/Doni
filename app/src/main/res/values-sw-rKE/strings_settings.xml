@@ -90,7 +90,6 @@
     <!-- Settings > Data: exports every transaction as a CSV file -->
     <string name="settings_folder_backup_title">Nakala ya Akiba ya Folda Kiotomatiki</string>
     <string name="settings_folder_backup_subtitle_enabled">Nakala ya kila siku saa 8 usiku (2:00 AM) kwenye folda uliyochagua</string>
-    <string name="settings_folder_backup_subtitle_pro">Pro · Hifadhi nakala kwenye folda kila siku saa 8 usiku (2:00 AM)</string>
     <string name="settings_folder_backup_subtitle_disabled">Hifadhi nakala kwenye folda kila siku saa 8 usiku (2:00 AM)</string>
     <string name="settings_folder_backup_include_receipts_subtitle">Hufanya kila nakala ya siku kuwa kubwa zaidi</string>
     <!-- Settings > Data > Automatic Folder Backup: lock each daily backup with a passphrase -->

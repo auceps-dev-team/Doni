@@ -2,7 +2,6 @@ package com.pennywiseai.tracker.presentation.settings
 
 import com.lemonappdev.konsist.api.Konsist
 import org.junit.Assert.assertFalse
-import org.junit.Ignore
 import org.junit.Test
 
 /**
@@ -11,7 +10,6 @@ import org.junit.Test
  * reads it), and the app's unit tests can't run a composable, so this reads its source.
  */
 class ScheduledBackupWithoutProTest {
-    @Ignore("en attente : T03")
     @Test
     fun `the scheduled backup switch no longer checks Pro`() {
         val page = Konsist.scopeFromProduction(moduleName = "app").files.single { it.name == "SettingsPrivacyDataPages" }

@@ -4,7 +4,6 @@ import com.lemonappdev.konsist.api.Konsist
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Ignore
 import org.junit.Test
 
 /**
@@ -18,12 +17,10 @@ import org.junit.Test
  */
 class FilesWithoutProTest {
 
-    @Ignore("en attente : T03")
     @Test
     fun `statement import reads no Pro gate or support nudge`() =
         assertNoProOrNudge(filesIn("$APP.presentation.statement"))
 
-    @Ignore("en attente : T03")
     @Test
     fun `CSV export reads no Pro gate or support nudge`() = assertNoProOrNudge(
         filesIn("$APP.presentation.common")
@@ -31,12 +28,10 @@ class FilesWithoutProTest {
             .also { assertEquals("Expected all CSV export files", EXPORT_FILES.size, it.size) },
     )
 
-    @Ignore("en attente : T03")
     @Test
     fun `period review reads no Pro gate`() =
         assertNoProOrNudge(filesIn("$APP.presentation.review"))
 
-    @Ignore("en attente : T03")
     @Test
     fun `scheduled backup reads no Pro gate`() = assertNoProOrNudge(
         filesIn("$APP.presentation.settings")

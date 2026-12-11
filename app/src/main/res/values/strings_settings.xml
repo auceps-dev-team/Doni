@@ -134,7 +134,6 @@
     <string name="settings_export_csv_subtitle">A spreadsheet file of every transaction</string>
     <string name="settings_folder_backup_title">Automatic Folder Backup</string>
     <string name="settings_folder_backup_subtitle_enabled">Daily backup at 2:00 AM to your chosen folder</string>
-    <string name="settings_folder_backup_subtitle_pro">Pro · Save a backup to a folder every day at 2:00 AM</string>
     <string name="settings_folder_backup_subtitle_disabled">Save a backup to a folder every day at 2:00 AM</string>
     <string name="settings_export_include_receipts_title">Include receipts</string>
     <string name="settings_export_include_receipts_subtitle">Receipt photos and PDFs go in the backup, which makes it larger</string>

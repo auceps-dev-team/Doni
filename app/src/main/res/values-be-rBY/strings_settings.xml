@@ -93,7 +93,6 @@
     <!-- Settings > Data: exports every transaction as a CSV file -->
     <string name="settings_folder_backup_title">Аўтаматычная копія ў папку</string>
     <string name="settings_folder_backup_subtitle_enabled">Штодня ў 2:00 у абраную папку</string>
-    <string name="settings_folder_backup_subtitle_pro">Pro · Захоўваць рэзервовую копію ў папку штодня ў 2:00</string>
     <string name="settings_folder_backup_subtitle_disabled">Захоўваць рэзервовую копію ў папку штодня ў 2:00</string>
     <string name="settings_folder_backup_include_receipts_subtitle">Кожная штодзённая копія будзе большай</string>
     <!-- Settings > Data > Automatic Folder Backup: lock each daily backup with a passphrase -->

@@ -40,13 +40,34 @@ Branche `t03-offre-pro-quotas`. Elle retire trois contrôles de l'inventaire de 
 
 ### fichiers
 
-Branche `t03-offre-pro-fichiers-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Les tests de la brique `fichiers` sont écrits avant le code et mis en attente sous `@Ignore("en attente : T03")` jusqu'au commit qui retire les contrôles.
+Branche `t03-offre-pro-fichiers`. Elle retire quatre contrôles Pro de l'inventaire de #10 et le rappel de pourboire F-Droid des écrans d'import de relevé et d'export CSV.
 
-- **Import de relevé limité à un par mois** (contrôle 2). `StatementImportWithoutProTest` : sans Pro et après un import déjà effectué dans le mois, un second import reste permis dans le même mois.
-- **Export CSV limité à 100 lignes** (contrôle 3). `CsvExportWithoutProTest` : `ExportTransactionsDialog` ne lit ni `isProEntitled` ni `FreeTierLimits`.
-- **Rapport PDF des bilans** (contrôle 8). `PeriodReviewViewModelTest` (`without Pro the report is written`) : sans Pro, `exportPdf` écrit le rapport.
-- **Sauvegarde programmée** (contrôle 10). `ScheduledBackupWithoutProTest` : `SettingsPrivacyDataPages` ne lit plus `isProEntitled`.
-- **Ensemble de la brique et rappel de pourboire F-Droid, dans le code source.** `FilesWithoutProTest` : aucun fichier de la brique (`presentation/statement/`, `ExportTransactionsDialog`, `ExportViewModel`, `presentation/review/`, `SettingsPrivacyDataPages`) ne lit `EntitlementGate`, `ProEntitlement`, `FreeTierLimits`, `UpgradeSheet`, `isPro`, `isProEntitled`, `BillingPreferences`, `markStatementImported`, `claimSupportNudge`, `SupportDevelopmentDialog` ni `SupportNudgeCard`.
+- **Contrôle 2, un import de relevé par mois.**
+  - `ImportStatementViewModel` n'injecte plus `EntitlementGate` ni `BillingPreferences` : `canImportThisMonth` part, ainsi que l'appel à `preferences.markStatementImported`.
+  - `ImportStatementScreen` ouvre directement le sélecteur de PDF ou de tableur, sans feuille `UpgradeSheet`.
+- **Contrôle 3, 100 lignes de CSV.**
+  - `ExportViewModel` n'injecte plus `EntitlementGate` : `isProEntitled` part.
+  - `ExportTransactionsDialog` exporte toutes les transactions sélectionnées sans troncature ni lien vers `UpgradeSheet`.
+  - Les trois textes qui annonçaient la limite (`txn_export_free_limit_notice`, `txn_export_unlock_all`, `txn_export_action_export_first`) partent des 14 langues.
+- **Contrôle 8, rapport PDF des bilans.**
+  - `PeriodReviewViewModel` n'injecte plus `EntitlementGate` : `isProEntitled` part. `exportPdf` garde la condition `AmountPrivacy.hidden`.
+  - `PeriodReviewScreen` lance directement l'export PDF quand les montants sont visibles, sans `UpgradeSheet`.
+- **Contrôle 10, sauvegarde programmée.**
+  - `SettingsPrivacyDataPages` ne lit plus `settingsViewModel.isProEntitled` : la bascule active et désactive toujours la sauvegarde programmée, la ligne de chiffrement reste toujours visible, et `UpgradeSheet` part.
+  - Le sous-titre `settings_folder_backup_subtitle_pro` part des 14 langues.
+- **Rappel de pourboire de l'import et de l'export (F-Droid).**
+  - `ImportStatementViewModel` (`_showSupportNudge`, `showSupportNudge`, `dismissSupportNudge` et l'appel à `claimSupportNudge`) et `ImportStatementScreen` (`SupportNudgeCard`, `SupportDevelopmentDialog`) n'affichent plus la proposition de pourboire.
+  - `ExportViewModel` (`claimSupportNudge`, `BillingPreferences`) et `ExportTransactionsDialog` (`SupportNudgeCard`, `SupportDevelopmentDialog`) cessent également de la proposer.
+- **Les tests.**
+  - Les cinq suites en attente s'activent : `CsvExportWithoutProTest`, `ScheduledBackupWithoutProTest`, `FilesWithoutProTest`, `PeriodReviewViewModelTest` (`without Pro the report is written`) et `StatementImportWithoutProTest`.
+  - `StatementImportWithoutProTest` est réécrit sans `canImportThisMonth` : il enchaîne deux imports complets sur `ImportStatementViewModel` et vérifie deux appels à `commit`.
+  - `PeriodReviewViewModelTest` perd le test amont `without Pro no report is written`, son assistant `gate(pro)` et le paramètre `pro` de `withExportReady` ; `no report is written while the app hides amounts` reste inchangé.
+- **Laissé aux briques suivantes, comme le prévoit le découpage de #10.**
+  - `FreeTierLimits.MAX_CSV_EXPORT_ROWS_PER_MONTH` : le fichier `FreeTierLimits.kt` est réservé à `traces`.
+  - `UpgradeSheet`, `SupportDevelopmentDialog`, `SupportNudgeCard` et `upgrade_feature_pdf_reports` sont réservés à `traces`.
+  - `BillingPreferences.lastStatementImportAt`, `markStatementImported`, `claimSupportNudge` et leurs préférences restent en place pour `facturation`.
+  - `SettingsViewModel.isProEntitled` reste lu par le fichier réservé `SettingsScreen.kt:115` (briques `traces` / `facturation`).
+  - `app/lint-baseline.xml` garde l'entrée `PluralsCandidate` de `txn_export_free_limit_notice` jusqu'au rafraîchissement de la baseline en `facturation`.
 
 ## Note - 2026-12-11 - T03, tests de la brique quotas en attente
 

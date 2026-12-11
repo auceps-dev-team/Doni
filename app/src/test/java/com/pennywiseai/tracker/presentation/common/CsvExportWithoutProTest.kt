@@ -2,7 +2,6 @@ package com.pennywiseai.tracker.presentation.common
 
 import com.lemonappdev.konsist.api.Konsist
 import org.junit.Assert.assertFalse
-import org.junit.Ignore
 import org.junit.Test
 
 /**
@@ -11,7 +10,6 @@ import org.junit.Test
  * tests can't run (no Robolectric, no Compose test rule), so this reads its source.
  */
 class CsvExportWithoutProTest {
-    @Ignore("en attente : T03")
     @Test
     fun `the export dialog no longer caps rows without Pro`() {
         val dialog = Konsist.scopeFromProduction(moduleName = "app").files.single { it.name == "ExportTransactionsDialog" }

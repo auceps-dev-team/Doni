@@ -88,7 +88,6 @@
     <!-- Settings > Data: exports every transaction as a CSV file -->
     <string name="settings_folder_backup_title">สำรองข้อมูลลงโฟลเดอร์อัตโนมัติ</string>
     <string name="settings_folder_backup_subtitle_enabled">สำรองข้อมูลทุกวันตอน 2:00 น. ลงโฟลเดอร์ที่คุณเลือก</string>
-    <string name="settings_folder_backup_subtitle_pro">Pro · บันทึกข้อมูลสำรองลงโฟลเดอร์ทุกวันตอน 2:00 น.</string>
     <string name="settings_folder_backup_subtitle_disabled">บันทึกข้อมูลสำรองลงโฟลเดอร์ทุกวันตอน 2:00 น.</string>
     <string name="settings_folder_backup_include_receipts_subtitle">ทำให้ข้อมูลสำรองแต่ละวันใหญ่ขึ้น</string>
     <!-- Settings > Data > Automatic Folder Backup: lock each daily backup with a passphrase -->
