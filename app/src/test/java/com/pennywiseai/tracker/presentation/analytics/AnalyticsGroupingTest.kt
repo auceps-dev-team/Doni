@@ -4,6 +4,7 @@ import com.pennywiseai.tracker.data.database.entity.TransactionEntity
 import com.pennywiseai.tracker.data.database.entity.TransactionType
 import com.pennywiseai.tracker.utils.Money
 import org.junit.Assert.assertEquals
+import org.junit.Ignore
 import org.junit.Test
 import java.math.BigDecimal
 import java.time.DayOfWeek
@@ -97,6 +98,15 @@ class AnalyticsGroupingTest {
         assertEquals(AnalyticsGroupBy.CATEGORY, AnalyticsGroupBy.DAY_OF_WEEK.allowedFor(isProEntitled = false))
         assertEquals(AnalyticsGroupBy.MERCHANT, AnalyticsGroupBy.MERCHANT.allowedFor(isProEntitled = false))
         assertEquals(AnalyticsGroupBy.ACCOUNT, AnalyticsGroupBy.ACCOUNT.allowedFor(isProEntitled = false))
+    }
+
+    // Rule R6 (T03): Doni has no Pro, so tag and day of week are groupings like the others.
+    @Ignore("en attente : T03")
+    @Test
+    fun `every grouping is available without pro`() {
+        AnalyticsGroupBy.entries.forEach { option ->
+            assertEquals(option, option.allowedFor(isProEntitled = false))
+        }
     }
 
     @Test

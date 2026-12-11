@@ -33,6 +33,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
+import org.junit.Ignore
 import org.junit.Test
 import java.time.LocalDate
 
@@ -92,6 +93,14 @@ class PeriodReviewViewModelTest {
         viewModel.exportPdf("2026")
         coVerify(exactly = 0) { exporter.export(any(), any(), any(), any(), any()) }
         assertEquals(false, viewModel.exportingPdf.value)
+    }
+
+    // Rule R6 (T03): Doni has no Pro, so the review's PDF is for everyone.
+    @Ignore("en attente : T03")
+    @Test
+    fun `without Pro the report is written`() = withExportReady(pro = false) { viewModel ->
+        viewModel.exportPdf("2026")
+        coVerify(exactly = 1) { exporter.export(any(), any(), any(), any(), any()) }
     }
 
     @Test

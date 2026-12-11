@@ -7,6 +7,14 @@ Chaque commit de Doni écrit ici son entrée avant d'être commité, et son mess
 
 Règles complètes : [CONTRIBUTING.md](CONTRIBUTING.md#la-version-et-le-journal). La CI vérifie que chaque commit touche ce fichier et que la version la plus récente ici est celle du build.
 
+## Note - 2026-12-11 - T03, tests en attente
+
+Branche `t03-offre-pro-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Un test par contrôle Pro, écrit avant le code : chacun montre que la fonction marche sans Pro, et reste en attente (`@Ignore("en attente : T03")`, les tests de l'appli tournant sous JUnit 4) jusqu'au commit qui retire son contrôle.
+
+- Huit tests passent par le ViewModel du contrôle, avec un `EntitlementGate` qui répond « pas Pro » : une quatrième règle, un second import de relevé dans le mois, un second modèle récurrent, un second objectif actif, la fusion de deux comptes, le début d'un voyage, le bilan en PDF, et le regroupement des analyses par étiquette et par jour de la semaine. Le test des objectifs passe par le vrai `GoalRepository`, sur un DAO simulé, pour compter les objectifs actifs comme l'appli.
+- Deux contrôles ne vivent que dans un composable : la limite de 100 lignes du CSV (`ExportTransactionsDialog`) et la sauvegarde programmée (`SettingsPrivacyDataPages`). Les tests unitaires de l'appli ne savent pas exécuter un composable : ils n'ont ni Robolectric ni règle de test Compose (lu dans `app/build.gradle.kts`). Ces deux tests lisent donc le code source avec Konsist, comme les tests d'architecture, et vérifient qu'il ne lit plus le Pro.
+- Mesuré le 11/12/2026 sur `d44a2ebc`, sous Windows, avec `:app:testStandardDebugUnitTest` : sans `@Ignore`, les dix échouent, chacun sur son assertion et sans erreur de mise en place ; avec un `EntitlementGate` qui répond « Pro », les huit tests de ViewModel passent, ce qui montre que seul le contrôle les arrête. Les deux tests du code source restent en échec tant que le texte lit le Pro.
+
 ## Note - 2026-12-11 - T02 terminée
 
 Branche `doc-t02-statut`, documentation seule : la version ne change pas. Dans `docs/doni/taches.md`, T02 passe à « fait ». La [demande #6](https://github.com/auceps-dev-team/Doni/pull/6) l'a fusionnée par le commit `4cd831aa`, dont la CI est entièrement verte, et qui porte le tag `v1.1.0`. Deux réserves sont écrites telles quelles. D'abord, la preuve 2 ne voit pas les noms que le DNS privé chiffre, et ne couvre pas la voie des notifications : le téléphone de test n'y avait pas donné l'accès, et PennyWise n'a aucun outil de debug pour y faire passer une notification fictive (mesuré le 11/12/2026 dans `app/src/debug`). Ensuite, Detekt échoue toujours en silence, ce que T07 doit traiter. Décidé le 11/12/2026 : T24 construit cet outil de debug, comme `SmsProbeReceiver` pour les SMS, et sa preuve refait la capture réseau sur la voie des notifications, avec PCAPdroid et le compteur réseau d'Android.
