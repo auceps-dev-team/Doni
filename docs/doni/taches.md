@@ -19,7 +19,7 @@
 |---|---|---|---|---|---|---|
 | T01 | Importer PennyWise comme base du dépôt | 0 | D43, D44 | `t01-import-pennywise` | 1.0.0, la version de départ | fait le 07/12/2026, avec deux réserves (voir T01) |
 | T02 | Couper toutes les sorties de données | 0 | T01 | `t02-sorties-donnees` | +0.1.0 | fait le 11/12/2026, avec deux réserves (voir T02) ([#3](https://github.com/auceps-dev-team/Doni/issues/3), [#6](https://github.com/auceps-dev-team/Doni/pull/6)) |
-| T03 | Retirer l'offre Pro et Google Play Billing | 0 | T01 ; T02 pour la capture de sa preuve | `t03-offre-pro` | +0.1.0 | à faire |
+| T03 | Retirer l'offre Pro et Google Play Billing | 0 | T01 ; T02 pour la capture de sa preuve | `t03-offre-pro` | +0.1.0 | en cours, menée à plusieurs en briques ([#10](https://github.com/auceps-dev-team/Doni/issues/10)) |
 | T04 | Retirer l'assistant IA, la voix, iOS et le site web | 0 | T01 | `t04-ia-ios-web` | +0.1.0 | à faire |
 | T05 | Réduire les permissions au strict nécessaire | 0 | T02, T04, T24, D45 | `t05-permissions` | +0.1.0 | à faire |
 | T06 | Donner à l'appli l'identité de Doni | 0 | T01, D46, D47 (domaine à fournir), D55, P14 | `t06-identite` | +0.1.0 | à faire |

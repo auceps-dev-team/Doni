@@ -7,6 +7,17 @@ Chaque commit de Doni écrit ici son entrée avant d'être commité, et son mess
 
 Règles complètes : [CONTRIBUTING.md](CONTRIBUTING.md#la-version-et-le-journal). La CI vérifie que chaque commit touche ce fichier et que la version la plus récente ici est celle du build.
 
+## Note - 2026-12-11 - T03 ouverte, menée à plusieurs
+
+Branche `t03-offre-pro`, documentation seule : la version ne change pas. T03 s'ouvre sur son ticket [#10](https://github.com/auceps-dev-team/Doni/issues/10). Il porte la fiche, l'inventaire mesuré le 11/12/2026 dans `d44a2ebc`, et le découpage en briques entre trois personnes. Le mainteneur a accepté le même jour le retrait des clés de sauvegarde `license_key` et `license_instance_id`, comme celui de `webhook_interval_hours` en T02.
+
+- `docs/doni/taches.md` : T03 passe « en cours ».
+- `CONTRIBUTING.md` reçoit la règle d'une tâche menée à plusieurs :
+  - la branche de la tâche devient la branche d'intégration ;
+  - chaque brique a ses deux branches, et y entre par une demande de fusion que relit la personne qui coordonne la tâche ;
+  - la version monte une fois pour toute la tâche, et chaque brique écrit ses entrées sous son propre titre ;
+  - deux personnes sur la même machine travaillent chacune dans son propre dossier.
+
 ## Note - 2026-12-11 - T02 terminée
 
 Branche `doc-t02-statut`, documentation seule : la version ne change pas. Dans `docs/doni/taches.md`, T02 passe à « fait ». La [demande #6](https://github.com/auceps-dev-team/Doni/pull/6) l'a fusionnée par le commit `4cd831aa`, dont la CI est entièrement verte, et qui porte le tag `v1.1.0`. Deux réserves sont écrites telles quelles. D'abord, la preuve 2 ne voit pas les noms que le DNS privé chiffre, et ne couvre pas la voie des notifications : le téléphone de test n'y avait pas donné l'accès, et PennyWise n'a aucun outil de debug pour y faire passer une notification fictive (mesuré le 11/12/2026 dans `app/src/debug`). Ensuite, Detekt échoue toujours en silence, ce que T07 doit traiter. Décidé le 11/12/2026 : T24 construit cet outil de debug, comme `SmsProbeReceiver` pour les SMS, et sa preuve refait la capture réseau sur la voie des notifications, avec PCAPdroid et le compteur réseau d'Android.

@@ -85,6 +85,23 @@ La fiche s'écrit **avant** de coder et décide de la marche à suivre : la rép
 
 La CI refuse le marqueur partout, sauf sur une branche dont le nom finit par `-tests` ; les fichiers Markdown peuvent le citer. Une modification qui ne relève d'aucune tâche prend une branche à son nom, `doc-…` ou `fix-…`, et sa branche `-tests` dès qu'elle touche au code.
 
+### Une tâche menée à plusieurs
+
+Une tâche trop large pour une personne se découpe en briques. Son ticket donne, pour chaque brique, la personne qui la mène, les fichiers qu'elle peut toucher et l'ordre des briques.
+
+- **`tNN-nom` devient la branche d'intégration.** Elle part de `main`, reçoit les briques, et entre dans `main` une fois la tâche finie, par une seule demande de fusion.
+- **Chaque brique a ses deux branches**, `tNN-nom-brique-tests` puis `tNN-nom-brique`. Elles partent de `tNN-nom`, et la brique y entre par une demande de fusion.
+- **Une seule personne coordonne la tâche.** Elle relit chaque brique et la fusionne seulement si ces conditions sont réunies :
+  - la CI est entièrement verte sur chaque commit poussé de la brique ;
+  - la branche est à jour avec `tNN-nom` ;
+  - la demande de fusion porte la fiche de la brique ;
+  - la brique ne touche que ses fichiers.
+- **La version monte une fois pour toute la tâche.**
+  - Le premier commit de code d'une brique monte la version, si sa base ne l'a pas encore fait.
+  - Chaque brique écrit ses entrées sous son propre titre `### …`, dans la section de cette version.
+  - Une brique qui fusionne après une autre intègre d'abord `tNN-nom`, et résout ce conflit dans ce commit de fusion.
+- **Un dossier par personne.** Deux personnes qui travaillent sur la même machine ont chacune leur dossier (`git worktree add`) : aucune ne change de branche sous les pieds de l'autre.
+
 ### La version et le journal
 
 Doni commence en **1.0.0**. La seule version qu'on écrit est `doniVersion`, dans `app/build.gradle.kts` ; `versionCode` s'en déduit (1.2.3 donne 1002003).
