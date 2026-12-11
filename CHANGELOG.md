@@ -7,6 +7,16 @@ Chaque commit de Doni écrit ici son entrée avant d'être commité, et son mess
 
 Règles complètes : [CONTRIBUTING.md](CONTRIBUTING.md#la-version-et-le-journal). La CI vérifie que chaque commit touche ce fichier et que la version la plus récente ici est celle du build.
 
+## Note - 2026-12-11 - T03, tests de la brique quotas en attente
+
+Branche `t03-offre-pro-quotas-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Les tests de la brique `quotas` sont écrits avant le code, un par contrôle Pro qu'elle retire, et mis en attente jusqu'au commit qui retire ce contrôle.
+
+- **Les règles**, limitées à trois. `RulesImportWithoutProTest` : sans Pro et avec trois règles, l'import d'un fichier ajoute toutes les règles nouvelles. Aujourd'hui, il n'en ajoute aucune.
+- **Les objectifs**, limités à un objectif actif. `GoalCreationWithoutProTest` : sans Pro et avec un objectif actif, un nouvel objectif s'ouvre, et un objectif se répète pour l'année suivante. Aujourd'hui, les deux ouvrent la feuille de mise à niveau.
+- **Les règles, les modèles récurrents et les objectifs, dans le code source.** `QuotasWithoutProTest` : aucun de leurs fichiers ne lit le Pro, ses quotas ni la feuille de mise à niveau. Il lit le code source parce que les tests de l'appli ne pilotent pas les écrans, et que les quotas des règles et des modèles récurrents n'étaient vérifiés qu'à l'écran.
+
+Ce qu'un test simule est la situation d'aujourd'hui : pas de Pro, quota atteint. Le commit qui retire le contrôle retire aussi cette simulation.
+
 ## Note - 2026-12-11 - T03 ouverte, menée à plusieurs
 
 Branche `t03-offre-pro`, documentation seule : la version ne change pas. T03 s'ouvre sur son ticket [#10](https://github.com/auceps-dev-team/Doni/issues/10). Il porte la fiche, l'inventaire mesuré le 11/12/2026 dans `d44a2ebc`, et le découpage en briques entre trois personnes. Le mainteneur a accepté le même jour le retrait des clés de sauvegarde `license_key` et `license_instance_id`, comme celui de `webhook_interval_hours` en T02.
