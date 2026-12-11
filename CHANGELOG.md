@@ -38,6 +38,31 @@ Branche `t03-offre-pro-quotas`. Elle retire trois contrôles de l'inventaire de 
   - `UpgradeSheet` sert encore aux contrôles des autres briques.
   - `app/lint-baseline.xml` garde quatre entrées `MissingQuantity` du pluriel retiré, qui ne correspondent plus à rien. Lint n'échoue que sur une erreur absente de la baseline ([AGENTS.md](AGENTS.md#verification--definition-of-done)). La brique `facturation` rafraîchit la baseline.
 
+### comptes
+
+Branche `t03-offre-pro-comptes-tests`. Les tests de la brique `comptes` sont écrits avant le code : un par contrôle Pro qu'elle retire, et un pour le rappel de pourboire des comptes. Chacun reste en attente (`@Ignore("en attente : T03")`) jusqu'au commit qui retire son contrôle.
+
+- **Contrôle 6, la fusion de comptes.** `AccountMergeWithoutProTest`, repris de `fb2648bc` : sans Pro, `ManageAccountsViewModel.mergeAccounts` déplace les opérations d'un compte vers l'autre. Aujourd'hui, la fonction s'arrête avant.
+- **Contrôle 7, les voyages.** `TripsWithoutProTest`, repris de `fb2648bc` et complété. Sans Pro, on peut :
+  - créer un voyage (`TransactionGroupsViewModel`) ;
+  - faire d'un groupe un voyage (`TransactionGroupDetailViewModel`) ;
+  - déplacer les dates d'un voyage (`TransactionGroupDetailViewModel`).
+
+  Aujourd'hui, la création s'arrête, et les deux modifications ouvrent la feuille de mise à niveau au lieu d'enregistrer.
+- **Contrôle 9, les analyses par étiquette et par jour.** `AnalyticsWithoutProTest` : sans Pro, un regroupement par étiquette déjà enregistré s'affiche tel quel, et le choix du jour de la semaine s'enregistre. Aujourd'hui, le premier s'affiche par catégorie, et le second est ignoré. Ce test remplace celui que `fb2648bc` ajoutait à `AnalyticsGroupingTest`. Celui-là appelait `allowedFor`, qui part avec le contrôle. Celui-ci passe par `AnalyticsViewModel`, et survit donc au retrait.
+- **Les trois contrôles et le rappel de pourboire, dans le code source.** `ComptesWithoutProTest`, sur le modèle de `QuotasWithoutProTest`, a quatre tests :
+  - aucun fichier des comptes, des groupes ni des analyses ne lit le Pro ou la feuille de mise à niveau ;
+  - aucun ne lit non plus les noms qui ne servaient qu'aux contrôles : `onNeedUpgrade`, `upgradeRequested`, `dismissUpgrade`, `tripEditNeedsPro` et `allowedFor` ;
+  - les comptes ne proposent plus de pourboire après une fusion.
+
+  Il lit le code source pour deux raisons. D'abord, les tests de l'appli ne pilotent pas les écrans, où vivent le bouton de fusion, l'interrupteur du voyage et le cadenas des analyses. Ensuite, le rappel de pourboire n'existe que dans la variante F-Droid (`BuildConfig.IS_FDROID_BUILD`), alors que la CI ne lance que les tests de la variante standard (`.github/workflows/test.yml:139`).
+- **Mesuré le 11/12/2026 sur `81b1775f`**, sous Windows, avec `:app:testStandardDebugUnitTest` :
+  - sans `@Ignore`, les neuf tests échouent, chacun sur son assertion et sans erreur de mise en place ;
+  - les tests du code source ne relèvent que des noms des trois contrôles et du rappel de pourboire, dans les fichiers de la brique ;
+  - avec un `EntitlementGate` qui répond « Pro », les cinq tests de ViewModel passent : seul le contrôle les arrête.
+
+Ce qu'un test simule est la situation d'aujourd'hui : pas de Pro. Le commit qui retire le contrôle retire aussi cette simulation.
+
 ## Note - 2026-12-11 - T03, tests de la brique quotas en attente
 
 Branche `t03-offre-pro-quotas-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Les tests de la brique `quotas` sont écrits avant le code, un par contrôle Pro qu'elle retire, et mis en attente jusqu'au commit qui retire ce contrôle.
