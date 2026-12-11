@@ -77,6 +77,22 @@ Mesuré le 07/12/2026 sur un brouillon du contrôle : sans lui, les deux cas qui
 
 Ajouté le 10/12/2026 : `BackupWebhookIntervalKeyTest`, pour le retrait de la clé de sauvegarde `webhook_interval_hours`, accepté le même jour par le mainteneur. Une ancienne sauvegarde qui porte la clé, avec une valeur, doit toujours se décoder : ce cas passe déjà et doit continuer de passer. Une sauvegarde neuve ne doit plus écrire la clé : ce cas est en attente, sous `@Ignore`, car les tests de l'appli sont en JUnit 4, et le commit qui retire la clé l'active.
 
+## Note - 2026-12-10 - Inventaire de PennyWise relevé dans le code
+
+Branche `doc-inventaire-pennywise`, documentation seule : la version ne change pas. La liste « On garde » de `perimetre.md` ne nommait que six éléments. Un inventaire mesuré le 10/12/2026 dans le code de `a507d86e`, le dernier commit de code de T02, la remplace et corrige le plan ; choix validés le même jour. Un graphe du code (graphify) a servi de carte, chaque fait vient de la lecture du code.
+
+- `docs/doni/perimetre.md` :
+  - §5 : l'inventaire de ce qu'on garde, domaine par domaine, avec ce qu'il faut savoir et la tâche qui y touche. La ligne des contacts est vérifiée dans le code : `READ_CONTACTS` ne sert qu'au réglage UPI, et le partage d'une addition n'en dépend pas. Le pourboire de la variante F-Droid et la chouette de la mascotte rejoignent ce qu'on retire ; deux points à vérifier au retrait s'ajoutent ;
+  - §4 : la ligne du crédit vise ce que Doni proposerait (D64), celle des envois exclut les exports que l'utilisateur déclenche (D63).
+- `docs/doni/decisions.md` : D63, les exports à l'initiative de l'utilisateur respectent R1 ; D64, les prêts entre proches et le partage d'une addition ne sont pas du crédit ; D65, le moteur de la mascotte reste et la chouette part ; D66, les fonctions indiennes restent tant qu'elles ne demandent ni permission ni connexion. Une question s'ouvre, P14 : dessiner Doni dans le code du moteur avant la recherche d'antériorité (D55).
+- `docs/doni/taches.md` :
+  - T24, nouvelle tâche de phase 0 : une notification non lue entre dans la liste des messages non reconnus, la santé de la capture se juge sur l'accès aux notifications, et les textes cessent de parler des SMS. T05 en dépend : sans elle, le retrait de `READ_SMS` afficherait un problème permanent sur l'accueil, les défis et le bilan ;
+  - T03 nomme les dix contrôles Pro, leurs traces visibles et le pourboire, et sa preuve teste chaque contrôle retiré ;
+  - T04 coupe l'appel du scan des SMS au contexte du chat, et écrit ce qui reste ;
+  - T05 retire le réglage UPI avec `READ_CONTACTS`, et sa fiche décide du sort du code des SMS ;
+  - T06 retire la chouette et dépend de P14 ;
+  - T10 et T17 à T22 partent de ce qui existe : textes français manquants, valeurs par défaut en roupies, alerte à 80 % de l'amont, budgets proposés à remplacer, aperçus de budget, étapes par marque contre les fermetures, saisie rapide, défis.
+
 ## Note - 2026-12-07 - Tâches menées en parallèle
 
 Branche `doc-taches-paralleles`, documentation seule : la version ne change pas. Elle reporte les propositions de relecture validées le 07/12/2026, pour qu'un second contributeur puisse mener T04 ou T07 pendant T02. Chaque fait est lu ou mesuré dans le code le même jour.

@@ -1,6 +1,6 @@
 # Périmètre de développement
 
-> Mis à jour le 7 décembre 2026. Les faits sur PennyWise viennent d'une lecture de son code faite ce jour-là ; le détail est au §5.
+> Mis à jour le 10 décembre 2026. Les faits sur PennyWise viennent de deux relevés, le 7 et le 10 décembre ; le détail est au §5.
 
 ## 1. Doni en bref
 
@@ -43,31 +43,53 @@ Si l'une de ces fonctions touche une règle non négociable (réseau, permission
 
 | Exclu | Raison |
 |---|---|
-| Crédit, prêt ou paiement fractionné, même en récompense | Règle R3 (D8, D19) |
+| Crédit, prêt ou paiement fractionné proposés par Doni, même en récompense. Noter un prêt entre proches reste permis (D64). | Règle R3 (D8, D19) |
 | Lecture des SMS par la permission `READ_SMS` | Google Play réserve cette permission à des exceptions accordées sur dossier et présentées comme temporaires ; ce n'est pas une base fiable |
 | Contacts, journal d'appels, géolocalisation | Règle R2 : la confiance est le premier message de Doni (D19) |
 | Offre Pro, achats intégrés, publicité ciblée | Règle R6 (D9) |
-| Tout envoi de données hors du téléphone | Règle R1 (D8) |
+| Tout envoi de données hors du téléphone. Un export que l'utilisateur déclenche lui-même n'en est pas un (D63). | Règle R1 (D8) |
 | Garder de l'argent ou faire des paiements | Doni suit l'argent, il n'en détient pas |
 | iOS, application web | Android seulement |
 
 ## 5. Ce qu'on garde et ce qu'on retire de PennyWise
 
-> **Relevé le 7 décembre 2026** sur la branche `main` de l'amont, juste après la v2.28.0 : arborescence (3 593 fichiers), `settings.gradle.kts`, `app/build.gradle.kts`, `AndroidManifest.xml`, `BankNotificationListenerService.kt`, `relay/README.md`, `docs/webhooks.md` et `PRIVACY.md`.
-> Ce qui vient de `PRIVACY.md` est **lu dans la documentation de l'amont, sans vérification dans le code** : on le vérifie au moment du retrait.
+> **Deux relevés.** Le tableau « On retire » date du 7 décembre 2026 : il vient de la branche `main` de l'amont, juste après la v2.28.0 (arborescence de 3 593 fichiers, `settings.gradle.kts`, `app/build.gradle.kts`, `AndroidManifest.xml`, `BankNotificationListenerService.kt`, `relay/README.md`, `docs/webhooks.md` et `PRIVACY.md`). Ce qui y vient de `PRIVACY.md` est **lu dans la documentation de l'amont** et se vérifie dans le code au moment du retrait ; la ligne des contacts l'est déjà (10 décembre).
+> L'inventaire « On garde » est **mesuré le 10 décembre 2026 dans le code** de `a507d86e`, le dernier commit de code de T02 : les sorties de données y sont déjà retirées, le reste est le code de l'amont. Les fichiers et les lignes de chaque fait sont dans la demande de fusion qui l'introduit. Il remplace la liste du 7 décembre, qui ne nommait que six éléments.
 
-Le plan initial prévoyait « fork et renommage » en une semaine. L'amont a beaucoup grandi depuis le choix de PennyWise : appli iOS, relais pour les assistants IA, webhooks, offre Pro, IA embarquée. Le fork est donc d'abord un travail de **retrait**.
+Le plan initial prévoyait « fork et renommage » en une semaine. L'amont a beaucoup grandi depuis le choix de PennyWise : appli iOS, relais pour les assistants IA, webhooks, offre Pro, IA embarquée. Le fork est donc d'abord un travail de **retrait**. Tout le reste est gardé par défaut, et une tâche qui y touche le dit.
+
+L'appli compte 47 destinations de navigation, 10 widgets, 14 tâches de fond (`Worker`) et 33 tables. Le manifeste principal déclare 12 permissions, celui de la variante standard ajoute `BILLING`, et `AD_ID` est déjà retirée.
 
 ### On garde
 
-| Élément | Pourquoi |
-|---|---|
-| Le module `parser-core` entier, y compris les quelque 190 analyseurs étrangers | Kotlin pur et déjà testé. Les analyseurs étrangers ne servent qu'à leurs propres expéditeurs ; les garder facilite les fusions avec l'amont (D46). |
-| `BankNotificationListenerService` et `BankNotificationConfig` | Le cœur de la capture : une liste blanche d'applis, puis un alias d'expéditeur, puis le choix de l'analyseur par `BankParserFactory`. |
-| Room, les budgets avec allocation par jour, les objectifs | La base des plafonds et de l'épargne. |
-| `core:designsystem` | À adapter au thème Doni (T11). |
-| `shared` et `feature:learnedcategories` | Utilisés par l'appli Android ; à confirmer au retrait d'iOS (T04). |
-| Les « Hard Constraints » d'`AGENTS.md`, `init.sh` et la CI de l'amont | Garde-fous déjà en place : un montant porte toujours sa devise, aucune donnée personnelle dans le code, migrations testées sur Android 8. Doni étend la CI à chaque commit de chaque branche et remplace la règle de version (T01). |
+| Domaine | Ce qui existe | À savoir | Tâche qui y touche |
+|---|---|---|---|
+| Capture | Notifications des applis bancaires connues : `BankNotificationListenerService`, liste blanche et alias de `BankNotificationConfig`, choix de l'analyseur par `BankParserFactory`, reprise après échec (`BankNotificationRetryWorker`), dédoublonnage avec les SMS | Le cœur de Doni. Une notification qu'aucun analyseur ne lit est seulement notée dans `bank_notifications`. | T12 à T15, T24 |
+| Capture | Applis suivies, choisies par l'utilisateur (#994), et modèles appris (#279) : une notification lue par un modèle appris ou par l'extracteur générique est proposée, jamais enregistrée d'office | L'extracteur générique (`GenericTransactionExtractor`) ne lit que l'anglais et les montants écrits « 1,234.56 ». | T24 |
+| Capture | Messages non reconnus et apprentissage d'un modèle (`TeachMessageSheet`, ouvert depuis leur liste) | Alimentés par les SMS et les applis suivies seulement. | T24 |
+| Capture | Santé de la capture : bilan (`SmsCheckup`), accès en arrière-plan (`BackgroundAccess`), widget de bilan, carte de l'accueil, bandeau des défis | `trackingProblem` ne connaît que l'accès aux SMS et la restriction d'arrière-plan. L'accès aux notifications est affiché, sans alerte. | T24, T20 |
+| Saisie | Formulaire d'ajout ; saisie rapide (feuille, activité, tuile des réglages rapides, widget « ajouter ») ; automatisation (`AddAutomationActivity`, qui ouvre le formulaire prérempli) ; texte partagé vers l'appli | La saisie rapide se sert aussi de la voix, retirée en T04. | T16, T21 |
+| Saisie | Détail d'une opération : modification, reçus (photo, PDF), partage, groupes ; partage d'une addition (`SplitBill`) | Noms saisis ou choisis par le sélecteur de contacts du système, sans `READ_CONTACTS` (D64). | T16 |
+| Organisation | Catégories, règles automatiques, étiquettes, catégories apprises (`feature:learnedcategories`), correspondances de marchands | Pro : 3 règles. | T03 |
+| Plan | Budgets : groupes, périodes, allocation par jour, report du reste ; plafonds passés figés chaque mois (`budget_month_snapshots`) ; alertes à 80 %, tant que moins de 80 % de la période est écoulée, puis au dépassement ; alerte de solde bas (`MoneyAlertWorker`) | La base des plafonds. | T17, T19 |
+| Plan | Budgets proposés (`createSmartDefaults`) | Montants fixes en roupies, multipliés par 0,012 hors de l'INR : 60 F pour les repas. L'historique n'est pas lu. | T18 |
+| Plan | Factures et abonnements avec rappels ; opérations récurrentes | Pro : 1 modèle récurrent. | T03 |
+| Plan | Objectifs, avec deux widgets | Pro : 1 objectif actif. | T03 |
+| Plan | Défis « jours sans dépense » et « une semaine sans une catégorie », avec widget et célébration | Deux sortes, écrites dans le code. | T22 |
+| Plan | Prêts et dettes entre proches, remboursements (D64) ; voyages | Pro : voyages. | T03 |
+| Analyse | Analyses par catégorie, marchand, compte, étiquette et jour de la semaine ; calendrier des dépenses ; patrimoine ; historique des soldes ; cartes de crédit | Pro : étiquette et jour de la semaine. | T03 |
+| Analyse | 10 sortes d'aperçus : budget dépassé, budget en voie de l'être (avec la somme par jour qui permet d'y rester), budgets tenus, hausse d'une catégorie, taux d'épargne, grosse dépense, prix d'un abonnement changé, utilisation d'une carte, mois que couvre l'argent disponible, factures à venir ; bilans de la semaine, du mois et de l'année ; résumés quotidien et hebdomadaire | Aucune IA. Pro : rapport PDF. | T03, T19 |
+| Analyse | Conscience : une remarque après une opération captée, 8 sortes, limitée aux repas, aux loisirs et aux achats | Ses 157 textes existent en anglais et en arabe seulement. Base des leçons « au bon moment » (§3). | T10 |
+| Engagement | 3 sortes de succès (opérations notées, mois suivis d'affilée, objectifs atteints) ; studio de partage | Base de la gamification (§3). La carte de partage imprime l'adresse de l'amont. | T06 |
+| Ambiance | Moteur de la mascotte (humeurs, formes, regard), célébrations, apparence | Le personnage actuel est la chouette de PennyWise (D65, P14). | T06, T11 |
+| Données | Sauvegarde chiffrée et restauration ; sauvegarde programmée dans un dossier choisi ; export CSV (D63) | Pro : sauvegarde programmée, CSV au-delà de 100 lignes par mois. | T03 |
+| Données | Import de relevés : PDF de GPay, ICICI, Paytm, PhonePe et Slice ; XLSX et CSV de toute banque, par correspondance de colonnes (D66) | Pro : 1 import par mois. | T03 |
+| Données | Profils, comptes, fusion de comptes en double, comptes ignorés ; plusieurs devises, avec des taux saisis à la main (`feature:exchangerates`) | Pro : fusion de comptes. | T03 |
+| Sécurité | Verrouillage biométrique, montants masqués | | |
+| Socle | Le module `parser-core` entier, y compris ses quelque 185 analyseurs étrangers | Kotlin pur et déjà testé. Les analyseurs étrangers ne servent qu'à leurs propres expéditeurs ; les garder facilite les fusions avec l'amont (D46). | T12 à T15 |
+| Socle | `core:designsystem` | À adapter au thème Doni. | T11 |
+| Socle | `shared` | Utilisé par l'appli Android ; son code de relais part avec iOS. | T04 |
+| Socle | Les « Hard Constraints » d'`AGENTS.md`, `init.sh` et la CI de l'amont | Garde-fous déjà en place : un montant porte toujours sa devise, aucune donnée personnelle dans le code, migrations testées sur Android 8. Doni étend la CI à chaque commit de chaque branche et remplace la règle de version. | T01, T07 |
 
 ### On retire
 
@@ -81,10 +103,11 @@ Le plan initial prévoyait « fork et renommage » en une semaine. L'amont a bea
 | Taux de change en ligne | `ExchangeRateProvider`, appel à `open.er-api.com`. L'écran `feature:exchangerates` reste : il liste chaque paire des devises de l'utilisateur, et l'on y saisit ses propres taux. | Règle R1, et le franc CFA est à parité fixe avec l'euro. | `PRIVACY.md`, puis le code (mesuré le 07/12/2026, [#3](https://github.com/auceps-dev-team/Doni/issues/3)) |
 | Offre Pro et Google Play Billing | Dépendance `billing-ktx` (variante standard) | Règle R6 (D9). | `build.gradle.kts` |
 | Lecture des SMS | Permissions `READ_SMS`, `RECEIVE_SMS` | Règle R2 et politique de Google Play. | Manifeste |
-| Recherche dans les contacts | Permission `READ_CONTACTS`, qui sert à une fonction indienne (UPI) | Règle R2. | Manifeste, `PRIVACY.md` |
+| Noms des contacts à la place des identifiants UPI | Permission `READ_CONTACTS`, qui ne sert qu'à ce réglage indien, désactivé par défaut (`ContactsResolver`). Le partage d'une addition n'en dépend pas (D64). | Règle R2. | Manifeste, `PRIVACY.md`, puis le code (mesuré le 10/12/2026) |
+| Pourboire de la variante F-Droid | `SupportDevelopment` : copier l'identifiant UPI du développeur de l'amont, ou le payer en roupies par UPI, depuis les réglages, l'export, la gestion des comptes et l'import de relevés | Un paiement à l'amont, sous sa marque, sans objet pour Doni ; il part avec l'offre Pro (D66). | Code (mesuré le 10/12/2026) |
 | Appli iOS et site web | `iosApp/`, `pennywise-web/` ; le workflow `ios-tests.yml` est déjà retiré (T01) | Doni est Android seulement. | Arborescence |
 | Scripts des fonctions retirées | `scripts/content-mine/` (brouillons de messages promotionnels pour PennyWise), `scripts/chat-eval/` et `scripts/check_qwen_chat_template.py` (assistant IA), `scripts/sync-ios-bank-logos.py` (iOS) | Ils servent des fonctions ou une promotion que Doni n'a pas. | Relevé des en-têtes le 07/12/2026 |
-| Marque PennyWise | Nom, logo, bannière, `fastlane/` (fiche Play), `funding.json`, `.github/FUNDING.yml`, `crowdin.yml` et `crowdin/` ; le workflow Crowdin est déjà retiré (T01) | `TRADEMARKS.md` de l'amont. | Arborescence |
+| Marque PennyWise | Nom, logo, bannière, chouette de la mascotte (`MascotShape.Owl`, D65), `fastlane/` (fiche Play), `funding.json`, `.github/FUNDING.yml`, `crowdin.yml` et `crowdin/` ; le workflow Crowdin est déjà retiré (T01) | `TRADEMARKS.md` de l'amont. | Arborescence ; la chouette, dans le code (mesuré le 10/12/2026) |
 | Chaîne de publication de PennyWise | `scripts/release.sh`, `scripts/release-notes/`, `scripts/upload-play.sh`, `scripts/test-release-guard.sh`, `docs/RELEASE.md` : **retirés en T01** | Elle fixait la version elle-même, contrairement à la règle de version de Doni (D57). La publication de Doni vient avec T23. | Code |
 
 **À vérifier au moment du retrait**
@@ -92,6 +115,8 @@ Le plan initial prévoyait « fork et renommage » en une semaine. L'amont a bea
 - `INTERNET`, `CHANGE_NETWORK_STATE` et `FOREGROUND_SERVICE_CONNECTED_DEVICE` servent-elles encore à autre chose qu'aux fonctions retirées ? Si ce n'est pas le cas, le MVP se passe de toute permission réseau (D45).
 - Les mises à jour intégrées de Google Play (variante standard) passent par les services Play : il faut confirmer qu'elles n'exigent pas la permission `INTERNET` dans l'appli.
 - Le parseur `OrangeMoneyJordanParser` existe déjà dans l'amont : il ne doit jamais prendre en charge un message ivoirien, et inversement (T12).
+- Le sélecteur de contacts du partage d'une addition marche sans `READ_CONTACTS` d'après le code : à confirmer sur un appareil après T05.
+- Les permissions que les bibliothèques ajoutent au manifeste fusionné ne figurent pas dans l'inventaire du 10 décembre : la preuve de T05 les lit sur l'APK.
 
 ## 6. Hypothèses à mesurer avant d'écrire les analyseurs
 
