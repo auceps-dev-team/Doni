@@ -36,24 +36,13 @@
     <string name="unrecognized_title">SMS non reconnu</string>
     <string name="unrecognized_back">Précédent</string>
     <string name="unrecognized_header_title">Messages bancaires non reconnus</string>
-    <string name="unrecognized_header_body">Ces messages provenant de banques potentielles n\'ont pas pu être analysés automatiquement. Aidez à améliorer PennyWise en les signalant afin que nous puissions ajouter le support pour plus de banques.</string>
-    <string name="unrecognized_show_reported">Afficher les signalés</string>
-    <plurals name="unrecognized_new_count">
-        <item quantity="one">%1$d nouveau</item>
-        <item quantity="other">%1$d nouveau</item>
-    </plurals>
-    <plurals name="unrecognized_reported_count">
-        <item quantity="one">%1$d signalé</item>
-        <item quantity="other">%1$d signalé</item>
-    </plurals>
+    <string name="unrecognized_header_body">Ces messages, qui semblent venir de banques, n\'ont pas pu être lus automatiquement. Apprenez à l\'appli à lire leur format, ou supprimez-les.</string>
     <string name="unrecognized_empty_title">Tous les messages sont reconnus</string>
     <string name="unrecognized_empty_body">Aucun message bancaire non reconnu trouvé</string>
     <string name="unrecognized_delete_title">Supprimer le message</string>
     <string name="unrecognized_delete_body">Êtes-vous sûr de vouloir supprimer ce message non reconnu ? Cette action ne peut pas être annulée.</string>
     <string name="unrecognized_delete">Supprimez</string>
     <string name="unrecognized_cancel">Abandonner</string>
-    <string name="unrecognized_reported_badge">Signalé</string>
-    <string name="unrecognized_report">Rapporter</string>
     <string name="unrecognized_suggestion">Ressemble à : %1$s</string>
     <string name="unrecognized_suggestion_debit">Débit de %1$s</string>
     <string name="unrecognized_suggestion_credit">Crédit de %1$s</string>

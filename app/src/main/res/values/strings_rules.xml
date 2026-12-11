@@ -44,24 +44,13 @@
     <string name="unrecognized_title">Unrecognized SMS</string>
     <string name="unrecognized_back">Back</string>
     <string name="unrecognized_header_title">Unrecognized Bank Messages</string>
-    <string name="unrecognized_header_body">These messages from potential banks couldn\'t be automatically parsed. Help improve PennyWise by reporting them so we can add support for more banks.</string>
-    <string name="unrecognized_show_reported">Show Reported</string>
-    <plurals name="unrecognized_new_count">
-        <item quantity="one">%1$d new</item>
-        <item quantity="other">%1$d new</item>
-    </plurals>
-    <plurals name="unrecognized_reported_count">
-        <item quantity="one">%1$d reported</item>
-        <item quantity="other">%1$d reported</item>
-    </plurals>
+    <string name="unrecognized_header_body">These messages from potential banks couldn\'t be read automatically. Teach the app their format, or delete them.</string>
     <string name="unrecognized_empty_title">All messages recognized</string>
     <string name="unrecognized_empty_body">No unrecognized bank messages found</string>
     <string name="unrecognized_delete_title">Delete Message</string>
     <string name="unrecognized_delete_body">Are you sure you want to delete this unrecognized message? This action cannot be undone.</string>
     <string name="unrecognized_delete">Delete</string>
     <string name="unrecognized_cancel">Cancel</string>
-    <string name="unrecognized_reported_badge">Reported</string>
-    <string name="unrecognized_report">Report</string>
     <string name="unrecognized_suggestion">Looks like: %1$s</string>
     <string name="unrecognized_suggestion_debit">%1$s debit</string>
     <string name="unrecognized_suggestion_credit">%1$s credit</string>

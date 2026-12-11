@@ -96,7 +96,7 @@ class BudgetInvestmentsTest {
     // XYZ has never had a rate.
     private fun budgets(repo: BudgetGroupRepository, unified: Boolean, month: YearMonth = this.month): BudgetGroupSpending = runBlocking {
         val conversion = mockk<CurrencyConversionService> {
-            coEvery { convertAmountOrNull(any(), any(), any(), any()) } answers { firstArg<BigDecimal>().takeIf { secondArg<String>() != "XYZ" } }
+            coEvery { convertAmountOrNull(any(), any(), any()) } answers { firstArg<BigDecimal>().takeIf { secondArg<String>() != "XYZ" } }
             every { getAllRatesFlow() } returns flowOf(emptyList())
         }
         val prefs = mockk<CurrencyPreferences> {

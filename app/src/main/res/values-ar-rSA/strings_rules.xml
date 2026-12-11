@@ -47,32 +47,12 @@
     <string name="unrecognized_title">رسائل لم يُتعرّف عليها</string>
     <string name="unrecognized_back">الرجوع</string>
     <string name="unrecognized_header_title">رسائل البنوك غير المعروفة</string>
-    <string name="unrecognized_header_body">تعذّر تحليل هذه الرسائل تلقائيًا، ويُرجَّح أنها من بنوك. ساعد في تحسين PennyWise بالإبلاغ عنها لنضيف دعم مزيد من البنوك.</string>
-    <string name="unrecognized_show_reported">عرض المُبلَّغ عنها</string>
-    <plurals name="unrecognized_new_count">
-        <item quantity="zero">%1$d جديدة</item>
-        <item quantity="one">%1$d جديدة</item>
-        <item quantity="two">جديدتان</item>
-        <item quantity="few">%1$d جديدة</item>
-        <item quantity="many">%1$d جديدة</item>
-        <item quantity="other">%1$d جديدة</item>
-    </plurals>
-    <plurals name="unrecognized_reported_count">
-        <item quantity="zero">%1$d مُبلَّغ عنها</item>
-        <item quantity="one">%1$d مُبلَّغ عنها</item>
-        <item quantity="two">مُبلَّغ عنهما</item>
-        <item quantity="few">%1$d مُبلَّغ عنها</item>
-        <item quantity="many">%1$d مُبلَّغ عنها</item>
-        <item quantity="other">%1$d مُبلَّغ عنها</item>
-    </plurals>
     <string name="unrecognized_empty_title">تم التعرف على جميع الرسائل</string>
     <string name="unrecognized_empty_body">لم يتم العثور على رسائل مصرفية غير معترف بها</string>
     <string name="unrecognized_delete_title">حذف الرسالة</string>
     <string name="unrecognized_delete_body">هل أنت متأكد من أنك تريد حذف هذه الرسالة غير المعروفة؟ لا يمكن التراجع عن هذا الإجراء.</string>
     <string name="unrecognized_delete">حذف</string>
     <string name="unrecognized_cancel">إلغاء</string>
-    <string name="unrecognized_reported_badge">تم الإبلاغ</string>
-    <string name="unrecognized_report">إبلاغ</string>
     <string name="unrecognized_suggestion">يبدو أنها: %1$s</string>
     <string name="unrecognized_suggestion_debit">خصم %1$s</string>
     <string name="unrecognized_suggestion_credit">إيداع %1$s</string>

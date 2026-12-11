@@ -1,5 +1,5 @@
 #!/bin/bash
-# Self-tests of the Doni CI checks (scripts/doni/check-*.sh). Each check must pass
+# Self-tests of the Doni CI checks (scripts/doni/check-*). Each check must pass
 # on a good input and fail on a bad one: a check never seen failing proves nothing.
 # Everything runs in throwaway repos, isolated from the user's git config.
 # Run: bash scripts/doni/test-checks.sh
@@ -108,8 +108,65 @@ test_check_version() {
   expect fail "check-version: no version in CHANGELOG.md" bash "$DIR/check-version.sh" "$repo"
 }
 
+# make_apk <path> [<entry>=<encoding>:<text>]...: writes a zip like an APK, with
+# deflated entries, so a check that greps the raw file instead of reading the
+# entries finds nothing.
+make_apk() {
+  python3 - "$@" <<'EOF'
+import sys, zipfile
+path, *entries = sys.argv[1:]
+with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as apk:
+    for entry in entries:
+        name, _, spec = entry.partition("=")
+        encoding, _, text = spec.partition(":")
+        apk.writestr(name, text.encode(encoding))
+EOF
+}
+
+test_check_apk_hosts() {
+  local dir="$TMP/apk" check="$DIR/check-apk-hosts.py"
+  local hosts="$dir/hosts.txt" dex="classes.dex=utf-8:const-string"
+  mkdir -p "$dir"
+  printf '# Removed services\nrelay.banned.test   # T00: example\nfiles-1234.cdn.test\n' >"$hosts"
+
+  make_apk "$dir/clean.apk" "$dex https://allowed.test/" "resources.arsc=utf-8:Hello"
+  expect pass "check-apk-hosts: no forbidden host" python3 "$check" "$hosts" "$dir/clean.apk"
+
+  make_apk "$dir/dex.apk" "$dex https://relay.banned.test/connect"
+  expect fail "check-apk-hosts: a host in a compressed dex" python3 "$check" "$hosts" "$dir/dex.apk"
+
+  make_apk "$dir/utf16.apk" "$dex" "resources.arsc=utf-16-le:https://relay.banned.test"
+  expect fail "check-apk-hosts: a host in UTF-16LE" python3 "$check" "$hosts" "$dir/utf16.apk"
+
+  make_apk "$dir/upper.apk" "$dex https://RELAY.Banned.TEST"
+  expect fail "check-apk-hosts: a host in capitals" python3 "$check" "$hosts" "$dir/upper.apk"
+
+  make_apk "$dir/sub.apk" "$dex wss://eu.relay.banned.test"
+  expect fail "check-apk-hosts: a subdomain of a host" python3 "$check" "$hosts" "$dir/sub.apk"
+
+  # OkHttp's public suffix list holds bare "r2.dev" (measured on 07/12/2026): a
+  # parent domain alone must not fail the check.
+  make_apk "$dir/suffix.apk" "$dex" "assets/PublicSuffixDatabase.list=utf-8:cdn.test"
+  expect pass "check-apk-hosts: a parent domain alone" python3 "$check" "$hosts" "$dir/suffix.apk"
+
+  expect fail "check-apk-hosts: the second APK holds a host" \
+    python3 "$check" "$hosts" "$dir/clean.apk" "$dir/dex.apk"
+
+  make_apk "$dir/nodex.apk" "resources.arsc=utf-8:Hello"
+  expect fail "check-apk-hosts: an APK without dex" python3 "$check" "$hosts" "$dir/nodex.apk"
+
+  printf 'not a zip\n' >"$dir/broken.apk"
+  expect fail "check-apk-hosts: a file that is not a zip" python3 "$check" "$hosts" "$dir/broken.apk"
+  expect fail "check-apk-hosts: a missing APK" python3 "$check" "$hosts" "$dir/missing.apk"
+  expect fail "check-apk-hosts: no APK given" python3 "$check" "$hosts"
+
+  printf '# nothing yet\n\n' >"$dir/empty.txt"
+  expect fail "check-apk-hosts: an empty host list" python3 "$check" "$dir/empty.txt" "$dir/clean.apk"
+}
+
 test_check_changelog
 test_check_pending_tests
 test_check_version
+test_check_apk_hosts
 
 exit "$FAILED"

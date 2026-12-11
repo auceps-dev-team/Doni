@@ -38,28 +38,12 @@
     <string name="unrecognized_title">Нераспазнаныя SMS</string>
     <string name="unrecognized_back">Назад</string>
     <string name="unrecognized_header_title">Нераспазнаныя банкаўскія паведамленні</string>
-    <string name="unrecognized_header_body">Гэтыя паведамленні ад магчымых банкаў не ўдалося разабраць аўтаматычна. Дапамажыце палепшыць PennyWise: паведаміце пра іх, і мы дададзім падтрымку новых банкаў.</string>
-    <string name="unrecognized_show_reported">Паказаць адпраўленыя</string>
-    <plurals name="unrecognized_new_count">
-        <item quantity="one">Новых: %1$d</item>
-        <item quantity="few">Новых: %1$d</item>
-        <item quantity="many">Новых: %1$d</item>
-        <item quantity="other">Новых: %1$d</item>
-    </plurals>
-    <plurals name="unrecognized_reported_count">
-        <item quantity="one">Адпраўлена: %1$d</item>
-        <item quantity="few">Адпраўлена: %1$d</item>
-        <item quantity="many">Адпраўлена: %1$d</item>
-        <item quantity="other">Адпраўлена: %1$d</item>
-    </plurals>
     <string name="unrecognized_empty_title">Усе паведамленні распазнаны</string>
     <string name="unrecognized_empty_body">Нераспазнаных банкаўскіх паведамленняў няма</string>
     <string name="unrecognized_delete_title">Выдаліць паведамленне</string>
     <string name="unrecognized_delete_body">Сапраўды выдаліць гэтае нераспазнанае паведамленне? Гэта дзеянне нельга адрабіць.</string>
     <string name="unrecognized_delete">Выдаліць</string>
     <string name="unrecognized_cancel">Скасаваць</string>
-    <string name="unrecognized_reported_badge">Адпраўлена</string>
-    <string name="unrecognized_report">Паведаміць</string>
     <string name="unrecognized_suggestion">Падобна на: %1$s</string>
     <string name="unrecognized_suggestion_debit">Спісанне %1$s</string>
     <string name="unrecognized_suggestion_credit">Залічэнне %1$s</string>

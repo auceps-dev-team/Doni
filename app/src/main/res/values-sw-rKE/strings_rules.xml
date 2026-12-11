@@ -36,24 +36,12 @@
     <string name="unrecognized_title">SMS Zisizotambuliwa</string>
     <string name="unrecognized_back">Rudi</string>
     <string name="unrecognized_header_title">Ujumbe wa Benki Usiotambuliwa</string>
-    <string name="unrecognized_header_body">Ujumbe huu kutoka kwa benki zinazowezekana haukuweza kusomwa moja kwa moja. Saidia kuboresha PennyWise kwa kuuripoti ili tuongeze benki zaidi.</string>
-    <string name="unrecognized_show_reported">Onyesha Zilizoripotiwa</string>
-    <plurals name="unrecognized_new_count">
-        <item quantity="one">%1$d mpya</item>
-        <item quantity="other">%1$d mpya</item>
-    </plurals>
-    <plurals name="unrecognized_reported_count">
-        <item quantity="one">%1$d imeripotiwa</item>
-        <item quantity="other">%1$d zimeripotiwa</item>
-    </plurals>
     <string name="unrecognized_empty_title">Ujumbe wote umetambuliwa</string>
     <string name="unrecognized_empty_body">Hakuna ujumbe wa benki usiotambuliwa</string>
     <string name="unrecognized_delete_title">Futa Ujumbe</string>
     <string name="unrecognized_delete_body">Una uhakika unataka kufuta ujumbe huu usiotambuliwa? Hatua hii haiwezi kutenduliwa.</string>
     <string name="unrecognized_delete">Futa</string>
     <string name="unrecognized_cancel">Ghairi</string>
-    <string name="unrecognized_reported_badge">Imeripotiwa</string>
-    <string name="unrecognized_report">Ripoti</string>
     <string name="unrecognized_suggestion">Inaonekana kama: %1$s</string>
     <string name="unrecognized_suggestion_debit">%1$s zimetoka</string>
     <string name="unrecognized_suggestion_credit">%1$s zimeingia</string>

@@ -1,8 +1,6 @@
 package com.pennywiseai.tracker.presentation.transactions
 
 import android.animation.ValueAnimator
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -14,7 +12,6 @@ import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Savings
 import androidx.compose.material.icons.outlined.Storefront
@@ -28,7 +25,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -210,8 +206,6 @@ fun TransactionDetailScreen(
         }
     }
 
-    val context = LocalContext.current
-
     val scrollBehaviorSmall = TopAppBarDefaults.pinnedScrollBehavior()
     val scrollBehaviorLarge = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val hazeState = remember { HazeState() }
@@ -229,10 +223,6 @@ fun TransactionDetailScreen(
     // "More from" names the merchant as the header does (alias first); the list searches the raw name.
     val merchantDisplay = LocalMerchantDisplay.current
     val merchantAlias by viewModel.currentMerchantAlias.collectAsStateWithLifecycle()
-    val reportMistake: () -> Unit = {
-        val reportUrl = viewModel.getReportUrl()
-        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(reportUrl))) }
-    }
 
     Scaffold(
         // Only the editor has a collapsing bar that consumes scroll.
@@ -352,14 +342,6 @@ fun TransactionDetailScreen(
                             onClick = {
                                 dismiss()
                                 transaction?.let { onDuplicateTransaction(it.id) }
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.txn_detail_report_mistake)) },
-                            leadingIcon = { Icon(Icons.Outlined.Flag, contentDescription = null) },
-                            onClick = {
-                                dismiss()
-                                reportMistake()
                             }
                         )
                         DropdownMenuItem(

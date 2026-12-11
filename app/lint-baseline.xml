@@ -312,17 +312,6 @@
     <issue
         id="StartActivityAndCollapseDeprecated"
         message="TileService#startActivityAndCollapse(Intent) is deprecated. Use TileService#startActivityAndCollapse(PendingIntent) instead."
-        errorLine1="            startActivityAndCollapse(intent)"
-        errorLine2="                                     ~~~~~~">
-        <location
-            file="src/main/java/com/pennywiseai/tracker/aiaccess/AiSessionTileService.kt"
-            line="47"
-            column="38"/>
-    </issue>
-
-    <issue
-        id="StartActivityAndCollapseDeprecated"
-        message="TileService#startActivityAndCollapse(Intent) is deprecated. Use TileService#startActivityAndCollapse(PendingIntent) instead."
         errorLine1="                startActivityAndCollapse(intent)"
         errorLine2="                                         ~~~~~~">
         <location
@@ -749,27 +738,7 @@
             column="86"/>
     </issue>
 
-    <issue
-        id="NetworkSecurityConfig"
-        message="Missing `includeSubdomains` attribute"
-        errorLine1="        &lt;domain>localhost&lt;/domain>"
-        errorLine2="         ~~~~~~">
-        <location
-            file="src/main/res/xml/network_security_config.xml"
-            line="5"
-            column="10"/>
-    </issue>
 
-    <issue
-        id="NetworkSecurityConfig"
-        message="Missing `includeSubdomains` attribute"
-        errorLine1="        &lt;domain>127.0.0.1&lt;/domain>"
-        errorLine2="         ~~~~~~">
-        <location
-            file="src/main/res/xml/network_security_config.xml"
-            line="6"
-            column="10"/>
-    </issue>
 
     <issue
         id="NonObservableLocale"
@@ -3028,94 +2997,6 @@
 
     <issue
         id="MissingQuantity"
-        message="For locale &quot;es&quot; (Spanish) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_new_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-es/strings_rules.xml"
-            line="41"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;fr&quot; (French) the following quantity should also be defined: `many` (e.g. &quot;1000000 de jours&quot;)"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_new_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-fr-rFR/strings_rules.xml"
-            line="41"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_new_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rBR/strings_rules.xml"
-            line="41"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_new_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rPT/strings_rules.xml"
-            line="41"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;es&quot; (Spanish) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_reported_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-es/strings_rules.xml"
-            line="45"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;fr&quot; (French) the following quantity should also be defined: `many` (e.g. &quot;1000000 de jours&quot;)"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_reported_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-fr-rFR/strings_rules.xml"
-            line="45"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_reported_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rBR/strings_rules.xml"
-            line="45"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;unrecognized_reported_count&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rPT/strings_rules.xml"
-            line="45"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="MissingQuantity"
         message="For locale &quot;fr&quot; (French) the following quantity should also be defined: `many` (e.g. &quot;1000000 de jours&quot;)"
         errorLine1="    &lt;plurals name=&quot;import_statement_confirm&quot;>"
         errorLine2="    ^">
@@ -4027,93 +3908,13 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;es&quot; (Spanish) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;webhooks_history_batches&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-es/strings_settings.xml"
-            line="321"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;fr&quot; (French) the following quantity should also be defined: `many` (e.g. &quot;1000000 de jours&quot;)"
-        errorLine1="    &lt;plurals name=&quot;webhooks_history_batches&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-fr-rFR/strings_settings.xml"
-            line="323"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;webhooks_history_batches&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rBR/strings_settings.xml"
-            line="327"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;webhooks_history_batches&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rPT/strings_settings.xml"
-            line="327"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;es&quot; (Spanish) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;webhooks_editor_auto_on_warning&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-es/strings_settings.xml"
-            line="331"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;fr&quot; (French) the following quantity should also be defined: `many` (e.g. &quot;1000000 de jours&quot;)"
-        errorLine1="    &lt;plurals name=&quot;webhooks_editor_auto_on_warning&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-fr-rFR/strings_settings.xml"
-            line="333"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;webhooks_editor_auto_on_warning&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rBR/strings_settings.xml"
-            line="337"
-            column="5"/>
-    </issue>
 
-    <issue
-        id="MissingQuantity"
-        message="For locale &quot;pt&quot; (Portuguese) the following quantity should also be defined: `many`"
-        errorLine1="    &lt;plurals name=&quot;webhooks_editor_auto_on_warning&quot;>"
-        errorLine2="    ^">
-        <location
-            file="src/main/res/values-pt-rPT/strings_settings.xml"
-            line="337"
-            column="5"/>
-    </issue>
 
     <issue
         id="MissingQuantity"
@@ -5019,17 +4820,6 @@
 
     <issue
         id="MissingTranslation"
-        message="&quot;ai_session_tile&quot; is not translated in &quot;cs&quot; (Czech), &quot;ar&quot; (Arabic), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;ai_session_tile&quot;>PennyWise AI&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="14"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
         message="&quot;dock_result_new&quot; is not translated in &quot;cs&quot; (Czech), &quot;ar&quot; (Arabic), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
         errorLine1="    &lt;string name=&quot;dock_result_new&quot;>+%1$d&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
@@ -5124,83 +4914,6 @@
         <location
             file="src/main/res/values/strings_accounts.xml"
             line="276"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;ai_access_intro&quot; is not translated in &quot;cs&quot; (Czech), &quot;ar&quot; (Arabic), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;ai_access_intro&quot;>Ask Claude, ChatGPT or another AI app about your spending, or open the dashboard on a computer. They can read your transactions, balances and subscriptions only while an AI session is on, and change nothing unless you allow it below.&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_ai_access.xml"
-            line="10"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;ai_access_session_minutes&quot; is not translated in &quot;cs&quot; (Czech), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;ai_access_session_minutes&quot;>%d min&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_ai_access.xml"
-            line="16"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;ai_access_extend&quot; is not translated in &quot;cs&quot; (Czech), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;ai_access_extend&quot;>+15 min&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_ai_access.xml"
-            line="19"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;ai_access_allow_changes_title&quot; is not translated in &quot;cs&quot; (Czech), &quot;ar&quot; (Arabic), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;ai_access_allow_changes_title&quot;>Let AI apps make changes&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_ai_access.xml"
-            line="43"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;ai_access_allow_changes_body&quot; is not translated in &quot;cs&quot; (Czech), &quot;ar&quot; (Arabic), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;ai_access_allow_changes_body&quot;>Connected apps can create categories and rules, set a merchant\&apos;s category or display name, and re-file a merchant\&apos;s past transactions. They can\&apos;t delete transactions or edit amounts.&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_ai_access.xml"
-            line="44"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;ai_access_privacy&quot; is not translated in &quot;cs&quot; (Czech), &quot;ar&quot; (Arabic), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;ai_access_privacy&quot;>Your data stays on your phone. During an AI session, the AI app\&apos;s questions pass through the relay to your phone and the answers go back the same way. The relay never stores or logs them. The AI app\&apos;s provider (for example Anthropic or OpenAI) sees the answers it receives.\n\nConnected apps can search your whole history across all profiles, including payee names on transfers. They never get SMS text, full account numbers or reference numbers. They can only change data while Let AI apps make changes is on.&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_ai_access.xml"
-            line="45"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;ai_session_notification_connected_changes&quot; is not translated in &quot;cs&quot; (Czech), &quot;ar&quot; (Arabic), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;ai_session_notification_connected_changes&quot;>Connected · changes allowed&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_ai_access.xml"
-            line="67"
             column="13"/>
     </issue>
 
@@ -7866,16 +7579,6 @@
             column="13"/>
     </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;settings_webhooks_title&quot; is not translated in &quot;de&quot; (German), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;settings_webhooks_title&quot;>Webhooks&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="265"
-            column="13"/>
-    </issue>
 
     <issue
         id="MissingTranslation"
@@ -8328,82 +8031,12 @@
             column="13"/>
     </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;webhooks_title&quot; is not translated in &quot;de&quot; (German), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;webhooks_title&quot;>Webhooks&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="371"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;webhooks_history_meta&quot; is not translated in &quot;cs&quot; (Czech), &quot;ar&quot; (Arabic), &quot;de&quot; (German), &quot;hi&quot; (Hindi), &quot;be&quot; (Belarusian), &quot;ru&quot; (Russian), &quot;pt&quot; (Portuguese), &quot;sw&quot; (Swahili), &quot;th&quot; (Thai), &quot;ne&quot; (Nepali), &quot;fr&quot; (French), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;webhooks_history_meta&quot;>%1$s · %2$s&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="410"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;webhooks_reason_manual&quot; is not translated in &quot;pt&quot; (Portuguese) or &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;webhooks_reason_manual&quot;>Manual&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="415"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;webhooks_reason_test&quot; is not translated in &quot;de&quot; (German) or &quot;fr&quot; (French)"
-        errorLine1="    &lt;string name=&quot;webhooks_reason_test&quot;>Test&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="418"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;webhooks_editor_name&quot; is not translated in &quot;de&quot; (German)"
-        errorLine1="    &lt;string name=&quot;webhooks_editor_name&quot;>Name&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="421"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;webhooks_data_transactions&quot; is not translated in &quot;fr&quot; (French)"
-        errorLine1="    &lt;string name=&quot;webhooks_data_transactions&quot;>Transactions&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="433"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="MissingTranslation"
-        message="&quot;webhooks_data_budgets&quot; is not translated in &quot;de&quot; (German) or &quot;fr&quot; (French)"
-        errorLine1="    &lt;string name=&quot;webhooks_data_budgets&quot;>Budgets&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="434"
-            column="13"/>
-    </issue>
 
     <issue
         id="MissingTranslation"
@@ -8781,39 +8414,6 @@
 
     <issue
         id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;left&quot;): This should probably be a plural rather than a string"
-        errorLine1="    &lt;string name=&quot;ai_access_session_on&quot;>On · %1$d:%2$02d left&lt;/string>"
-        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_ai_access.xml"
-            line="17"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;left&quot;): This should probably be a plural rather than a string"
-        errorLine1="    &lt;string name=&quot;ai_access_session_connecting&quot;>Connecting… · %1$d:%2$02d left&lt;/string>"
-        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_ai_access.xml"
-            line="18"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;left&quot;): This should probably be a plural rather than a string"
-        errorLine1="    &lt;string name=&quot;ai_access_code_left&quot;>Works once · %1$d:%2$02d left&lt;/string>"
-        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_ai_access.xml"
-            line="27"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
         message="Formatting %d followed by words (&quot;paid&quot;): This should probably be a plural rather than a string"
         errorLine1="    &lt;string name=&quot;subscriptions_summary_some_paid&quot;>%1$d of %2$d paid this cycle&lt;/string>"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
@@ -8977,16 +8577,6 @@
             column="5"/>
     </issue>
 
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;and&quot;): This should probably be a plural rather than a string"
-        errorLine1="    &lt;string name=&quot;webhooks_error_interval&quot;>Enter a number between %1$d and %2$d&lt;/string>"
-        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings_settings.xml"
-            line="481"
-            column="5"/>
-    </issue>
 
     <issue
         id="PluralsCandidate"
@@ -9030,17 +8620,6 @@
             file="build.gradle.kts"
             line="78"
             column="31"/>
-    </issue>
-
-    <issue
-        id="HardwareIds"
-        message="Using `getString` to get device identifiers is not recommended"
-        errorLine1="            val deviceId = Settings.Secure.getString("
-        errorLine2="                           ^">
-        <location
-            file="src/main/java/com/pennywiseai/tracker/utils/DeviceEncryption.kt"
-            line="22"
-            column="28"/>
     </issue>
 
     <issue

@@ -351,7 +351,7 @@ class TransactionsViewModelListTest {
     fun `unified totals convert each currency into the display currency`() = runTest(dispatcher) {
         val conversions = mockk<CurrencyConversionService> {
             // The one pair this list needs: a swapped from/to would convert nothing and fail below.
-            coEvery { convertAmountOrNull(any(), any(), any(), any()) } answers {
+            coEvery { convertAmountOrNull(any(), any(), any()) } answers {
                 val fromRupees = secondArg<String>() == "INR" && thirdArg<String>() == "USD"
                 if (fromRupees) firstArg<BigDecimal>().divide(BigDecimal(83)) else null
             }

@@ -2,6 +2,7 @@ package com.pennywiseai.tracker.di
 
 import com.pennywiseai.tracker.data.currency.CurrencyConversionService
 import com.pennywiseai.tracker.data.database.entity.ExchangeRateEntity
+import com.pennywiseai.tracker.data.preferences.CurrencyPreferences
 import com.pennywiseai.tracker.data.repository.TransactionRepository
 import com.pennywiseai.tracker.presentation.exchangerates.ExchangeRateSnapshot
 import io.mockk.coEvery
@@ -19,12 +20,13 @@ import java.time.LocalDateTime
 class AppExchangeRatesDataTest {
     private val service = mockk<CurrencyConversionService>(relaxed = true)
     private val transactions = mockk<TransactionRepository>()
-    private val data = AppExchangeRatesData(service, transactions)
+    private val preferences = mockk<CurrencyPreferences>()
+    private val data = AppExchangeRatesData(service, transactions, preferences)
 
     private val updated = LocalDateTime.of(2026, 3, 1, 10, 30)
 
     @Test
-    fun `projection keeps every field exactly, including BigDecimal scale`() = runTest {
+    fun `projection keeps the pair and the rate exactly, including BigDecimal scale`() = runTest {
         val rate = BigDecimal("0.0120000000") // scale 10; equals() on BigDecimal is scale-sensitive
         coEvery { service.getActiveRates(listOf("INR", "USD")) } returns listOf(
             ExchangeRateEntity(
@@ -36,35 +38,30 @@ class AppExchangeRatesDataTest {
 
         val result = data.getActiveRates(listOf("INR", "USD"))
 
-        assertEquals(listOf(ExchangeRateSnapshot("INR", "USD", rate, updated, true)), result)
-        assertEquals(10, result.single().rate.scale())
+        assertEquals(listOf(ExchangeRateSnapshot("INR", "USD", rate)), result)
+        assertEquals(10, result.single().rate?.scale())
     }
 
     @Test
-    fun `user currencies come from the transaction repository`() = runTest {
+    fun `user currencies are the transactions' ones, then the base and display ones, once each`() = runTest {
         every { transactions.getAllCurrencies() } returns flowOf(listOf("AED", "INR"))
-        assertEquals(listOf("AED", "INR"), data.getUserCurrencies())
+        every { preferences.baseCurrency } returns flowOf("INR")
+        every { preferences.displayCurrency } returns flowOf("XOF")
+        assertEquals(listOf("AED", "INR", "XOF"), data.getUserCurrencies())
     }
 
     @Test
-    fun `writes delegate to the conversion service`() = runTest {
+    fun `setting a rate delegates to the conversion service`() = runTest {
         val rate = BigDecimal("83.250000")
-        data.refreshExchangeRates(listOf("INR"))
         data.setCustomRate("USD", "INR", rate)
-        data.clearCustomRate("USD", "INR")
-        data.clearAllCustomRates()
-
-        coVerify(exactly = 1) { service.refreshExchangeRates(listOf("INR")) }
         coVerify(exactly = 1) { service.setCustomRate("USD", "INR", rate) }
-        coVerify(exactly = 1) { service.clearCustomRate("USD", "INR") }
-        coVerify(exactly = 1) { service.clearAllCustomRates() }
     }
 
     @Test
     fun `exceptions propagate`() {
-        coEvery { service.refreshExchangeRates(any()) } throws IllegalStateException("offline")
         coEvery { service.getActiveRates(any()) } throws IllegalStateException("db")
-        assertThrows(IllegalStateException::class.java) { runTest { data.refreshExchangeRates(listOf("INR")) } }
+        coEvery { service.setCustomRate(any(), any(), any()) } throws IllegalStateException("db")
         assertThrows(IllegalStateException::class.java) { runTest { data.getActiveRates(listOf("INR")) } }
+        assertThrows(IllegalStateException::class.java) { runTest { data.setCustomRate("USD", "INR", BigDecimal.ONE) } }
     }
 }

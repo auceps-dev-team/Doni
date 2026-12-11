@@ -119,7 +119,7 @@ class BudgetSummaryProviderTest {
             coEvery { parentOf() } returns parentOf
         }
         val conversion = mockk<CurrencyConversionService> {
-            coEvery { convertAmountOrNull(any(), any(), any(), any()) } answers { rate(firstArg(), secondArg()) }
+            coEvery { convertAmountOrNull(any(), any(), any()) } answers { rate(firstArg(), secondArg()) }
             every { getAllRatesFlow() } returns flowOf(emptyList())
         }
         return BudgetSummaryProvider(repo, prefs, conversion)
@@ -275,7 +275,7 @@ class BudgetSummaryProviderTest {
             every { getTransactionsWithSplitsFiltered(any(), any(), any()) } returns flowOf(transactions)
         }
         val conversion = mockk<CurrencyConversionService> {
-            coEvery { convertAmountOrNull(any(), any(), any(), any()) } answers { fx(firstArg(), secondArg(), thirdArg()) }
+            coEvery { convertAmountOrNull(any(), any(), any()) } answers { fx(firstArg(), secondArg(), thirdArg()) }
         }
         val categories = mockk<CategoryRepository> { every { getExpenseCategories() } returns flowOf(emptyList()) }
         Dispatchers.setMain(UnconfinedTestDispatcher())

@@ -222,9 +222,6 @@
     <string name="settings_developer_section">นักพัฒนา</string>
     <string name="settings_developer_mode_title">โหมดนักพัฒนา</string>
     <string name="settings_developer_mode_subtitle">แสดงข้อมูลทางเทคนิคในแชท</string>
-    <string name="settings_webhooks_title">Webhook</string>
-    <string name="settings_webhooks_subtitle">ส่งข้อมูลที่เลือกไปยังปลายทางของคุณ</string>
-    <string name="settings_webhooks_subtitle_pro">Pro · ส่งข้อมูลที่เลือกไปยังปลายทางของคุณ</string>
     <!-- Support & Community -->
     <string name="settings_help_faq_title">ความช่วยเหลือและคำถามที่พบบ่อย</string>
     <string name="settings_help_faq_subtitle">คำถามที่พบบ่อยและความช่วยเหลือ</string>
@@ -271,108 +268,6 @@
     <string name="appearance_font_system">ระบบ</string>
     <string name="appearance_font_system_subtitle">ทุกภาษา</string>
     <string name="appearance_font_sn_pro_subtitle">โค้งมน</string>
-    <!-- ══ Webhooks screen ══ -->
-    <string name="webhooks_title">Webhook</string>
-    <string name="webhooks_title_add">เพิ่ม Webhook</string>
-    <string name="webhooks_title_edit">แก้ไข Webhook</string>
-    <string name="webhooks_title_history">ประวัติการส่ง</string>
-    <string name="webhooks_back">กลับ</string>
-    <string name="webhooks_pro_body">การซิงค์ผ่าน Webhook เป็นฟีเจอร์ Pro ส่งข้อมูลการเงินที่เลือกไปยังปลายทางของคุณเองโดยอัตโนมัติ</string>
-    <string name="webhooks_unlock_pro">ปลดล็อกด้วย Pro</string>
-    <string name="webhooks_intro">Webhook จะส่งข้อมูลการเงินที่คุณเลือกออกนอกเครื่องนี้ไปยังปลายทางที่คุณกำหนด เปิดใช้เฉพาะปลายทางที่คุณเชื่อถือ และใช้ HTTPS เพื่อปกป้องข้อมูลและข้อมูลยืนยันตัวตน</string>
-    <string name="webhooks_add">เพิ่ม Webhook</string>
-    <string name="webhooks_interval_label">ความถี่ในการซิงค์ (ชั่วโมง)</string>
-    <string name="webhooks_interval_hint">1–24 ชั่วโมง Android อาจส่งข้อมูลเบื้องหลังล่าช้าได้</string>
-    <string name="webhooks_interval_apply">ใช้</string>
-    <string name="webhooks_sync_all_now">ซิงค์ Webhook ที่เปิดอยู่ตอนนี้</string>
-    <string name="webhooks_empty">ยังไม่มี Webhook ที่บันทึกไว้</string>
-    <!-- Webhook card -->
-    <string name="webhooks_auto_sync_on">เปิดซิงค์อัตโนมัติแล้ว</string>
-    <string name="webhooks_auto_sync_off">ปิดซิงค์อัตโนมัติอยู่</string>
-    <!-- %1$s = date and time of the last sync -->
-    <string name="webhooks_last_sync">ซิงค์ล่าสุด: %1$s</string>
-    <string name="webhooks_action_edit">แก้ไข</string>
-    <string name="webhooks_action_test">ทดสอบ</string>
-    <string name="webhooks_action_sync">ซิงค์</string>
-    <string name="webhooks_action_history">ประวัติ</string>
-    <!-- %1$s = webhook name -->
-    <string name="webhooks_action_delete_cd">ลบ %1$s</string>
-    <!-- Delete dialog -->
-    <string name="webhooks_delete_title">ลบ Webhook ไหม?</string>
-    <!-- %1$s = webhook name -->
-    <string name="webhooks_delete_body">ลบ %1$s และประวัติการส่งไหม?</string>
-    <string name="webhooks_delete_confirm">ลบ</string>
-    <string name="webhooks_delete_cancel">ยกเลิก</string>
-    <!-- Delivery history -->
-    <string name="webhooks_history_empty">ยังไม่มีการส่ง งานที่อยู่ในคิวจะรอการเชื่อมต่อเครือข่าย</string>
-    <string name="webhooks_history_delivered">ส่งแล้ว</string>
-    <string name="webhooks_history_failed">ล้มเหลว</string>
-    <!-- %1$s = what started the delivery (e.g. Manual), %2$s = date and time -->
-    <plurals name="webhooks_history_batches">
-        <item quantity="other">การส่งนี้มี %1$d ชุด</item>
-    </plurals>
-    <string name="webhooks_reason_manual">ด้วยตนเอง</string>
-    <string name="webhooks_reason_interval">ตามรอบเวลา</string>
-    <string name="webhooks_reason_scheduled">ตามกำหนดการ</string>
-    <string name="webhooks_reason_test">ทดสอบ</string>
-    <!-- Editor -->
-    <string name="webhooks_editor_name">ชื่อ</string>
-    <string name="webhooks_editor_url">URL ปลายทาง HTTPS</string>
-    <plurals name="webhooks_editor_auto_on_warning">
-        <item quantity="other">PennyWise จะส่งข้อมูลการเงินที่เลือกออกนอกโทรศัพท์เครื่องนี้ไปยัง URL นี้ทุก %1$d ชั่วโมง Android อาจส่งข้อมูลเบื้องหลังล่าช้าได้ ใช้เฉพาะ URL ที่คุณเชื่อถือ</item>
-    </plurals>
-    <string name="webhooks_editor_auto_off_warning">การส่งอัตโนมัติปิดอยู่ การซิงค์ด้วยตนเองจะส่งข้อมูลการเงินที่เลือกออกนอกโทรศัพท์เครื่องนี้ไปยัง URL นี้ ใช้เฉพาะ URL ที่คุณเชื่อถือ</string>
-    <string name="webhooks_editor_http_warning">HTTP จะส่งข้อมูลและข้อมูลยืนยันตัวตนใน Header โดยไม่เข้ารหัส</string>
-    <string name="webhooks_editor_currency">รหัสสกุลเงิน</string>
-    <string name="webhooks_editor_enable_auto">เปิดการส่งอัตโนมัติ</string>
-    <string name="webhooks_editor_data_section">ข้อมูลที่จะส่ง</string>
-    <string name="webhooks_data_summary">สรุป</string>
-    <string name="webhooks_data_transactions">ธุรกรรม</string>
-    <string name="webhooks_data_budgets">งบประมาณ</string>
-    <string name="webhooks_data_accounts">บัญชี</string>
-    <string name="webhooks_data_subscriptions">การสมัครสมาชิก</string>
-    <!-- %1$s = selected date range, e.g. Today -->
-    <string name="webhooks_editor_range">ช่วง: %1$s</string>
-    <string name="webhooks_editor_range_hint">ตั้งแต่ครั้งล่าสุดที่สำเร็จ จะส่งการแก้ไขและบันทึกการลบธุรกรรม ส่วนงบประมาณ บัญชี และการสมัครสมาชิกเป็นข้อมูล ณ ปัจจุบัน</string>
-    <string name="webhooks_editor_start_date">วันที่เริ่ม (YYYY-MM-DD)</string>
-    <string name="webhooks_editor_end_date">วันที่สิ้นสุด (YYYY-MM-DD)</string>
-    <string name="webhooks_editor_headers_section">Header ที่กำหนดเอง</string>
-    <string name="webhooks_editor_headers_hint">ค่า Header จะถูกซ่อนและส่งไปยังปลายทางนี้เท่านั้น การทดสอบจะใช้ข้อมูลการเงินจำลองและ Header ที่คุณตั้งไว้</string>
-    <string name="webhooks_editor_header_name">ชื่อ Header</string>
-    <string name="webhooks_editor_header_value">ค่า Header</string>
-    <string name="webhooks_editor_remove_header">ลบ Header</string>
-    <string name="webhooks_editor_add_header">เพิ่ม Header</string>
-    <string name="webhooks_editor_save">บันทึก Webhook</string>
-    <!-- Date ranges -->
-    <string name="webhooks_range_since_last_success">ตั้งแต่ครั้งล่าสุดที่สำเร็จ</string>
-    <string name="webhooks_range_today">วันนี้</string>
-    <string name="webhooks_range_current_week">สัปดาห์นี้</string>
-    <string name="webhooks_range_current_month">เดือนนี้</string>
-    <string name="webhooks_range_previous_month">เดือนที่แล้ว</string>
-    <string name="webhooks_range_last_30_days">30 วันที่ผ่านมา</string>
-    <string name="webhooks_range_custom">กำหนดวันที่เอง</string>
-    <!-- Status messages -->
-    <string name="webhooks_msg_saved">บันทึก Webhook แล้ว</string>
-    <string name="webhooks_msg_interval_saved">บันทึกความถี่ในการซิงค์แล้ว</string>
-    <string name="webhooks_msg_test_queued">เข้าคิวการทดสอบด้วยข้อมูลจำลองแล้ว ผลการส่งจะแสดงในประวัติ</string>
-    <string name="webhooks_msg_sync_queued">เข้าคิวการซิงค์แล้ว จะส่งเมื่อออนไลน์</string>
-    <string name="webhooks_msg_deleted">ลบ Webhook แล้ว</string>
-    <string name="webhooks_msg_action_failed">ทำรายการ Webhook ไม่สำเร็จ ลองอีกครั้ง</string>
-    <!-- Validation errors -->
-    <string name="webhooks_error_name_required">ต้องใส่ชื่อ Webhook</string>
-    <string name="webhooks_error_url_required">ต้องใส่ URL ของ Webhook</string>
-    <string name="webhooks_error_url_invalid">ใส่ URL แบบ HTTP หรือ HTTPS ที่ถูกต้อง</string>
-    <string name="webhooks_error_url_https">ใช้ HTTPS สำหรับปลายทางภายนอก HTTP ใช้ได้กับ localhost เท่านั้น</string>
-    <string name="webhooks_error_url_userinfo">URL ต้องไม่มีข้อมูลผู้ใช้หรือ fragment</string>
-    <string name="webhooks_error_currency">ใส่รหัสสกุลเงินที่ถูกต้อง</string>
-    <string name="webhooks_error_data_types">เลือกประเภทข้อมูลอย่างน้อยหนึ่งประเภท</string>
-    <string name="webhooks_error_date_range">ใส่ช่วงวันที่ที่ถูกต้อง</string>
-    <string name="webhooks_error_header_name">ใส่ชื่อ Header ที่ถูกต้อง</string>
-    <string name="webhooks_error_header_line_breaks">ค่า Header ต้องไม่มีการขึ้นบรรทัดใหม่</string>
-    <string name="webhooks_error_header_managed">Header นี้ถูกจัดการให้อัตโนมัติ</string>
-    <string name="webhooks_error_header_unique">ชื่อ Header ต้องไม่ซ้ำกัน</string>
-    <!-- %1$d = minimum hours, %2$d = maximum hours -->
-    <string name="webhooks_error_interval">ใส่ตัวเลขระหว่าง %1$d ถึง %2$d</string>
     <!-- ══ FAQ screen ══ -->
     <string name="faq_title">คำถามที่พบบ่อย</string>
     <string name="faq_back">กลับ</string>

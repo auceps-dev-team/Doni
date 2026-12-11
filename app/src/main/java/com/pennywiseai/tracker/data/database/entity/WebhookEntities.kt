@@ -5,9 +5,11 @@ import androidx.room3.Entity
 import androidx.room3.ForeignKey
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
-import com.pennywiseai.tracker.data.webhook.WebhookSyncReason
 import java.time.LocalDateTime
 import java.util.UUID
+
+// Doni has no webhooks since T02. Their tables stay declared, with no code that reads or
+// writes them (D62), so the schema and its migrations stay the upstream's.
 
 @Entity(tableName = "webhook_profiles")
 data class WebhookProfileEntity(
@@ -71,6 +73,7 @@ data class WebhookDeliveredTransactionEntity(
     @ColumnInfo(name = "transaction_id") val transactionId: Long
 )
 
+enum class WebhookSyncReason { MANUAL, INTERVAL, SCHEDULED, TEST }
 enum class WebhookDataType { SUMMARY, TRANSACTIONS, BUDGETS, ACCOUNTS, SUBSCRIPTIONS }
 enum class WebhookLogStatus { SUCCESS, FAILURE }
 enum class WebhookRangePreset { SINCE_LAST_SUCCESS, TODAY, CURRENT_WEEK, CURRENT_MONTH, PREVIOUS_MONTH, LAST_30_DAYS, CUSTOM }

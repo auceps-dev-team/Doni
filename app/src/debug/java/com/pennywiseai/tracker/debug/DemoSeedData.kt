@@ -4,7 +4,6 @@ import androidx.room3.withWriteTransaction
 import com.pennywiseai.shared.data.bootstrap.DefaultCategoryData
 import com.pennywiseai.tracker.data.database.PennyWiseDatabase
 import com.pennywiseai.tracker.data.database.entity.*
-import com.pennywiseai.tracker.data.webhook.WebhookSyncReason
 import com.pennywiseai.tracker.domain.model.rule.ActionType
 import com.pennywiseai.tracker.domain.model.rule.ConditionOperator
 import com.pennywiseai.tracker.domain.model.rule.FieldModification
@@ -273,13 +272,6 @@ private class DemoLedger(private val db: PennyWiseDatabase, private val today: L
             ChatMessage(id = "${DEMO_PREFIX}question", message = "What can I ask about this demo ledger?", isUser = true, timestamp = chatTime),
             ChatMessage(id = "${DEMO_PREFIX}answer", message = "Try asking how much you spent on dining last month or which bills are due.", isUser = false, timestamp = chatTime + 1)
         ))
-        val webhook = WebhookProfileEntity(id = "${DEMO_PREFIX}webhook", name = "Demo webhook", url = "https://pennywise-demo.invalid/transactions",
-            enabled = false, currency = DEMO_CURRENCY, lastSyncedAt = now)
-        db.webhookProfileDao().upsert(webhook)
-        db.webhookLogDao().insert(WebhookLogEntity(profileId = webhook.id, profileName = webhook.name,
-            syncReason = WebhookSyncReason.TEST, status = WebhookLogStatus.SUCCESS, message = "Synthetic delivery history", httpStatus = 200, batchCount = 1))
-        db.webhookCursorDao().upsert(WebhookCursorEntity(profileId = webhook.id, dataType = WebhookDataType.TRANSACTIONS, lastSuccessAt = now, lastRangeEnd = now))
-        db.webhookDeliveredTransactionDao().insert(WebhookDeliveredTransactionEntity(profileId = webhook.id, transactionId = marketId))
     }
 
     private suspend fun loan(name: String, direction: LoanDirection, amount: String): Long = db.loanDao().insertLoan(

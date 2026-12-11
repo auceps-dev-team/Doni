@@ -33,15 +33,6 @@ open class TransactionRepository @Inject constructor(
     private val categoryDao: com.pennywiseai.tracker.data.database.dao.CategoryDao,
     private val goalRepository: GoalRepository
 ) {
-    suspend fun getWebhookChanges(start: LocalDateTime, end: LocalDateTime, currency: String, profileId: String) =
-        transactionDao.getWebhookChanges(start, end, currency, profileId)
-
-    suspend fun getWebhookCurrencyRemovals(currency: String, profileId: String) =
-        transactionDao.getWebhookCurrencyRemovals(currency, profileId)
-
-    fun getWebhookTransactions(start: LocalDateTime, end: LocalDateTime, currency: String) =
-        transactionDao.getTransactionsFiltered(start, end, currency, null)
-
     fun getAllTransactions(): Flow<List<TransactionEntity>> =
         transactionDao.getAllTransactions()
 

@@ -36,24 +36,12 @@
     <string name="unrecognized_title">नचिनिएका SMS</string>
     <string name="unrecognized_back">पछाडि</string>
     <string name="unrecognized_header_title">अचिन्तित बैंक सन्देशहरू</string>
-    <string name="unrecognized_header_body">संभावित बैंकहरूबाट आएका यी सन्देशहरू स्वचालित रुपमा पार्स गर्न सकिएन। कृपया तिनीहरूलाई रिपोर्ट गरेर PennyWise सुधार गर्न मद्दत गर्नुहोस् ताकि हामी थप बैंकहरूको समर्थन थप्न सकौं।</string>
-    <string name="unrecognized_show_reported">रिपोर्ट गरिएको देखाउनुहोस्</string>
-    <plurals name="unrecognized_new_count">
-        <item quantity="one">%1$d नयाँ</item>
-        <item quantity="other">%1$d नयाँ</item>
-    </plurals>
-    <plurals name="unrecognized_reported_count">
-        <item quantity="one">%1$d प्रतिवेदन</item>
-        <item quantity="other">%1$d प्रतिवेदन</item>
-    </plurals>
     <string name="unrecognized_empty_title">सबै सन्देश चिनियो</string>
     <string name="unrecognized_empty_body">कुनै नचिनिएको बैंक सन्देश भेटिएन</string>
     <string name="unrecognized_delete_title">सन्देश मेट्नुहोस्</string>
     <string name="unrecognized_delete_body">तपाईँ यो नचिनिएको सन्देश मेट्न निश्चित हुनुहुन्छ? यो कार्य पूर्ववत गर्न सकिँदैन ।</string>
     <string name="unrecognized_delete">हटाउनुहोस्</string>
     <string name="unrecognized_cancel">रद्द गर्नुहोस्</string>
-    <string name="unrecognized_reported_badge">रिपोर्ट गरिएको</string>
-    <string name="unrecognized_report">प्रतिवेदन</string>
     <string name="unrecognized_suggestion">यस्तो देखिन्छ: %1$s</string>
     <string name="unrecognized_suggestion_debit">%1$s डेबिट</string>
     <string name="unrecognized_suggestion_credit">%1$s क्रेडिट</string>

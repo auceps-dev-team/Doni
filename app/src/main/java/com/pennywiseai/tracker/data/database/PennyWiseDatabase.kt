@@ -27,10 +27,6 @@ import com.pennywiseai.tracker.data.database.dao.TransactionDao
 import com.pennywiseai.tracker.data.database.dao.TransactionGroupDao
 import com.pennywiseai.tracker.data.database.dao.TransactionSplitDao
 import com.pennywiseai.tracker.data.database.dao.UnrecognizedSmsDao
-import com.pennywiseai.tracker.data.database.dao.WebhookCursorDao
-import com.pennywiseai.tracker.data.database.dao.WebhookDeliveredTransactionDao
-import com.pennywiseai.tracker.data.database.dao.WebhookLogDao
-import com.pennywiseai.tracker.data.database.dao.WebhookProfileDao
 import com.pennywiseai.tracker.data.database.entity.AccountBalanceEntity
 import com.pennywiseai.tracker.data.database.entity.BankNotificationEntity
 import com.pennywiseai.tracker.data.database.entity.BudgetCategoryEntity
@@ -178,10 +174,6 @@ abstract class PennyWiseDatabase : RoomDatabase() {
     abstract fun profileDao(): ProfileDao
     abstract fun tagDao(): TagDao
     abstract fun recurringTransactionDao(): RecurringTransactionDao
-    abstract fun webhookProfileDao(): WebhookProfileDao
-    abstract fun webhookLogDao(): WebhookLogDao
-    abstract fun webhookDeliveredTransactionDao(): WebhookDeliveredTransactionDao
-    abstract fun webhookCursorDao(): WebhookCursorDao
     abstract fun goalDao(): GoalDao
 
     companion object {

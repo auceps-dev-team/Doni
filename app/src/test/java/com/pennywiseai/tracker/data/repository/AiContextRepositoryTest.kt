@@ -22,7 +22,6 @@ import com.pennywiseai.tracker.data.ledger.forTotals
 import com.pennywiseai.tracker.data.model.SpendingComparison
 import com.pennywiseai.tracker.data.model.SpendingFilter
 import com.pennywiseai.tracker.data.model.SpendingQuery
-import com.pennywiseai.tracker.data.preferences.CurrencyPreferences
 import com.pennywiseai.tracker.data.preferences.IgnoredAccountsStore
 import com.pennywiseai.tracker.data.preferences.UserPreferencesRepository
 import com.pennywiseai.tracker.domain.model.buildProfileAccountKeys
@@ -79,18 +78,16 @@ class AiContextRepositoryTest {
     // The app's own conversion, rounding included, with one JPY worth 0.0201 USD.
     private val rated = CurrencyConversionService(
         mockk<ExchangeRateDao> {
-            coEvery { getExchangeRate("JPY", "USD", any()) } returns ExchangeRateEntity(
+            coEvery { getExchangeRateIgnoringExpiry("JPY", "USD") } returns ExchangeRateEntity(
                 fromCurrency = "JPY", toCurrency = "USD", rate = BigDecimal("0.0201"), provider = "test",
                 updatedAt = LocalDateTime.now(), expiresAt = LocalDateTime.now().plusDays(1)
             )
-        },
-        mockk(relaxed = true),
-        mockk<CurrencyPreferences>(relaxed = true)
+        }
     )
 
     // USD has a rate, XYZ never had one.
     private val conversion = mockk<CurrencyConversionService> {
-        coEvery { convertAmountOrNull(any(), any(), any(), any()) } coAnswers {
+        coEvery { convertAmountOrNull(any(), any(), any()) } coAnswers {
             val (amount, from, to) = Triple(firstArg<BigDecimal>(), secondArg<String>(), thirdArg<String>())
             when {
                 from == to -> amount

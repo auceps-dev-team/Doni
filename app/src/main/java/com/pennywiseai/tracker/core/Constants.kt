@@ -60,6 +60,10 @@ object Constants {
      */
     object Links {
         const val DISCORD_URL = "https://discord.gg/H3xWeMWjKQ"
+        /**
+         * PennyWise's site. Since T02 nothing sends it a message to parse; only the Pro
+         * page (T03) and the guide (T06) below are still built on it.
+         */
         const val WEB_PARSER_URL = "https://pennywise.zynth.dev"
         /** Where Pro is sold. The Play upgrade sheet shows it as plain text only — never a link. */
         const val PRO_PAGE_URL = "$WEB_PARSER_URL/pro"

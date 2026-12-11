@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.outlined.MarkEmailRead
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -19,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -61,7 +59,6 @@ fun UnrecognizedSmsScreen(
 ) {
     val unrecognizedMessages by viewModel.unrecognizedMessages.collectAsStateWithLifecycle()
     val suggestions by viewModel.suggestions.collectAsStateWithLifecycle()
-    val showReported by viewModel.showReported.collectAsStateWithLifecycle()
     val formatChanged by viewModel.formatChanged.collectAsStateWithLifecycle()
     val taughtTemplates by viewModel.taughtTemplates.collectAsStateWithLifecycle()
     val taughtSenders by viewModel.taughtSenders.collectAsStateWithLifecycle()
@@ -155,48 +152,6 @@ fun UnrecognizedSmsScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
 
-                            // Filter toggle
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
-                            ) {
-                                FilterChip(
-                                    selected = showReported,
-                                    shapes = FilterChipDefaults.shapes(),
-                                    colors = FilterChipDefaults.filterChipColors(),
-                                    onClick = { viewModel.toggleShowReported() },
-                                    label = { Text(stringResource(R.string.unrecognized_show_reported)) },
-                                    leadingIcon = if (showReported) {
-                                        { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(Dimensions.Icon.small)) }
-                                    } else null
-                                )
-
-                                Spacer(modifier = Modifier.weight(1f))
-
-                                if (unrecognizedMessages.isNotEmpty()) {
-                                    val reportedCount = unrecognizedMessages.count { it.reported }
-                                    val unreportedCount = unrecognizedMessages.size - reportedCount
-
-                                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                                        if (unreportedCount > 0) {
-                                            Badge(
-                                                containerColor = MaterialTheme.colorScheme.primary
-                                            ) {
-                                                Text(pluralStringResource(R.plurals.unrecognized_new_count, unreportedCount, unreportedCount))
-                                            }
-                                        }
-                                        if (reportedCount > 0) {
-                                            Badge(
-                                                containerColor = MaterialTheme.colorScheme.surfaceVariant
-                                            ) {
-                                                Text(pluralStringResource(R.plurals.unrecognized_reported_count, reportedCount, reportedCount))
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -273,9 +228,6 @@ fun UnrecognizedSmsScreen(
                             },
                             formatChanged = message.id in formatChanged,
                             onTeach = { viewModel.teachWaiting(message) },
-                            onReport = {
-                                viewModel.reportMessage(message)
-                            },
                             onDelete = {
                                 selectedMessage = message
                                 showDeleteConfirmation = true
@@ -367,7 +319,6 @@ private fun UnrecognizedSmsItem(
     onAddSuggestion: (ParsedTransaction) -> Unit,
     formatChanged: Boolean,
     onTeach: () -> Unit,
-    onReport: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -399,17 +350,6 @@ private fun UnrecognizedSmsItem(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                }
-
-                if (message.reported) {
-                    Badge(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant
-                    ) {
-                        Text(
-                            stringResource(R.string.unrecognized_reported_badge),
-                            style = MaterialTheme.typography.labelSmall
-                        )
-                    }
                 }
             }
 
@@ -445,16 +385,6 @@ private fun UnrecognizedSmsItem(
                         contentDescription = stringResource(R.string.unrecognized_delete),
                         modifier = Modifier.size(Dimensions.Icon.inline)
                     )
-                }
-
-                if (!message.reported) {
-                    IconButton(onClick = onReport, shapes = IconButtonDefaults.shapes()) {
-                        Icon(
-                            Icons.Default.BugReport,
-                            contentDescription = stringResource(R.string.unrecognized_report),
-                            modifier = Modifier.size(Dimensions.Icon.inline)
-                        )
-                    }
                 }
 
                 Spacer(modifier = Modifier.weight(1f))

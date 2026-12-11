@@ -8,7 +8,7 @@ import java.math.RoundingMode
 
 /**
  * Single source of truth for "how much of this transaction counts toward a
- * total?" (Home, Analytics, Budgets, widgets, AI summaries, webhooks).
+ * total?" (Home, Analytics, Budgets, widgets, AI summaries).
  *
  * - Flagged `excludedFromAnalytics`: nothing, a deliberate opt-out (#451).
  * - Not linked to a loan: the whole amount.

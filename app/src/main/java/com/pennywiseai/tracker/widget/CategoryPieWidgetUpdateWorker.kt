@@ -285,7 +285,7 @@ internal suspend fun pieCurrency(
 ): String {
     val base = baseCurrency.uppercase()
     if ((spendByCurrency[base]?.amount?.signum() ?: 0) > 0) return base
-    // One currency has nothing to rank against: no rate lookup, possibly network.
+    // One currency has nothing to rank against: no rate lookup.
     spendByCurrency.keys.singleOrNull()?.let { return it }
     return spendByCurrency.values
         .map { it to (toBase(it) ?: BigDecimal.ZERO) }

@@ -310,7 +310,7 @@ matches nothing for `billing|play|gms`, before and after.
 | `androidx.core:core-ktx` | Empty, since the extensions now live in `androidx.core:core`. It is still the only declaration that sets the `androidx.core` version (1.19.1), which 32 production files import. Replacing it with `androidx.core:core` at the same version would be safe |
 | `androidx.work:work-runtime-ktx` | Empty, but it holds WorkManager at 2.12.0. Without it `work-runtime` falls to 2.7.1, the version `glance-appwidget` asks for, and the legacy `androidx.room` 2.2.5 joins the runtime. Replace it with `work-runtime`, don't just delete it |
 | `androidx.test.espresso:espresso-core` (androidTest) | Nothing imports it, but it sets the instrumentation versions. Without it `androidx.test:runner` falls from 1.7.0 to 1.5.0 and Espresso from 3.7.0 to 3.5.0. `AndroidJUnitRunner` is named only as a string in `testInstrumentationRunner`, so no import shows the dependency |
-| `io.mockk:mockk-android` (androidTest) | `WebhookSyncSchedulerTest` uses it. The plugin wants the bundle's parts (`mockk-core`, `mockk-dsl` and the agents) declared instead |
+| `io.mockk:mockk-android` (androidTest) | `BackupImportOrphanRowsTest` and `PortableLoanBackupImportTest` use it. The plugin wants the bundle's parts (`mockk-core`, `mockk-dsl` and the agents) declared instead |
 | `org.junit.jupiter:junit-jupiter` (`:parser-core` tests) | It bundles the JUnit 5 engine the tests run on. The plugin only sees the `junit-jupiter-api` classes the tests compile against |
 
 ### Advice not applied

@@ -181,25 +181,6 @@ interface TransactionDao {
         return true
     }
     @Transaction
-    @Query("""
-        SELECT * FROM transactions
-        WHERE (currency = :currency AND updated_at >= :start AND updated_at <= :end)
-        OR (currency != :currency AND id IN (
-            SELECT transaction_id FROM webhook_delivered_transactions WHERE profile_id = :profileId
-        ))
-        ORDER BY updated_at, id
-    """)
-    suspend fun getWebhookChanges(start: LocalDateTime, end: LocalDateTime, currency: String, profileId: String = ""): List<TransactionEntity>
-
-    @Transaction
-    @Query("""
-        SELECT * FROM transactions WHERE currency != :currency AND id IN (
-            SELECT transaction_id FROM webhook_delivered_transactions WHERE profile_id = :profileId
-        ) ORDER BY updated_at, id
-    """)
-    suspend fun getWebhookCurrencyRemovals(currency: String, profileId: String): List<TransactionEntity>
-
-    @Transaction
     @Query("SELECT * FROM transactions WHERE is_deleted = 0 ORDER BY date_time DESC")
     fun getAllTransactions(): Flow<List<TransactionEntity>>
 

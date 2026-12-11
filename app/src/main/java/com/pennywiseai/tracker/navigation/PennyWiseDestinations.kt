@@ -194,12 +194,6 @@ data class TransactionGroupDetail(val groupId: Long) : NavKey
 @Serializable
 data object ImportStatement : NavKey
 
-@Serializable
-data object Webhooks : NavKey
-
-@Serializable
-data object AiAccess : NavKey
-
 /** The conscience's own screen, in a language that has its lines. Opens inside the tab. */
 @Serializable
 data object Conscience : NavKey
