@@ -60,7 +60,6 @@
     <ID>ComplexCondition:LivBankParser.kt$LivBankParser$lowerMessage.contains("otp") || lowerMessage.contains("one time password") || lowerMessage.contains("verification code") || lowerMessage.contains("do not share") || lowerMessage.contains("activation") || lowerMessage.contains("has been blocked") || lowerMessage.contains("has been activated") || lowerMessage.contains("failed") || lowerMessage.contains("declined") || lowerMessage.contains("insufficient balance")</ID>
     <ID>ComplexCondition:LlmRepository.kt$LlmRepository$retried || e is CancellationException || !e.isContextFull() || responseBuilder.isNotEmpty() || toolCalls.isNotEmpty()</ID>
     <ID>ComplexCondition:LlmServiceImpl.kt$LlmServiceImpl$e is CancellationException || !onUnconfirmedGpu || streamed || e.isModelOutputError()</ID>
-    <ID>ComplexCondition:ManageAccountsScreen.kt$!showMergeSheet &amp;&amp; !showDeleteConfirmDialog &amp;&amp; !showEditDialog &amp;&amp; !showUpdateDialog &amp;&amp; !showUpgradeSheet &amp;&amp; !showSupportDialog &amp;&amp; pendingProfileReassign == null &amp;&amp; accountDuplicate != null</ID>
     <ID>ComplexCondition:MessageTemplate.kt$MessageTemplates$pieces.size == 2 &amp;&amp; (fraction.isEmpty() || fraction.length &gt; 3 || !fraction.all(::isDigit))</ID>
     <ID>ComplexCondition:MixxByYasParser.kt$MixxByYasParser$lower.contains("otp") || lower.contains("one time password") || lower.contains("verification code") || lower.contains("do not share")</ID>
     <ID>ComplexCondition:NMBBankParser.kt$NMBBankParser$lowerMessage.contains("otp") || lowerMessage.contains("password") || lowerMessage.contains("click here to learn more") &amp;&amp; !lowerMessage.contains("withdrawn")</ID>
@@ -455,7 +454,6 @@
     <ID>LongMethod:IndianBankParser.kt$IndianBankParser$override fun extractAmount(message: String): BigDecimal?</ID>
     <ID>LongMethod:JKBankParser.kt$JKBankParser$override fun extractMerchant(message: String, sender: String): String?</ID>
     <ID>LongMethod:KotakBankParser.kt$KotakBankParser$override fun extractMerchant(message: String, sender: String): String?</ID>
-    <ID>LongMethod:LicenseKeyDialog.kt$@Composable internal fun LicenseKeyDialog( isActivating: Boolean, error: String?, canMove: Boolean, onActivate: (String) -&gt; Unit, onMoveHere: (key: String, email: String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:ListItemCardV2.kt$@Composable fun ListItemCardV2( title: String, subtitle: String, amount: String, modifier: Modifier = Modifier, amountColor: Color = MaterialTheme.colorScheme.onSurface, leadingContent: @Composable (() -&gt; Unit)? = null, trailingContent: @Composable (() -&gt; Unit)? = null, shape: CornerBasedShape = MaterialTheme.shapes.large, contentPadding: Dp = Dimensions.Padding.cardCompact, /** Overrides the card's container colour when set (e.g. for selected state). */ containerColor: Color? = null, onClick: (() -&gt; Unit)? = null, onLongClick: (() -&gt; Unit)? = null, )</ID>
     <ID>LongMethod:LlmRepository.kt$LlmRepository$fun sendMessageStream(userMessage: String): Flow&lt;String&gt;</ID>
     <ID>LongMethod:LlmRepository.kt$LlmRepository$private suspend fun handleToolCallInner(call: LlmEvent.ToolCall, userMessage: String): String?</ID>
@@ -591,7 +589,6 @@
     <ID>LongMethod:Type.kt$private fun baseTypography(fontFamily: FontFamily, headingFamily: FontFamily): Typography</ID>
     <ID>LongMethod:UnrecognizedSmsScreen.kt$@Composable private fun UnrecognizedSmsItem( message: UnrecognizedSmsEntity, suggestion: ParsedTransaction?, onAddSuggestion: (ParsedTransaction) -&gt; Unit, formatChanged: Boolean, onTeach: () -&gt; Unit, onDelete: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
     <ID>LongMethod:UnrecognizedSmsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun UnrecognizedSmsScreen( modifier: Modifier = Modifier, onNavigateBack: () -&gt; Unit, onAddSuggestion: (AddTransaction) -&gt; Unit, viewModel: UnrecognizedSmsViewModel = hiltViewModel() )</ID>
-    <ID>LongMethod:UpgradeSheet.kt$@Composable private fun CelebrationContent(onContinue: () -&gt; Unit)</ID>
     <ID>LongMethod:ZemenBankParser.kt$ZemenBankParser$override fun extractMerchant(message: String, sender: String): String?</ID>
     <ID>LongParameterList:AccountBalanceRepository.kt$AccountBalanceRepository$( accountLast4: String?, incoming: Boolean, revert: Boolean, amount: BigDecimal, transactionId: Long?, bankName: String? = null )</ID>
     <ID>LongParameterList:AccountBalanceRepository.kt$AccountBalanceRepository$( bankName: String, accountLast4: String, balance: BigDecimal, timestamp: LocalDateTime, smsSource: String? = null, sourceType: String? = null, currency: String = "INR" )</ID>
@@ -678,11 +675,9 @@
     <ID>LongParameterList:HomeSections.kt$( upcomingSubscriptions: List&lt;SubscriptionEntity&gt;, upcomingSubscriptionsTotal: BigDecimal, upcomingSubscriptionsByCurrency: Map&lt;String, Money&gt;, nextDueSubscription: SubscriptionEntity?, isUnifiedMode: Boolean, selectedCurrency: String, blurEffects: Boolean, hazeStateBanner: HazeState, onNavigateToSubscriptions: () -&gt; Unit )</ID>
     <ID>LongParameterList:HomeSheets.kt$( sheetState: SheetState, onDismiss: () -&gt; Unit, onOpenReview: () -&gt; Unit, onOpenShareCard: () -&gt; Unit, onOpenSettings: () -&gt; Unit, onEditHome: () -&gt; Unit, onReadMessagesAgain: () -&gt; Unit )</ID>
     <ID>LongParameterList:HomeSpendTrend.kt$( transactions: List&lt;TransactionEntity&gt;, cycleStart: LocalDate, previousCycleStart: LocalDate, today: LocalDate, currency: String, isUnified: Boolean, convert: ConvertAmount )</ID>
-    <ID>LongParameterList:HomeViewModel.kt$( isPro: Boolean?, handled: Boolean, installedAtMillis: Long, nowMillis: Long, transactionCount: Int, reviewPromptShowing: Boolean, )</ID>
     <ID>LongParameterList:HomeViewModel.kt$HomeViewModel$( private val transactionRepository: TransactionRepository, private val transactionGroupRepository: TransactionGroupRepository, private val subscriptionRepository: SubscriptionRepository, private val accountBalanceRepository: AccountBalanceRepository, private val budgetGroupRepository: BudgetGroupRepository, private val loanRepository: LoanRepository, private val periodReviewLoader: PeriodReviewLoader, goalRepository: com.pennywiseai.tracker.data.repository.GoalRepository, private val llmRepository: LlmRepository, private val currencyConversionService: CurrencyConversionService, private val userPreferencesRepository: UserPreferencesRepository, private val profileRepository: ProfileRepository, private val inAppUpdateManager: InAppUpdateManager, private val inAppReviewManager: InAppReviewManager, private val deleteTransactionUseCase: DeleteTransactionUseCase, private val restoreTransactionUseCase: RestoreTransactionUseCase, @ApplicationContext private val context: Context, entitlementGate: com.pennywiseai.tracker.billing.EntitlementGate, private val categoryRepository: CategoryRepository, private val recurringSuggestionsUseCase: com.pennywiseai.tracker.domain.usecase.RecurringSuggestionsUseCase, )</ID>
     <ID>LongParameterList:ImportStatementScreen.kt$( result: com.pennywiseai.tracker.data.statement.StatementImportResult.Success, balanceCheck: StatementBalanceCheck?, balanceApplied: Boolean, onApplyBalance: () -&gt; Unit, showSupportNudge: Boolean = false, onSupportClick: () -&gt; Unit = {}, onImportAnother: () -&gt; Unit, onDone: () -&gt; Unit )</ID>
     <ID>LongParameterList:ImportStatementScreen.kt$( state: ImportStatementUiState.Preview, onToggle: (Int) -&gt; Unit, onConfirm: () -&gt; Unit, onEditMapping: () -&gt; Unit, onCancel: () -&gt; Unit, contentPadding: PaddingValues, modifier: Modifier = Modifier )</ID>
-    <ID>LongParameterList:LicenseKeyDialog.kt$( isActivating: Boolean, error: String?, canMove: Boolean, onActivate: (String) -&gt; Unit, onMoveHere: (key: String, email: String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongParameterList:ListItemCardV2.kt$( title: String, subtitle: String, amount: String, modifier: Modifier = Modifier, amountColor: Color = MaterialTheme.colorScheme.onSurface, leadingContent: @Composable (() -&gt; Unit)? = null, trailingContent: @Composable (() -&gt; Unit)? = null, shape: CornerBasedShape = MaterialTheme.shapes.large, contentPadding: Dp = Dimensions.Padding.cardCompact, /** Overrides the card's container colour when set (e.g. for selected state). */ containerColor: Color? = null, onClick: (() -&gt; Unit)? = null, onLongClick: (() -&gt; Unit)? = null, )</ID>
     <ID>LongParameterList:LlmRepository.kt$LlmRepository$( @ApplicationContext private val context: Context, private val llmService: LlmService, private val chatDao: ChatDao, private val modelRepository: ModelRepository, private val aiContextRepository: AiContextRepository, private val userPreferencesRepository: UserPreferencesRepository, private val categoryRepository: CategoryRepository, private val accountBalanceRepository: AccountBalanceRepository, private val transactionRepository: TransactionRepository, private val ignoredAccountsStore: IgnoredAccountsStore )</ID>
     <ID>LongParameterList:LoanDetailScreen.kt$( personName: String, remainingAmount: BigDecimal, currency: String, recentUnlinkedTransactions: List&lt;TransactionEntity&gt;, onDismiss: () -&gt; Unit, onLinkTransaction: (Long) -&gt; Unit, onManualPayment: (BigDecimal) -&gt; Unit )</ID>
@@ -757,7 +752,6 @@
     <ID>LongParameterList:TransactionsViewModel.kt$TransactionsViewModel$( searchQuery: String, period: TimePeriod, category: String?, categories: List&lt;String&gt;?, typeFilter: TransactionTypeFilter, // Resolved at the call site (which is in a coroutine) so the inner // (non-suspend) Flow builder can branch on THIS_MONTH. For other // periods this is ignored. cycleRange: Pair&lt;LocalDate, LocalDate&gt; )</ID>
     <ID>LongParameterList:UnrecognizedSmsScreen.kt$( message: UnrecognizedSmsEntity, suggestion: ParsedTransaction?, onAddSuggestion: (ParsedTransaction) -&gt; Unit, formatChanged: Boolean, onTeach: () -&gt; Unit, onDelete: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
     <ID>LongParameterList:UnrecognizedSmsViewModel.kt$UnrecognizedSmsViewModel$( @param:ApplicationContext private val context: Context, private val unrecognizedSmsRepository: UnrecognizedSmsRepository, private val learnedSendersStore: LearnedSendersStore, private val trackedAppsStore: TrackedNotificationAppsStore, private val taughtTemplatesStore: TaughtTemplatesStore, private val taughtMessageBooker: TaughtMessageBooker, private val smsInboxReader: SmsInboxReader )</ID>
-    <ID>LongParameterList:UpgradeSheet.kt$( state: UpgradeUiState, onRestore: () -&gt; Unit, onCelebrationComplete: () -&gt; Unit, onShowLicenseDialog: () -&gt; Unit, onRemoveLicense: () -&gt; Unit, onHelp: () -&gt; Unit, )</ID>
     <ID>LoopWithTooManyJumpStatements:AnalyticsRows.kt$for</ID>
     <ID>LoopWithTooManyJumpStatements:AnalyticsViewModel.kt$AnalyticsViewModel$for</ID>
     <ID>LoopWithTooManyJumpStatements:ApplyRulesToPastTransactionsUseCase.kt$ApplyRulesToPastTransactionsUseCase$for</ID>
@@ -1595,9 +1589,6 @@
     <ID>MagicNumber:UnrecognizedSmsRepository.kt$UnrecognizedSmsRepository$30</ID>
     <ID>MagicNumber:UnrecognizedSmsScreen.kt$4</ID>
     <ID>MagicNumber:UnrecognizedSmsViewModel.kt$UnrecognizedSmsViewModel$5000</ID>
-    <ID>MagicNumber:UpgradeSheet.kt$200L</ID>
-    <ID>MagicNumber:UpgradeSheet.kt$4_000L</ID>
-    <ID>MagicNumber:UpgradeSheet.kt$50</ID>
     <ID>MagicNumber:UserPreferencesRepository.kt$UserPreferencesRepository$3</ID>
     <ID>MagicNumber:UserPreferencesRepository.kt$UserPreferencesRepository$31</ID>
     <ID>MagicNumber:XlsxReader.kt$XlsxReader$26</ID>
@@ -2333,8 +2324,6 @@
     <ID>SwallowedException:SmsBroadcastReceiver.kt$SmsBroadcastReceiver$e: Exception</ID>
     <ID>SwallowedException:SouthIndianBankParser.kt$SouthIndianBankParser$e: Exception</ID>
     <ID>SwallowedException:SubscriptionRepository.kt$SubscriptionRepository$e: Exception</ID>
-    <ID>SwallowedException:SupportDevelopment.kt$e: ActivityNotFoundException</ID>
-    <ID>SwallowedException:SupportWebOption.kt$e: ActivityNotFoundException</ID>
     <ID>SwallowedException:TransactionDetailViewModel.kt$TransactionDetailViewModel$e: Exception</ID>
     <ID>SwallowedException:TransactionsViewModel.kt$TransactionsViewModel$e: IllegalArgumentException</ID>
     <ID>SwallowedException:WhatsNew.kt$WhatsNewContent$e: Exception</ID>
@@ -2543,7 +2532,6 @@
     <ID>TooManyFunctions:UnrecognizedSmsDao.kt$UnrecognizedSmsDao</ID>
     <ID>TooManyFunctions:UnrecognizedSmsRepository.kt$UnrecognizedSmsRepository</ID>
     <ID>TooManyFunctions:UnrecognizedSmsViewModel.kt$UnrecognizedSmsViewModel : ViewModel</ID>
-    <ID>TooManyFunctions:UpgradeSheet.kt$com.pennywiseai.tracker.presentation.paywall.UpgradeSheet.kt</ID>
     <ID>TooManyFunctions:UserPreferencesRepository.kt$UserPreferencesRepository : CurrencyPreferencesBudgetPreferencesScanPreferencesPrivacyPreferencesNotificationPreferencesBackupPreferencesBillingPreferencesRecurringSuggestionPreferences</ID>
     <ID>TooManyFunctions:WidgetUi.kt$com.pennywiseai.tracker.widget.WidgetUi.kt</ID>
     <ID>TooManyFunctions:ZemenBankParser.kt$ZemenBankParser : BankParser</ID>
@@ -2587,7 +2575,6 @@
     <ID>UnusedPrivateProperty:InAppUpdateManager.kt$InAppUpdateManager$@ApplicationContext private val context: Context</ID>
     <ID>UnusedPrivateProperty:SouthIndianBankParser.kt$SouthIndianBankParser$val dateTime = extractDateTime(smsBody) ?: Instant.fromEpochMilliseconds(timestamp) .toLocalDateTime(TimeZone.currentSystemDefault())</ID>
     <ID>UnusedPrivateProperty:TransactionRepository.kt$TransactionRepository$private val userPreferencesRepository: BudgetPreferences</ID>
-    <ID>UnusedPrivateProperty:UpgradeSheet.kt$val scope = rememberCoroutineScope()</ID>
     <ID>UseCheckOrError:LlmServiceImpl.kt$LlmServiceImpl$throw IllegalStateException("No active conversation")</ID>
     <ID>UseCheckOrError:RulesViewModel.kt$RulesViewModel$throw IllegalStateException("Couldn't open the file for writing.")</ID>
     <ID>UseCheckOrError:RulesViewModel.kt$RulesViewModel$throw IllegalStateException("Couldn't open the file.")</ID>

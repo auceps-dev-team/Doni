@@ -6,10 +6,6 @@
     <string name="settings_back">Назад</string>
     <!-- Shared dialog actions -->
     <string name="settings_action_cancel">Скасаваць</string>
-    <!-- PennyWise Pro -->
-    <string name="settings_pro_title_upgrade">Перайсці на PennyWise Pro</string>
-    <string name="settings_pro_subtitle_active">Актыўна · усе пашыраныя функцыі адкрыты</string>
-    <string name="settings_pro_subtitle_upgrade">Неабмежаваныя правілы, выпіскі, экспарт і іншае</string>
     <!-- Personalization -->
     <string name="settings_appearance_title">Знешні выгляд</string>
     <string name="settings_appearance_subtitle">Тэма, колеры, шрыфты і навігацыя</string>

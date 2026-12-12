@@ -7,10 +7,6 @@
     <!-- Shared dialog actions -->
     <string name="settings_action_cancel">रद्द करें</string>
     <string name="settings_action_ok">ठीक है</string>
-    <!-- PennyWise Pro -->
-    <string name="settings_pro_title_upgrade">PennyWise Pro में अपग्रेड करें</string>
-    <string name="settings_pro_subtitle_active">एक्टिव · सभी पावर फ़ीचर्स अनलॉक</string>
-    <string name="settings_pro_subtitle_upgrade">अनलिमिटेड नियम, स्टेटमेंट, निर्यात और भी बहुत कुछ</string>
     <!-- Personalization -->
     <string name="settings_appearance_title">दिखावट</string>
     <string name="settings_appearance_subtitle">थीम, रंग, फ़ॉन्ट और नेविगेशन</string>

@@ -14,7 +14,6 @@ import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
@@ -28,7 +27,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.work.WorkInfo
 import com.pennywiseai.tracker.R
 import com.pennywiseai.tracker.data.preferences.HomeSection
-import com.pennywiseai.tracker.data.preferences.HomeSectionLayout
 import com.pennywiseai.tracker.data.preferences.HomeShortcut
 import com.pennywiseai.tracker.data.trip.runningTripOf
 import com.pennywiseai.tracker.domain.model.TransactionTypeFilter
@@ -48,7 +46,6 @@ import com.pennywiseai.tracker.ui.components.NavDockAction
 import com.pennywiseai.tracker.ui.components.PaydaySuggestionCard
 import com.pennywiseai.tracker.ui.components.PennyWiseEmptyState
 import com.pennywiseai.tracker.ui.components.PennyWiseScaffold
-import com.pennywiseai.tracker.ui.components.ProHomeCard
 import com.pennywiseai.tracker.ui.components.RecurringSuggestionsCard
 import com.pennywiseai.tracker.ui.components.SmsAccessCard
 import com.pennywiseai.tracker.ui.components.TrackingProblemCard
@@ -115,9 +112,7 @@ fun HomeScreen(
     val splitCounts by viewModel.splitCounts.collectAsStateWithLifecycle()
     // Time to full display: the hero and recent list show data, not skeletons.
     ReportDrawnWhen { !uiState.isLoading && uiState.isHeroReady(safeToSpend) }
-    val isProEntitled by viewModel.isProEntitled.collectAsStateWithLifecycle()
     val currentCycleWindow by viewModel.currentCycleWindow.collectAsStateWithLifecycle()
-    var showUpgradeSheet by rememberSaveable { mutableStateOf(false) }
     val deletedTransaction by viewModel.deletedTransaction.collectAsStateWithLifecycle()
     val smsScanWorkInfo by viewModel.smsScanWorkInfo.collectAsStateWithLifecycle()
     val lastScanAt by viewModel.lastScanAt.collectAsStateWithLifecycle()
@@ -133,7 +128,6 @@ fun HomeScreen(
     val reviewPrompt by viewModel.reviewPrompt.collectAsStateWithLifecycle()
     val weeklyGuess by viewModel.weeklyGuess.collectAsStateWithLifecycle()
     val guessSheet by viewModel.guessSheet.collectAsStateWithLifecycle()
-    val showProHomeCard by viewModel.showProHomeCard.collectAsStateWithLifecycle()
     val paydaySuggestion by viewModel.paydaySuggestion.collectAsStateWithLifecycle()
     val recurringSuggestions by viewModel.recurringSuggestions.collectAsStateWithLifecycle()
     val unsorted by viewModel.unsorted.collectAsStateWithLifecycle()
@@ -372,7 +366,6 @@ fun HomeScreen(
                         profiles = uiState.profiles,
                         selectedProfileId = uiState.selectedProfileId,
                         onProfileSelected = { viewModel.updateSelectedProfile(it) },
-                        isProEntitled = isProEntitled,
                         status = {
                             HomeSyncStatus(
                                 isScanning = uiState.isScanning,
@@ -516,7 +509,7 @@ fun HomeScreen(
                     }
                 }
 
-                // Share / one-time Pro card: below the first section that actually shows
+                // Share / one-time cards: below the first section that actually shows
                 // (Safe to spend by default), so the decision card stays first and the
                 // prompt still sits high enough to be seen and dismissed.
                 val promoSlot: androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
@@ -540,8 +533,7 @@ fun HomeScreen(
                             )
                         }
                     } else if (payday != null) {
-                        // One-time "start budgets on payday?" suggestion. Ahead of the Pro card:
-                        // it's about the user's own money, not an upsell.
+                        // One-time "start budgets on payday?" suggestion.
                         item {
                             PaydaySuggestionCard(
                                 day = payday,
@@ -558,19 +550,6 @@ fun HomeScreen(
                                 merchantNames = recurring.map { it.merchantName },
                                 onReview = onNavigateToSubscriptions,
                                 onDismiss = { viewModel.dismissRecurringSuggestions(recurring) },
-                                modifier = Modifier.padding(horizontal = Dimensions.Padding.content),
-                            )
-                        }
-                    } else if (showProHomeCard) {
-                        // One-time Pro card (#945). Shares the share banner's slot and
-                        // never stacks with it (the eligibility check also excludes it).
-                        item {
-                            ProHomeCard(
-                                onSeePro = {
-                                    viewModel.markProHomeCardHandled()
-                                    showUpgradeSheet = true
-                                },
-                                onDismiss = { viewModel.markProHomeCardHandled() },
                                 modifier = Modifier.padding(horizontal = Dimensions.Padding.content),
                             )
                         }
@@ -954,8 +933,8 @@ fun HomeScreen(
         )
     }
 
-    // Restart would drop what's in these (a licence key being typed, a guess, a scan).
-    val overlayOpen = showUpgradeSheet || showMenuSheet || showEditWidgetsSheet || showFullResyncDialog ||
+    // Restart would drop what's in these (a guess, a scan).
+    val overlayOpen = showMenuSheet || showEditWidgetsSheet || showFullResyncDialog ||
         showSafeToSpendSheet || guessSheet != null || stopTripId != null || uiState.isScanning
     DisposableEffect(overlayOpen) {
         onOverlayChange(overlayOpen)
@@ -972,13 +951,6 @@ fun HomeScreen(
             onSetSectionVisible = viewModel::setHomeSectionVisible,
             shortcuts = homeShortcuts,
             onToggleShortcut = viewModel::toggleHomeShortcut
-        )
-    }
-
-    // Pro upgrade sheet, from the one-time Pro card; the same composable Settings uses.
-    if (showUpgradeSheet) {
-        com.pennywiseai.tracker.presentation.paywall.UpgradeSheet(
-            onDismiss = { showUpgradeSheet = false },
         )
     }
 }

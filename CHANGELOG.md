@@ -161,6 +161,86 @@ Ce qu'un test simule est la situation d'aujourd'hui : pas de Pro. Le commit qui 
 
 Le message de `956d4629` garde l'ancienne phrase sur le garde, puisqu'on ne réécrit pas l'historique : c'est ce journal qui fait foi. La version reste `1.2.0`.
 
+### traces
+
+**Les tests, écrits d'abord** sur la branche `t03-offre-pro-traces-tests` ([consignes de la phase 2](https://github.com/auceps-dev-team/Doni/issues/10#issuecomment-7651778803)). La brique `traces` retire ce que les contrôles Pro laissaient derrière eux : la feuille de mise à niveau et son dialogue de clé de licence, la rangée du haut des réglages, la carte Pro de l'accueil, l'anneau de l'avatar, le dialogue et l'option de pourboire, et `FreeTierLimits`. `fb2648bc` n'avait aucun test pour elle : ses dix tests visaient les contrôles. Les deux classes de tests sont écrites avant le code. Leurs cinq tests restent en attente (`@Ignore("en attente : T03")`) jusqu'au commit qui retire les traces.
+
+- **Les écrans et les composants, dans le code source.** `TracesWithoutProTest`, sur le modèle de `ComptesWithoutProTest`, a trois tests :
+  - aucun fichier du paquet `presentation` ne contient, en mot entier, l'un de ces douze noms : `EntitlementGate`, `isProEntitled`, `FreeTierLimits`, `UpgradeSheet`, `UpgradeViewModel`, `LicenseKeyDialog`, `ProHomeCard`, `showProHomeCard`, `markProHomeCardHandled`, `SupportDevelopmentDialog`, `SupportNudgeCard` et `SupportWebOption` ;
+  - aucun fichier du paquet `ui` non plus ;
+  - le paquet `presentation.paywall` n'existe plus.
+
+  Sa portée : il lit les paquets `presentation` et `ui` du module `app`, dans `src/main`, `src/standard` et `src/fdroid` (mesuré, voir plus bas). Les deux autres sources de l'appli, `src/debug` et `src/benchmarkSeed`, n'ont aucun fichier dans ces paquets : leurs onze fichiers sont dans `debug` et `benchmark` (lu le 12/12/2026). Il échoue si l'un des deux paquets ne contient aucun fichier. Il ne lit ni les autres paquets de l'appli (`core.entitlement`, `billing`, `data`), ni les autres modules : les couleurs `yellow_*` de `core/designsystem` lui échappent.
+- **Les textes et l'option de pourboire, dans les fichiers.** `TracesResourcesWithoutProTest`, sur le modèle de `StringPlaceholderParityTest`, retrouve la racine du dépôt par `settings.gradle.kts`. Il a deux tests :
+  - aucun fichier XML des dossiers `values*` de `app/src/*/res` ne définit de texte (`string`, `plurals` ou `string-array`) dont le nom commence par `upgrade_`, `pro_`, `support_` ou `settings_pro_`. Le test échoue s'il ne trouve pas `app/src/main/res`, ou s'il ne lit aucun texte ;
+  - aucun fichier `SupportWebOption.kt` ne reste sous `app/src/standard` ni sous `app/src/fdroid`. Le test échoue si l'un de ces deux dossiers manque.
+
+  Sa portée : le module `app` seulement. Mesuré à `b96e03a0`, aucun autre module ne définit de texte avec ces préfixes. Il couvre la variante F-Droid sans dépendre de Konsist, qui ne lit pas les ressources, ni de la CI, qui ne lance que les tests de la variante standard (`.github/workflows/test.yml:139`).
+- **Mesuré le 12/12/2026 sur `b96e03a0`**, sous Windows, avec `:app:testStandardDebugUnitTest` :
+  - sans `@Ignore`, les cinq tests échouent, chacun sur son assertion finale (`AssertionError`), et aucun sur un garde ;
+  - `screens read no Pro trace` relève 43 occurrences dans 8 fichiers, tous de la brique : `HomeScreen` (12), `HomeViewModel` (6), `SettingsScreen` (8), `SettingsViewModel` (4), et les quatre fichiers de `presentation/paywall/` (13 en tout) ;
+  - `components read no Pro trace` relève 10 occurrences dans 6 fichiers : `GreetingCard` (2), `PaydaySuggestionCard` (1, dans son commentaire), `ProHomeCard` (2), `SupportDevelopment` (3), et `SupportWebOption` dans `src/standard` et dans `src/fdroid` (1 chacun). Konsist lit donc les deux variantes, ce que les consignes laissaient ouvert ;
+  - `the paywall package is gone` relève les quatre fichiers de `presentation/paywall/` ;
+  - `no resource defines a Pro text` relève 752 définitions de 61 clés distinctes (39 `upgrade_`, 14 `support_`, 4 `pro_` et 4 `settings_pro_`). 749 sont dans `app/src/main/res`, dans 14 dossiers `values*` et 6 fichiers dont `strings_rules.xml`, et 3 dans `app/src/fdroid/res`. Ce sont les 61 clés que trouve aussi un `git grep` ;
+  - `no variant keeps a tip option` relève les deux `SupportWebOption.kt`.
+- **Relevé le 12/12/2026 à `b96e03a0`**, avec `git grep` sur tout le dépôt : ces 61 clés ne sont lues que par sept fichiers, tous de la brique (`UpgradeSheet`, `UpgradeViewModel`, `LicenseKeyDialog`, `SettingsScreen`, `ProHomeCard`, `SupportDevelopment` et le `SupportWebOption` de `src/fdroid`). Aucun test ne les lit.
+
+La version reste `1.2.0`.
+
+**Le retrait des traces**, sur la branche `t03-offre-pro-traces`, après `1f617381`. La brique retire ce que les contrôles Pro laissaient à l'écran, et active ses cinq tests. La version reste `1.2.0`.
+
+- **La feuille de mise à niveau et la clé de licence.** Le paquet `presentation/paywall/` part en entier : `UpgradeSheet`, `UpgradeViewModel`, `UpgradeUiState` et `LicenseKeyDialog`.
+- **La rangée du haut des réglages.** `SettingsScreen` perd l'entrée qui ouvrait la feuille Pro dans la variante Play, et le dialogue « Soutenir le développement » dans la variante F-Droid. Partent avec elle :
+  - `isProEntitled`, `showUpgradeSheet`, `showSupportDialog` et `isFdroidBuild` ;
+  - les deux feuilles et leurs deux imports ;
+  - le paramètre `accent` de `SettingsNavItem`, que seules ces deux rangées passaient ;
+  - le paramètre `settingsViewModel` de `SettingsScreen`, qui ne servait qu'à lire `isProEntitled`. Son seul appelant, `MainScreen`, ne le passait pas. Le hub ne construit donc plus `SettingsViewModel`, qui n'a pas de bloc `init`, et chaque page des réglages construit toujours le sien.
+
+  `SettingsViewModel` n'injecte plus `EntitlementGate`, et `isProEntitled` part.
+- **La carte Pro de l'accueil.**
+  - `ui/components/ProHomeCard.kt` part.
+  - `HomeScreen` perd la carte, `showProHomeCard`, `isProEntitled`, `showUpgradeSheet` et la feuille. Trois commentaires qui renvoyaient à la carte ou à la clé de licence sont réécrits : l'emplacement des cartes ponctuelles, la carte du jour de paie et la liste des fenêtres ouvertes.
+  - `HomeViewModel` perd `showProHomeCard`, `markProHomeCardHandled`, `shouldShowProHomeCard` et ses deux constantes, `installedAtMillis`, `isProEntitled` et l'injection d'`EntitlementGate`. `context` et `_reviewPrompt` restent : ils servent ailleurs.
+  - `ProHomeCardEligibilityTest`, qui testait la règle retirée, part avec elle.
+- **L'anneau de l'avatar**, sur décision du mainteneur du 12/12/2026. `GreetingCard` perd son paramètre `isProEntitled`, la couleur et le tracé de l'anneau, et les sept imports qui ne servaient qu'à eux. Son commentaire est réécrit. L'avatar garde sa forme de cookie, sans aucun anneau.
+- **Le pourboire.** `ui/components/SupportDevelopment.kt` part : le dialogue, et `SupportNudgeCard`. Partent aussi `SupportWebOption.kt` dans les deux variantes, et `app/src/fdroid/res/values/strings.xml`, dont les trois textes étaient des `support_*`. `app/src/fdroid/res` n'a donc plus aucun fichier.
+- **`FreeTierLimits`** (`core/entitlement/FreeTierLimits.kt`) part. Plus rien ne le lisait depuis la phase 1.
+- **Les couleurs `yellow_*`.** Les six couleurs et leur titre partent de `core/designsystem/.../Color.kt`. Seuls l'anneau, la carte Pro et le dialogue de pourboire les lisaient.
+- **Les textes.** Les 61 clés partent :
+  - de `app/src/main/res` : 749 définitions, dans 14 dossiers `values*` ;
+  - de `app/src/fdroid/res` : 3 définitions, avec le fichier.
+
+  Partent aussi, dans chacune des 14 langues, les six commentaires qui ne coiffaient que ces clés : l'adresse de don, la carte Pro, la liste du paywall, la feuille de mise à niveau, le dialogue de licence et la section « PennyWise Pro ». Dans `app/src/main/res`, cela fait 863 lignes retirées dans 84 fichiers, et aucune ajoutée : 749 définitions, 112 lignes de commentaires et 2 lignes vides de l'anglais.
+- **Trois commentaires hors des fichiers de la brique**, réécrits sur [décision du mainteneur](https://github.com/auceps-dev-team/Doni/issues/10#issuecomment-7652658367) (option 1), sans changer de code :
+  - le KDoc d'`avatarRingWidth` (`core/designsystem/.../Dimensions.kt`) : la dimension marque désormais une sélection, le jour choisi d'un défi ou l'avatar et la couleur choisis ;
+  - les deux commentaires de `MarkAsPaidSheet.kt` qui renvoyaient au paywall. Chacun garde ce qu'il dit de la puce.
+- **`PaydaySuggestionCard`** : son commentaire ne renvoie plus à `ProHomeCard`.
+- **`config/detekt/baseline.xml`** perd les 13 entrées qui ne désignent plus rien, comme l'ont fait les retraits de T02 : 7 pour `UpgradeSheet.kt`, 2 pour `LicenseKeyDialog.kt`, 1 pour `SupportDevelopment.kt`, 1 pour `SupportWebOption.kt`, 1 pour la signature de `shouldShowProHomeCard`, et 1 pour une condition de `ManageAccountsScreen.kt` qui ne contient plus `showUpgradeSheet` depuis `comptes`.
+- **Les tests.**
+  - Les cinq tests de la brique s'activent.
+  - `BillingBoundaryTest` n'attend plus `FreeTierLimits` parmi les contrats de `core.entitlement`, ni dans son test ni dans son commentaire.
+  - `BackupExportSessionTest`, `BackupMomentsTest` et `BudgetConversionPromptTest` ne passent plus `entitlementGate` à `SettingsViewModel`.
+- **La documentation.** `docs/design.md` (règle 4 du mouvement) ne cite plus `UpgradeSheet` en exception, et `docs/architecture.md` ne compte plus `FreeTierLimits` parmi les contrats.
+- **Les imports déjà inutilisés avant la brique**, retirés dans les fichiers touchés : `Alignment` et `HomeSectionLayout` dans `HomeScreen.kt`, `mapLatest` dans `HomeViewModel.kt`, `FontWeight` dans `GreetingCard.kt`. Un script qui cherche le nom de chaque import dans le reste du fichier n'en trouve plus aucun dans les 15 fichiers Kotlin touchés.
+- **Mesuré le 12/12/2026, en local**, sous Windows :
+  - `spotlessCheck` et `:app:compileFdroidDebugKotlin` passent ;
+  - `:app:testStandardDebugUnitTest`, limité aux zones touchées (architecture, ressources, réglages, accueil, `ui` et tous les `*WithoutPro*`) : 424 tests dans 70 classes. Passent les cinq tests de la brique, `BillingBoundaryTest`, `BackupExportSessionTest`, `BackupMomentsTest`, `BudgetConversionPromptTest`, `StringPlaceholderParityTest` et toutes les classes d'architecture ;
+  - 4 échecs, tous dans `CelebrationClaimsTest`, que la brique ne touche pas : chacun attend une réclamation que `claimCelebrations` refuse. Ce test écrit un DataStore sur disque, et `claimCelebrations` rend un ensemble vide quand l'écriture lève une `IOException`. C'est la cause probable, celle des échecs DataStore déjà connus sous Windows sur cette machine, mais l'exception est avalée et n'a pas été observée. La brique ne touche ni les célébrations ni les préférences, et la CI passe ce test 9 fois sur 9 à `1f617381`, sous Linux ;
+  - `:app:lintStandardDebug` passe, sans erreur absente de la baseline. Lint signale 177 entrées de `app/lint-baseline.xml` qui ne correspondent plus à rien, toutes briques confondues ;
+  - les trois contrôles de Doni passent.
+- **Laissé aux briques suivantes, ou signalé.** Relevé le 12/12/2026 sur l'arbre de travail.
+  - `EntitlementGate` : plus aucun fichier de `presentation/` ni de `ui/` ne le lit, dans aucune variante. Dans le code de production, son nom n'apparaît plus que dans `billing/` (sa définition et `LicenseManager`), `core/entitlement/ProEntitlement.kt` et `di/EntitlementContractsModule.kt`, ainsi que dans les profils générés. Il revient à `facturation`.
+  - `billing/license/LicenseManager` : `activate`, `moveHere`, `remove` et `license` perdent leur seul appelant, `UpgradeViewModel`. `isLicensed` reste lu par `EntitlementGate`. Le gestionnaire revient à `licence`.
+  - `PurchaseLauncher` est encore lié par les deux `BillingModule`, mais il n'est plus injecté nulle part. `PurchaseResult` n'apparaît plus que dans `PurchaseLauncher`, qui le déclare, et dans les deux passerelles de paiement, qui le renvoient. Les deux reviennent à `facturation`.
+  - `Constants.Links.PRO_PAGE_URL` n'a plus de lecteur. `BuildConfig.IS_FDROID_BUILD` non plus : il n'est plus que défini dans `app/build.gradle.kts`. Les deux reviennent à `facturation`.
+  - Les préférences `pro_home_card_handled` et `support_nudge_last_shown_epoch_day`, avec leurs fonctions dans `UserPreferencesRepository` (et `claimSupportNudge` dans `BillingPreferences`) : hors de `data/preferences/`, seul `UserPreferencesStorageGoldenTest` les appelle encore. Elles reviennent à `facturation`.
+  - `app/lint-baseline.xml` garde les entrées des textes et des fichiers retirés. `facturation` rafraîchit la baseline.
+  - Le cliquet des paquets : l'arête `presentation -> billing` disparaît avec la brique. `PackageEdgeRatchetTest` l'affiche sans échouer, avec les 9 arêtes qu'il affichait déjà à `1f617381`. Elle revient à `facturation`.
+  - Les profils de référence générés (`app/src/main/generated/baselineProfiles/`) gardent des lignes pour les classes retirées. Des règles pour des classes disparues sont sans effet. Ces profils se régénèrent sur un appareil (`docs/performance.md`), et c'est prévu après T03.
+  - `config/detekt/baseline.xml` : les entrées de `GreetingCard`, `HomeScreen` et `SettingsScreen` gardent leur ancienne signature. Detekt ne fait qu'avertir, et ses écarts hors baseline (environ 2 450, mesurés par la coordination) seront traités hors de T03.
+  - Des commentaires des fichiers réservés renvoient encore au paywall ou au Pro : `billing/`, `Constants.kt` et `data/preferences/`. Ils partent avec `facturation`.
+  - `docs/design.md`, règle 4 : le bouton du dock (`PennyWiseBottomNavigation.kt:306-312`) utilise un `scaleIn`. C'est antérieur à T03, et c'est noté pour plus tard.
+
 ## Note - 2026-12-11 - T03, tests de la brique quotas en attente
 
 Branche `t03-offre-pro-quotas-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Les tests de la brique `quotas` sont écrits avant le code, un par contrôle Pro qu'elle retire, et mis en attente jusqu'au commit qui retire ce contrôle.
