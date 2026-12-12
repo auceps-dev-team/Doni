@@ -92,7 +92,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
@@ -131,7 +130,6 @@ class HomeViewModel @Inject constructor(
     private val deleteTransactionUseCase: DeleteTransactionUseCase,
     private val restoreTransactionUseCase: RestoreTransactionUseCase,
     @ApplicationContext private val context: Context,
-    entitlementGate: com.pennywiseai.tracker.billing.EntitlementGate,
     private val categoryRepository: CategoryRepository,
     private val recurringSuggestionsUseCase: com.pennywiseai.tracker.domain.usecase.RecurringSuggestionsUseCase,
     private val mascotMoments: MascotMoments,
@@ -148,12 +146,6 @@ class HomeViewModel @Inject constructor(
     private val convert: ConvertAmount = { amount, from, to ->
         currencyConversionService.convertAmountOrNull(amount, from, to)
     }
-
-    /**
-     * Drives the subtle Pro chip in the home top bar — hidden when the
-     * user is already entitled so we never push to existing buyers.
-     */
-    val isProEntitled: StateFlow<Boolean> = entitlementGate.isProEntitled
 
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
@@ -316,10 +308,6 @@ class HomeViewModel @Inject constructor(
     private val _reviewPrompt = MutableStateFlow<ReviewPrompt?>(null)
     val reviewPrompt: StateFlow<ReviewPrompt?> = _reviewPrompt.asStateFlow()
 
-    // Fixed for the process: read once rather than over binder on every transaction-count change.
-    private val installedAtMillis by lazy {
-        context.packageManager.getPackageInfo(context.packageName, 0).firstInstallTime
-    }
     /**
      * The weekly guess on offer (null hides it) and the open guess sheet. The sheet keeps
      * its own copy of the question, so answering (which retires the card) leaves it open,
@@ -330,23 +318,6 @@ class HomeViewModel @Inject constructor(
     val weeklyGuess: StateFlow<WeeklyGuessQuestion?> = _weeklyGuess.asStateFlow()
     private val _guessSheet = MutableStateFlow<WeeklyGuessSheet?>(null)
     val guessSheet: StateFlow<WeeklyGuessSheet?> = _guessSheet.asStateFlow()
-
-    /** The one-time Home card pointing engaged free users to Pro (#945). */
-    val showProHomeCard: StateFlow<Boolean> = combine(
-        entitlementGate.resolvedProEntitlement,
-        userPreferencesRepository.proHomeCardHandled,
-        transactionRepository.observeActiveTransactionCount(),
-        _reviewPrompt,
-    ) { isPro, handled, count, reviewPrompt ->
-        shouldShowProHomeCard(
-            isPro = isPro,
-            handled = handled,
-            installedAtMillis = installedAtMillis,
-            nowMillis = System.currentTimeMillis(),
-            transactionCount = count,
-            reviewPromptShowing = reviewPrompt != null,
-        )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     /**
      * The one-time "start budgets on payday?" card: the day the salary seems to land, offered
@@ -1510,11 +1481,6 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch { userPreferencesRepository.markPaydaySuggestionHandled() }
     }
 
-    /** "See Pro" or ✕ on the Pro card — either way it never comes back. */
-    fun markProHomeCardHandled() {
-        viewModelScope.launch { userPreferencesRepository.markProHomeCardHandled() }
-    }
-
     fun checkForInAppReview(activity: ComponentActivity) {
         viewModelScope.launch {
             // Get current transaction count as additional eligibility factor
@@ -1691,27 +1657,6 @@ class HomeViewModel @Inject constructor(
         const val SCAN_RESULT_HOLD_MILLIS = 1_600L
     }
 }
-
-internal const val PRO_CARD_MIN_INSTALL_DAYS = 14L
-internal const val PRO_CARD_MIN_TRANSACTIONS = 30
-
-/**
- * Eligibility for the one-time Home Pro card (#945): a free user (a null [isPro] means
- * entitlement is still loading, so stay hidden) who installed 14+ days ago, has 30+
- * transactions, hasn't tapped or dismissed it, and isn't looking at the share banner.
- */
-internal fun shouldShowProHomeCard(
-    isPro: Boolean?,
-    handled: Boolean,
-    installedAtMillis: Long,
-    nowMillis: Long,
-    transactionCount: Int,
-    reviewPromptShowing: Boolean,
-): Boolean = isPro == false &&
-    !handled &&
-    !reviewPromptShowing &&
-    transactionCount >= PRO_CARD_MIN_TRANSACTIONS &&
-    nowMillis - installedAtMillis >= java.util.concurrent.TimeUnit.DAYS.toMillis(PRO_CARD_MIN_INSTALL_DAYS)
 
 data class HomeUiState(
     /** A scan was asked for without SMS access; Home asks for it, then clears this. */

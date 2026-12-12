@@ -288,9 +288,9 @@ bank-notification allowlist is `data/notification/BankNotificationConfig`, and
 the foreground check goes through `core/AppForegroundState`.
 
 `BillingBoundaryTest` keeps `data` and `core` from importing `billing`. Data
-code gates on Pro through `core.entitlement` (`ProEntitlement`,
-`LicenseRestorer`, `FreeTierLimits`), which `di/EntitlementContractsModule`
-binds to `EntitlementGate` and `LicenseManager`.
+code gates on Pro through `core.entitlement` (`ProEntitlement` and
+`LicenseRestorer`), which `di/EntitlementContractsModule` binds to
+`EntitlementGate` and `LicenseManager`.
 
 Two more rules check where files live rather than what they import: no file in
 any source set may be in the retired `ui.screens` package (by path or by

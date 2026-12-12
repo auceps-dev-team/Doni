@@ -25,21 +25,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawOutline
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import com.pennywiseai.tracker.R
 import com.pennywiseai.tracker.data.database.entity.ProfileEntity
 import com.pennywiseai.tracker.ui.theme.Dimensions
 import com.pennywiseai.tracker.ui.theme.Spacing
-import com.pennywiseai.tracker.ui.theme.isAppInDarkTheme
-import com.pennywiseai.tracker.ui.theme.yellow_accent_dark
-import com.pennywiseai.tracker.ui.theme.yellow_dark
 import java.time.LocalTime
 
 @Composable
@@ -53,7 +45,6 @@ fun GreetingCard(
     profiles: List<ProfileEntity> = emptyList(),
     selectedProfileId: Long? = null,
     onProfileSelected: (Long?) -> Unit = {},
-    isProEntitled: Boolean = false,
     /** A line under the name, e.g. when SMS were last read. */
     status: (@Composable () -> Unit)? = null,
 ) {
@@ -115,33 +106,15 @@ fun GreetingCard(
 
             Spacer(modifier = Modifier.width(Spacing.xs))
 
-            // The avatar in a cookie shape, edged by a "membership ring" — the only Pro
-            // signal, no pill, no label. Solid gold = Pro member; dashed gold = free user.
-            // Tapping opens Settings for everyone, like the avatar on every other tab;
-            // upgrading stays on its own controls.
-            val ringColor = if (isAppInDarkTheme()) yellow_accent_dark else yellow_dark
-            val cookie = MaterialShapes.Cookie9Sided.toShape()
+            // The avatar in a cookie shape. Tapping opens Settings, like the avatar on
+            // every other tab.
             ProfileAvatar(
                 name = userName,
                 imageUri = profileImageUri,
                 backgroundColor = profileBackgroundColor,
                 size = Dimensions.Icon.avatar,
-                shape = cookie,
+                shape = MaterialShapes.Cookie9Sided.toShape(),
                 onClick = onAvatarClick,
-                modifier = Modifier
-                    .drawWithContent {
-                        drawContent()
-                        // Clipped to the cookie, so half the stroke shows: draw it double.
-                        val stroke = Dimensions.Component.avatarRingWidth.toPx() * 2
-                        val dash = if (!isProEntitled) {
-                            PathEffect.dashPathEffect(floatArrayOf(stroke * 1.25f, stroke), 0f)
-                        } else null
-                        drawOutline(
-                            outline = cookie.createOutline(size, layoutDirection, this),
-                            color = ringColor,
-                            style = Stroke(width = stroke, pathEffect = dash)
-                        )
-                    }
             )
         }
         status?.invoke()

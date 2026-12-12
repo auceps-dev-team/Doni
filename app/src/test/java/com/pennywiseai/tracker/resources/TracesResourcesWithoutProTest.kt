@@ -1,7 +1,6 @@
 package com.pennywiseai.tracker.resources
 
 import org.junit.Assert.assertTrue
-import org.junit.Ignore
 import org.junit.Test
 import org.w3c.dom.Element
 import java.io.File
@@ -51,7 +50,6 @@ class TracesResourcesWithoutProTest {
 
     private fun File.shown(): String = relativeTo(root).invariantSeparatorsPath
 
-    @Ignore("en attente : T03")
     @Test
     fun `no resource defines a Pro text`() {
         val resDirs = sourceSets.map { File(it, "res") }.filter { it.isDirectory }
@@ -74,7 +72,6 @@ class TracesResourcesWithoutProTest {
         assertTrue("Doni has no Pro tier (R6), so no Pro text:\n" + found.joinToString("\n"), found.isEmpty())
     }
 
-    @Ignore("en attente : T03")
     @Test
     fun `no variant keeps a tip option`() {
         val variants = listOf("standard", "fdroid").map { File(root, "app/src/$it") }

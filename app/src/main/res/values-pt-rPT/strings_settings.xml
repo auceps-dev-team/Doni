@@ -7,11 +7,6 @@
     <!-- Shared dialog actions -->
     <string name="settings_action_cancel">cancelar</string>
     <string name="settings_action_ok">Certo</string>
-    <!-- PennyWise Pro -->
-    <string name="settings_pro_title_active">PennyWise Pro</string>
-    <string name="settings_pro_title_upgrade">Atualizar para PennyWise Pro</string>
-    <string name="settings_pro_subtitle_active">Ativo · todos os recursos de energia desbloqueados</string>
-    <string name="settings_pro_subtitle_upgrade">Regras ilimitadas, declarações, exportações e muito mais</string>
     <!-- Personalization -->
     <string name="settings_appearance_title">Aparência</string>
     <string name="settings_appearance_subtitle">Tema, cores, fontes &amp; navegação</string>

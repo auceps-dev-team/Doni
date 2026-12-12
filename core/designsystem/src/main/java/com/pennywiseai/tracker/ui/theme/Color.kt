@@ -186,18 +186,6 @@ val RosePine_Overlay = Color(0xFF524F67)
 val RosePine_Overlay_secondary = Color(0xFF6E6A86)
 val RosePine_Overlay_tertiary = Color(0xFF403D52)
 
-// Settings Icon Background Colors
-val yellow_light = Color(0xFFFFF8E1)
-val yellow_dark = Color(0xFFF57F17)
-/** Body text on a [yellow_light] surface — readable in both themes since the surface never darkens. */
-val yellow_on_light = Color(0xFF3A2B00)
-/** Pro tonal card in dark theme: a deep gold surface so it sits with the other cards. */
-val yellow_surface_dark = Color(0xFF2E2614)
-/** Text on [yellow_surface_dark]. */
-val yellow_on_dark = Color(0xFFFFE6A8)
-/** Accent (icon, action) on [yellow_surface_dark]. */
-val yellow_accent_dark = Color(0xFFFFC24A)
-
 // AMOLED Dark Mode Colors
 val amoled_background = Color(0xFF000000)
 val amoled_surface = Color(0xFF1A1A1A)

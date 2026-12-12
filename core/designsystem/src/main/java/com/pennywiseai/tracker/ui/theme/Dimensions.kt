@@ -173,7 +173,7 @@ object Dimensions {
         /** Height of a status pill such as Home's "Updated 5 min ago". */
         val statusChipHeight = 32.dp
 
-        /** The Pro "membership ring" edging Home's avatar. */
+        /** The ring that marks a selection: the picked day of a challenge, the chosen avatar or colour. */
         val avatarRingWidth = 2.dp
 
         /** The outline around a selected chart mark, such as a heatmap day. */

@@ -481,9 +481,8 @@ it by `Dimensions.Component.bottomBarHeight`.
      content, a quarter of the bar for chrome, a quarter of the screen for a
      screen push), never full-width by default.
   4. **No bounce on data; no scale-in on icons or content** (Material reads
-     scale as elevation) — fade them. The one exception is the one-shot Pro
-     purchase celebration in `UpgradeSheet`, which springs its icon in on
-     `fastSpatialSpec()`. Empty states and success checks don't scale.
+     scale as elevation) — fade them. Empty states and success checks don't
+     scale.
   5. **Stagger once**, on a screen's first entrance: `StaggeredEntrance` with
      `delayMs = staggerDelayMs(index)` and `skip = rememberEntranceDone()`
      (saveable). One step and cap for every screen — don't re-type `50L * …`.

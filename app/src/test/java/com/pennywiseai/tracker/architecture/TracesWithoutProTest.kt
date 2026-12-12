@@ -3,7 +3,6 @@ package com.pennywiseai.tracker.architecture
 import com.lemonappdev.konsist.api.Konsist
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 import org.junit.Assert.assertTrue
-import org.junit.Ignore
 import org.junit.Test
 
 /**
@@ -21,15 +20,12 @@ import org.junit.Test
  */
 class TracesWithoutProTest {
 
-    @Ignore("en attente : T03")
     @Test
     fun `screens read no Pro trace`() = assertNone(filesIn("$APP.presentation"))
 
-    @Ignore("en attente : T03")
     @Test
     fun `components read no Pro trace`() = assertNone(filesIn("$APP.ui"))
 
-    @Ignore("en attente : T03")
     @Test
     fun `the paywall package is gone`() {
         val left = appFiles.filter { it.isIn(PAYWALL) }.map { it.path }
