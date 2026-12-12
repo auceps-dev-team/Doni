@@ -161,6 +161,16 @@ Ce qu'un test simule est la situation d'aujourd'hui : pas de Pro. Le commit qui 
 
 Le message de `956d4629` garde l'ancienne phrase sur le garde, puisqu'on ne réécrit pas l'historique : c'est ce journal qui fait foi. La version reste `1.2.0`.
 
+### licence
+
+#### Tests en attente (`t03-offre-pro-licence-tests`)
+
+Branche `t03-offre-pro-licence-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)), tests seuls (`doniVersion` reste `1.2.0`, aucun fichier de production modifié). Suite à la décision du mainteneur du 11/12/2026 d'ôter `license_key` et `license_instance_id` du format de sauvegarde ([note d'ouverture de T03](CHANGELOG.md#note---2026-12-11---t03-ouverte-men%C3%A9e-%C3%A0-plusieurs)), `BackupLicenseKeysTest` est écrit sur le modèle de `BackupWebhookIntervalKeyTest` (T02) :
+
+- `olderBackupCarryingLicenseKeysStillDecodes` (**actif**) : décode une sauvegarde fictive dont `preferences.app` porte `license_key`, `license_instance_id` (valeurs synthétiques `SYNTHETIC-LICENSE-KEY` et `SYNTHETIC-INSTANCE-ID`) et `has_shown_review_prompt = true`, et vérifie que ce dernier reste lu. Il passe aujourd'hui comme après le retrait des clés, grâce à `ignoreUnknownKeys = true` (`BackupSerializers.kt:97`, lu).
+- `newBackupsNoLongerWriteLicenseKeys` (**en attente**, sous `@Ignore("en attente : T03")`) : encode `AppPreferences()` avec `backupJson` et vérifie que le JSON ne contient ni `license_key` ni `license_instance_id`. Il utilise le constructeur par défaut pour compiler avant comme après le retrait des deux champs en phase 3.
+- **Échec actuel lu, pas mesuré** (faute de SDK Android sur ce poste) : `backupJson` règle `encodeDefaults = true` (`BackupSerializers.kt:99`) et `explicitNulls` vaut `true` par défaut dans `kotlinx.serialization`, de sorte que `AppPreferences()` émet aujourd'hui `"license_key":null` et `"license_instance_id":null`. Le commit de code de `licence` en phase 3 sera sa première exécution réelle.
+
 ## Note - 2026-12-11 - T03, tests de la brique quotas en attente
 
 Branche `t03-offre-pro-quotas-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Les tests de la brique `quotas` sont écrits avant le code, un par contrôle Pro qu'elle retire, et mis en attente jusqu'au commit qui retire ce contrôle.
