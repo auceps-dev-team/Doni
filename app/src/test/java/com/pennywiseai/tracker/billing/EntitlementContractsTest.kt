@@ -1,6 +1,5 @@
 package com.pennywiseai.tracker.billing
 
-import com.pennywiseai.tracker.billing.license.LicenseManager
 import com.pennywiseai.tracker.core.entitlement.ProEntitlement
 import io.mockk.every
 import io.mockk.mockk
@@ -22,35 +21,28 @@ class EntitlementContractsTest {
     private fun gate(
         play: MutableStateFlow<Boolean>,
         initialized: MutableStateFlow<Boolean>,
-        license: MutableStateFlow<Boolean?>,
     ): ProEntitlement {
         val source = mockk<EntitlementSource> {
             every { isPro } returns play
             every { isInitialized } returns initialized
         }
-        val manager = mockk<LicenseManager> {
-            every { resolvedLicenseEntitlement } returns license
-            every { isLicensed } returns MutableStateFlow(license.value == true)
-        }
-        return EntitlementGate(source, manager, scope)
+        return EntitlementGate(source, scope)
     }
 
     @Test
     fun `unresolved, free and Pro pass through the contract unchanged`() {
         val play = MutableStateFlow(false)
         val initialized = MutableStateFlow(false)
-        val license = MutableStateFlow<Boolean?>(null)
         try {
-            val pro = gate(play, initialized, license)
+            val pro = gate(play, initialized)
             assertNull(pro.resolvedProEntitlement.value)
             assertFalse(pro.isProEntitled.value)
 
             initialized.value = true
-            license.value = false
             assertEquals(false, pro.resolvedProEntitlement.value)
             assertFalse(pro.isProEntitled.value)
 
-            license.value = true
+            play.value = true
             assertEquals(true, pro.resolvedProEntitlement.value)
             assertTrue(pro.isProEntitled.value)
         } finally {
@@ -61,7 +53,7 @@ class EntitlementContractsTest {
     @Test
     fun `an always-Pro source (F-Droid) is Pro from the first read`() {
         try {
-            val pro = gate(MutableStateFlow(true), MutableStateFlow(true), MutableStateFlow(null))
+            val pro = gate(MutableStateFlow(true), MutableStateFlow(true))
             assertEquals(true, pro.resolvedProEntitlement.value)
             assertTrue(pro.isProEntitled.value)
         } finally {

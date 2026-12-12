@@ -3,7 +3,7 @@ package com.pennywiseai.tracker.data.preferences
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Cached Pro state, the website license, and the usage limits around them. Backed by the
+ * Cached Pro state and the usage limits around it. Backed by the
  * single user_preferences DataStore through [UserPreferencesRepository]; keys and defaults
  * are pinned by the UserPreferences golden tests.
  */
@@ -12,10 +12,6 @@ interface BillingPreferences {
     val proCachedIsPro: Flow<Boolean>
 
     suspend fun setProCachedIsPro(isPro: Boolean)
-
-    val storedLicense: Flow<StoredLicense?>
-
-    suspend fun setStoredLicense(license: StoredLicense?)
 
     /** Epoch millis of the last successful statement import, or null if there hasn't been one. */
     val lastStatementImportAt: Flow<Long?>

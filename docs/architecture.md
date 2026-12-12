@@ -136,7 +136,7 @@ app/
 │   ├── worker/                  # WorkManager jobs and the schedulers that enqueue them (SMS scan, scheduled backups)
 │   │   └── smsscan/             # The SMS scan's stages: source, classifier, pipeline, writer, cleanup
 │   ├── widget/                  # Home-screen widgets
-│   ├── billing/                 # Play Billing, license keys, EntitlementGate
+│   ├── billing/                 # Play Billing, EntitlementGate
 │   ├── backup/ core/ utils/
 └── build.gradle.kts             # Flavors: standard, fdroid
 core/designsystem/               # PennyWiseTheme, ui.theme tokens, fonts, LocalBlurEffects,
@@ -288,9 +288,8 @@ bank-notification allowlist is `data/notification/BankNotificationConfig`, and
 the foreground check goes through `core/AppForegroundState`.
 
 `BillingBoundaryTest` keeps `data` and `core` from importing `billing`. Data
-code gates on Pro through `core.entitlement` (`ProEntitlement` and
-`LicenseRestorer`), which `di/EntitlementContractsModule` binds to
-`EntitlementGate` and `LicenseManager`.
+code gates on Pro through `core.entitlement` (`ProEntitlement`), which
+`di/EntitlementContractsModule` binds to `EntitlementGate`.
 
 Two more rules check where files live rather than what they import: no file in
 any source set may be in the retired `ui.screens` package (by path or by

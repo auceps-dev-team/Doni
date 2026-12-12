@@ -234,12 +234,10 @@ open class UserPreferencesRepository internal constructor(
         // while the BillingClient connects.
         val PRO_CACHED_IS_PRO = booleanPreferencesKey("pro_cached_is_pro")
 
-        // Website-sold Pro (Dodo license key). Key + activation instance are
-        // what Dodo needs to validate; validated_at drives the offline policy.
-        val LICENSE_KEY = stringPreferencesKey("license_key")
-        val LICENSE_INSTANCE_ID = stringPreferencesKey("license_instance_id")
-        val LICENSE_VALIDATED_AT = longPreferencesKey("license_validated_at")
-        val LICENSE_PRODUCT_NAME = stringPreferencesKey("license_product_name")
+        // Keys `license_key`, `license_instance_id`, `license_validated_at` and
+        // `license_product_name` were read on disk until Doni 1.2.0 and dropped
+        // with the Dodo license client (never cleaned from DataStore). Never
+        // reuse those four names, or old values on disk would be read as the new field.
 
         // F-Droid support nudge — epoch-day of the last contextual "Support
         // development" prompt, so it stays frequency-capped.
@@ -373,10 +371,10 @@ open class UserPreferencesRepository internal constructor(
 
         /**
          * Still carried, by the older explicit sections of PreferencesSnapshot, with their
-         * own merge rules (additive lists; UPI and license only fill an empty slot).
+         * own merge rules (additive lists; UPI only fills an empty slot).
          */
         val IN_LEGACY_SECTIONS = setOf(
-            K.DISMISSED_RECURRING_SUGGESTIONS, K.UPI_ID, K.LICENSE_KEY, K.LICENSE_INSTANCE_ID, K.HAS_SKIPPED_SMS_PERMISSION,
+            K.DISMISSED_RECURRING_SUGGESTIONS, K.UPI_ID, K.HAS_SKIPPED_SMS_PERMISSION,
             K.HAS_SHOWN_SCAN_TUTORIAL, K.LAST_SCAN_TIMESTAMP, K.LAST_SCAN_PERIOD, K.FIRST_LAUNCH_TIME,
             K.HAS_SHOWN_REVIEW_PROMPT, K.LAST_REVIEW_PROMPT_TIME
         ).map { it.name }.toSet()
@@ -395,7 +393,7 @@ open class UserPreferencesRepository internal constructor(
             K.WEEKLY_GUESS_HANDLED_WEEK, K.WEEKLY_GUESS_OFF,
             K.CHALLENGES, K.APP_LOCK_ENABLED, K.APP_LOCK_TIMEOUT_MINUTES, K.LAST_AUTH_TIMESTAMP,
             K.APP_LOCK_NO_SCREEN_LOCK_NOTICE_SHOWN, K.HIDE_WIDGET_AMOUNTS_WHILE_LOCKED, K.HAS_USED_FULL_RESYNC,
-            K.PRO_CACHED_IS_PRO, K.LICENSE_VALIDATED_AT, K.LICENSE_PRODUCT_NAME, K.SUPPORT_NUDGE_LAST_SHOWN_DAY,
+            K.PRO_CACHED_IS_PRO, K.SUPPORT_NUDGE_LAST_SHOWN_DAY,
             K.LAST_STATEMENT_IMPORT_AT, K.LAST_SEEN_APP_VERSION, K.MONTHLY_BUDGET_LIMIT,
             K.HAS_MIGRATED_TO_BUDGET_GROUPS, K.SHAKE_TO_HIDE_HINT_SHOWN, K.HAS_COMPLETED_ONBOARDING, K.ONBOARDING_STEP,
             K.ONBOARDING_CURRENCY,
@@ -1370,36 +1368,6 @@ open class UserPreferencesRepository internal constructor(
         }
     }
 
-    /** Stored website license (Dodo). Null [StoredLicense.key] means none. */
-    override val storedLicense: Flow<StoredLicense?> = dataStore.data.map { p ->
-        p[PreferencesKeys.LICENSE_KEY]?.let { key ->
-            StoredLicense(
-                key = key,
-                instanceId = p[PreferencesKeys.LICENSE_INSTANCE_ID],
-                validatedAt = p[PreferencesKeys.LICENSE_VALIDATED_AT] ?: 0L,
-                productName = p[PreferencesKeys.LICENSE_PRODUCT_NAME],
-            )
-        }
-    }
-
-    override suspend fun setStoredLicense(license: StoredLicense?) {
-        dataStore.edit { p ->
-            if (license == null) {
-                p.remove(PreferencesKeys.LICENSE_KEY)
-                p.remove(PreferencesKeys.LICENSE_INSTANCE_ID)
-                p.remove(PreferencesKeys.LICENSE_VALIDATED_AT)
-                p.remove(PreferencesKeys.LICENSE_PRODUCT_NAME)
-            } else {
-                p[PreferencesKeys.LICENSE_KEY] = license.key
-                license.instanceId?.let { p[PreferencesKeys.LICENSE_INSTANCE_ID] = it }
-                    ?: p.remove(PreferencesKeys.LICENSE_INSTANCE_ID)
-                p[PreferencesKeys.LICENSE_VALIDATED_AT] = license.validatedAt
-                license.productName?.let { p[PreferencesKeys.LICENSE_PRODUCT_NAME] = it }
-                    ?: p.remove(PreferencesKeys.LICENSE_PRODUCT_NAME)
-            }
-        }
-    }
-
     /** Epoch-day the contextual F-Droid support nudge was last shown (0 = never). */
     val supportNudgeLastShownDay: Flow<Long> = dataStore.data
         .map { it[PreferencesKeys.SUPPORT_NUDGE_LAST_SHOWN_DAY] ?: 0L }
@@ -2074,14 +2042,6 @@ data class UserPreferences(
     val selectedProfileId: Long? = null,
     /** Day of the month (1..31) the budget cycle starts on. 1 = calendar month. */
     val budgetCycleStartDay: Int = 1
-)
-
-/** A website-sold Pro license as persisted in DataStore. */
-data class StoredLicense(
-    val key: String,
-    val instanceId: String?,
-    val validatedAt: Long,
-    val productName: String?,
 )
 
 /**

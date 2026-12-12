@@ -241,6 +241,68 @@ La version reste `1.2.0`.
   - Des commentaires des fichiers réservés renvoient encore au paywall ou au Pro : `billing/`, `Constants.kt` et `data/preferences/`. Ils partent avec `facturation`.
   - `docs/design.md`, règle 4 : le bouton du dock (`PennyWiseBottomNavigation.kt:306-312`) utilise un `scaleIn`. C'est antérieur à T03, et c'est noté pour plus tard.
 
+### licence
+
+#### Tests en attente (`t03-offre-pro-licence-tests`)
+
+Branche `t03-offre-pro-licence-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)), tests seuls (`doniVersion` reste `1.2.0`, aucun fichier de production modifié). Suite à la décision du mainteneur du 11/12/2026 d'ôter `license_key` et `license_instance_id` du format de sauvegarde ([note d'ouverture de T03](CHANGELOG.md#note---2026-12-11---t03-ouverte-men%C3%A9e-%C3%A0-plusieurs)), `BackupLicenseKeysTest` est écrit sur le modèle de `BackupWebhookIntervalKeyTest` (T02) :
+
+- `olderBackupCarryingLicenseKeysStillDecodes` (**actif**) : décode une sauvegarde fictive dont `preferences.app` porte `license_key`, `license_instance_id` (valeurs synthétiques `SYNTHETIC-LICENSE-KEY` et `SYNTHETIC-INSTANCE-ID`) et `has_shown_review_prompt = true`, et vérifie que ce dernier reste lu. Il passe aujourd'hui comme après le retrait des clés, grâce à `ignoreUnknownKeys = true` (`BackupSerializers.kt:97`, lu).
+- `newBackupsNoLongerWriteLicenseKeys` (**en attente**, sous `@Ignore("en attente : T03")`) : encode `AppPreferences()` avec `backupJson` et vérifie que le JSON ne contient ni `license_key` ni `license_instance_id`. Il utilise le constructeur par défaut pour compiler avant comme après le retrait des deux champs en phase 3.
+- **Échec actuel lu, pas mesuré** (faute de SDK Android sur ce poste) : `backupJson` règle `encodeDefaults = true` (`BackupSerializers.kt:99`) et `explicitNulls` vaut `true` par défaut dans `kotlinx.serialization`, de sorte que `AppPreferences()` émet aujourd'hui `"license_key":null` et `"license_instance_id":null`. Le commit de code de `licence` en phase 3 sera sa première exécution réelle.
+
+#### Garde de la brique, en attente (`t03-offre-pro-licence-tests`)
+
+`LicenceWithoutProTest` (`app/src/test/java/com/pennywiseai/tracker/architecture/LicenceWithoutProTest.kt`), sur le modèle de `TracesWithoutProTest`, ajoute trois tests en attente sous `@Ignore("en attente : T03")` :
+- aucun fichier de production n'est dans le paquet `com.pennywiseai.tracker.billing.license` ;
+- aucun fichier de production n'importe `io.ktor` ;
+- aucun fichier de production ne nomme `LicenseRestorer`, `StoredLicense` ou `LICENSE_MOVE_URL` en mots entiers.
+
+Sa portée : `Konsist.scopeFromProduction(moduleName = "app")` lit `src/main`, `src/standard` et `src/fdroid` (mesuré le 12/12/2026 dans `TracesWithoutProTest`). Ces symboles existent à `12dfcce0` (mesuré par recherche), donc les trois tests échoueraient sans `@Ignore` : faute de SDK Android sur ce poste, cet échec est **lu, pas mesuré**. La version reste `1.2.0`.
+
+#### Retrait des licences Dodo, de Ktor et des clés de sauvegarde (`t03-offre-pro-licence`)
+
+Branche `t03-offre-pro-licence` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)), `doniVersion` reste à `1.2.0`. Ce commit retire le client de licence site web (Dodo Payments), Ktor, le Cloudflare Worker associé et les clés de sauvegarde de la licence, et active les quatre tests en attente.
+
+- **Décisions et accords.**
+  - Accord du mainteneur du 11/12/2026 pour retirer `license_key` et `license_instance_id` du format de sauvegarde ([note d'ouverture de T03](CHANGELOG.md#note---2026-12-11---t03-ouverte-men%C3%A9e-%C3%A0-plusieurs)), requis par `.agents/skills/backup-maintainer/SKILL.md:139`. Question de `SKILL.md:89-90` : une version plus ancienne qui restaure une sauvegarde neuve n'y trouve pas ces clés et les décode à leur défaut `null`, donc `BackupImporter` laisse l'état local de licence intact (`preferences.app.licenseKey?.let { ... }` lu dans `v1.0.0` / `12dfcce0`). C'est sans conséquence : l'utilisateur ne perd rien qu'il possédait déjà, et Doni est gratuit sans offre Pro (R6).
+  - Décision 1 du 12/12/2026 : retrait de `tools/license-move-worker/` (`README.md`, `worker.js`, `wrangler.toml`), qui servait au transfert d'activation Dodo.
+  - Décision 2 du 12/12/2026 : les quatre préférences de licence (`license_key`, `license_instance_id`, `license_validated_at`, `license_product_name`) sortent du code sans nettoyage sur le téléphone ; un commentaire interdit de réutiliser ces quatre noms.
+- **Témoin du contrôle des hôtes (mesuré le 12/12/2026)** sur les deux APK universels de debug de `main` (`d44a2ebc`, run CI `48775368754`) avec `scripts/doni/check-apk-hosts.py` et une copie de `forbidden-hosts.txt` complétée par `live.dodopayments.com` et `test.dodopayments.com` :
+  - `app-standard-universal-debug.apk` (2 066 entrées lues) : trouve `live.dodopayments.com` (UTF-8) et `test.dodopayments.com` (UTF-8) dans `classes30.dex` ;
+  - `app-fdroid-universal-debug.apk` (1 999 entrées lues) : trouve `live.dodopayments.com` (UTF-8) et `test.dodopayments.com` (UTF-8) dans `classes30.dex` ;
+  - le script échoue (`exit 1`). `live.dodopayments.com` et `test.dodopayments.com` rejoignent `scripts/doni/forbidden-hosts.txt`.
+- **Code supprimé (9 fichiers, dont 7 hors tests).**
+  - `billing/license/LicenseClient.kt`, `LicenseManager.kt`, `LicensePolicy.kt`, `core/entitlement/LicenseRestorer.kt`, et `tools/license-move-worker/{README.md,worker.js,wrangler.toml}`.
+  - Deux fichiers de tests : `LicensePolicyTest.kt` (5 cas) et `BackupLicenseRestoreTest.kt` (4 cas), soit 9 cas supprimés.
+- **Code modifié (7 fichiers Kotlin principaux + build + contrôles + docs).**
+  - `billing/EntitlementGate.kt` : retire `LicenseManager` et sa voie licence dans `resolvedProEntitlement` et `isProEntitled` (seul le rail Play / `EntitlementSource` reste) ; KDoc mis à jour.
+  - `di/EntitlementContractsModule.kt` : retire `bindLicenseRestorer`, ses imports et sa mention dans le KDoc.
+  - `data/backup/BackupModels.kt` : retire `licenseKey` (`license_key`) et `licenseInstanceId` (`license_instance_id`) de `AppPreferences` et ajoute un commentaire interdisant de réutiliser ces noms.
+  - `data/backup/BackupExporter.kt` : cesse de lire `storedLicense` et d'écrire les deux clés dans `AppPreferences`, et réécrit le commentaire d'`ignoredAccounts`.
+  - `data/backup/BackupImporter.kt` : retire `LicenseRestorer` et le bloc de restauration de licence (lignes 1380-1386).
+  - `data/preferences/BillingPreferences.kt` et `UserPreferencesRepository.kt` : retire `StoredLicense`, `storedLicense`, `setStoredLicense`, les quatre clés de `PreferencesKeys`, `IN_LEGACY_SECTIONS` et `DEVICE_ONLY`, et pose le commentaire de non-réutilisation.
+  - `app/build.gradle.kts` et `gradle/libs.versions.toml` : retire `LICENSE_MOVE_URL`, `ktorVersion` et les 5 coordonnées Ktor (`ktor-client-core`, `ktor-client-content-negotiation`, `ktor-serialization-kotlinx-json`, `ktor-client-okhttp`, `ktor-client-mock`).
+  - `config/detekt/baseline.xml` : retire les 13 entrées de fichiers supprimés (12 pour `LicenseClient.kt`, 1 pour `LicensePolicy.kt`).
+  - `docs/architecture.md` et `docs/backup-format.md` : retire les mentions de `LicenseRestorer` / `LicenseManager` / clés de licence et documente le retrait définitif de `license_key` et `license_instance_id` dans `preferences.app`.
+- **Imports déjà inutilisés retirés.** Un contrôle automatique des imports dans les fichiers Kotlin touchés a relevé deux imports déjà inutilisés avant la brique : `java.time.LocalDate` dans `BackupExporter.kt` et `java.time.LocalDate` dans `BackupImporter.kt` (seul `LocalDateTime` y sert). Tous deux sont retirés.
+- **Tests (4 activés + 11 mis à jour + 2 fichiers supprimés).**
+  - `BackupLicenseKeysTest` (active `newBackupsNoLongerWriteLicenseKeys`, 2 cas actifs) et `LicenceWithoutProTest` (active les 3 cas du garde Konsist) perdent leurs `@Ignore("en attente : T03")` et l'import `org.junit.Ignore`.
+  - `BillingBoundaryTest` : n'attend plus que `ProEntitlement` dans `core.entitlement` et cite désormais `PlayBillingGateway` (`PlayBillingGateway.kt:21`, mesuré) dans son KDoc.
+  - `EntitlementGateTest` (2 cas conservés, `LicenseManager` retiré) :
+    - `startup caches resolve before free state and revocation remains observable` vérifiait auparavant d'abord la bascule de `license` (`true`/`false`) après `initialized = true` puis `play` ; il vérifie désormais la résolution à `false` dès `initialized = true`, puis le passage à `true` et la révocation à `false` via `play` ;
+    - `cached free state waits for pending Play verification` gardait `license = false` fixe pendant l'attente de `initialized` ; il conserve la même séquence sur `EntitlementSource` seul (`null` avant `play = true` / `initialized = true`, puis `true`, puis `false`).
+  - `EntitlementContractsTest` (2 cas conservés, `LicenseManager` retiré) :
+    - `unresolved, free and Pro pass through the contract unchanged` passait à `true` via `license.value = true` après `initialized = true` ; il vérifie désormais `null` au démarrage, `false` dès `initialized = true`, puis `true` via `play.value = true` ;
+    - `an always-Pro source (F-Droid) is Pro from the first read` supprime le flux `license` inutilisé tout en gardant les deux mêmes assertions.
+  - `UserPreferencesKeysGoldenTest` retire les 4 clés de licence (`license_instance_id`, `license_key`, `license_product_name`, `license_validated_at`), autorisé par le découpage de #10 et la décision 2 du 12/12/2026 malgré l'avertissement général du KDoc.
+  - `UserPreferencesStorageGoldenTest` retire les 4 blocs de lecture/écriture de `storedLicense` et des 4 clés de licence.
+  - Six tests construisant `BackupImporter` par position perdent l'argument `licenseRestorer` : `BackupDismissedRecurringSuggestionsTest`, `BackupHiddenNavTabsTest`, `BackupImporterEncryptedTest`, `BackupImporterGoalMergeTest`, et les deux tests instrumentés `BackupImportOrphanRowsTest` et `PortableLoanBackupImportTest` dans `app/src/androidTest/`.
+  - `SettingsBackupTest` reste inchangé (`license_key` y sert de clé inconnue que la restauration des réglages doit ignorer).
+- **Laissé aux briques suivantes.**
+  - À `facturation` : le reste de `billing/` (`EntitlementSource`, `ProProduct`, `PurchaseGateway`, `PurchaseLauncher`, `PurchaseResult`), les deux passerelles et les deux `BillingModule` (`src/standard`, `src/fdroid`), `ProEntitlement` et sa liaison dans `EntitlementContractsModule`, les membres restants de `BillingPreferences` et les quatre préférences (`pro_cached_is_pro`, `pro_home_card_handled`, `support_nudge_last_shown_epoch_day`, `last_statement_import_at`, avec `UserPreferencesStorageGoldenTest`), `Constants.Links.PRO_PAGE_URL`, `BuildConfig.IS_FDROID_BUILD`, les manifestes, les règles R8, `app/lint-baseline.xml` et `config/architecture/package-edges.txt` (en particulier `billing -> core` et `billing -> data` encore actifs via `EntitlementGate` et `PlayBillingGateway`).
+  - Hors T03 / `T04` : `app/src/main/generated/baselineProfiles/` (régénérés sur appareil après T03) et `pennywise-web/` (ses propres dépendances Ktor, retirées en T04).
+
 ## Note - 2026-12-11 - T03, tests de la brique quotas en attente
 
 Branche `t03-offre-pro-quotas-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Les tests de la brique `quotas` sont écrits avant le code, un par contrôle Pro qu'elle retire, et mis en attente jusqu'au commit qui retire ce contrôle.

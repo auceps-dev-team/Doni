@@ -562,6 +562,9 @@ keyed by its on-device DataStore name in typed maps (`booleans`, `ints`,
 FULL-only `tracked_notification_apps` and `learned_senders`. Backups from
 before Doni 1.1.0 also carry `webhook_interval_hours`, dropped with the
 webhooks: decoding ignores it, and the key must never be reused.
+Backups from before Doni 1.2.0 also carry `license_key` and
+`license_instance_id` in `preferences.app`, dropped with the website
+license client: decoding ignores them, and neither key may ever be reused.
 
 ```json
 "settings": {

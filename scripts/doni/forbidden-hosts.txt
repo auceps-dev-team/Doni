@@ -7,3 +7,5 @@
 
 open.er-api.com
 ai.pennywise.zynth.dev
+live.dodopayments.com
+test.dodopayments.com
