@@ -39,7 +39,6 @@ import com.pennywiseai.tracker.data.trip.isTrip
 import com.pennywiseai.tracker.data.trip.tripStatus
 import com.pennywiseai.tracker.data.trip.tripSummaryOf
 import com.pennywiseai.tracker.presentation.common.ExportTransactionsDialog
-import com.pennywiseai.tracker.presentation.paywall.UpgradeSheet
 import com.pennywiseai.tracker.ui.components.CustomTitleTopAppBar
 import com.pennywiseai.tracker.ui.components.FormSheetButtons
 import com.pennywiseai.tracker.ui.components.PennyWiseFormSheet
@@ -462,19 +461,14 @@ fun TransactionGroupDetailScreen(
     }
 
     // Edit dialog
-    var showUpgradeSheet by remember { mutableStateOf(false) }
-    val isPro by viewModel.isProEntitled.collectAsStateWithLifecycle()
     if (uiState.showEditDialog && group != null) {
         EditGroupDialog(
             currentName = group.name,
             currentNote = group.note,
             currentTrip = TripDraft.of(group),
-            alreadyTrip = group.isTrip,
-            isPro = isPro,
             tripOverlap = uiState.tripOverlap,
             isSaving = uiState.isSaving,
             onTripDatesChanged = { viewModel.clearTripOverlap() },
-            onNeedUpgrade = { showUpgradeSheet = true },
             onDismiss = { viewModel.hideEditDialog() },
             onSave = { name, note, trip -> viewModel.updateGroupName(name, note, trip) }
         )
@@ -482,12 +476,9 @@ fun TransactionGroupDetailScreen(
     uiState.backfill?.let { offer ->
         TripBackfillSheet(offer = offer, onAdd = viewModel::addBackfill, onSkip = viewModel::skipBackfill)
     }
-    if (showUpgradeSheet || uiState.upgradeRequested) {
-        UpgradeSheet(onDismiss = { showUpgradeSheet = false; viewModel.dismissUpgrade() })
-    }
 
-    // Export dialog — reuses the transactions CSV exporter (same Pro/free
-    // row-limit behavior) on this group's linked transactions.
+    // Export dialog — reuses the transactions CSV exporter on this group's
+    // linked transactions.
     if (showExportDialog) {
         ExportTransactionsDialog(
             transactions = uiState.linkedTransactions,
@@ -740,12 +731,9 @@ private fun EditGroupDialog(
     currentName: String,
     currentNote: String?,
     currentTrip: TripDraft,
-    alreadyTrip: Boolean,
-    isPro: Boolean,
     tripOverlap: String?,
     isSaving: Boolean,
     onTripDatesChanged: () -> Unit,
-    onNeedUpgrade: () -> Unit,
     onDismiss: () -> Unit,
     onSave: (String, String?, TripDraft) -> Unit
 ) {
@@ -788,9 +776,6 @@ private fun EditGroupDialog(
         TripFields(
             draft = trip,
             onChange = { trip = it },
-            isPro = isPro,
-            alreadyTrip = alreadyTrip,
-            onNeedUpgrade = onNeedUpgrade,
             error = tripOverlap?.let { stringResource(R.string.trip_overlap_error, it) },
             onDatesChanged = onTripDatesChanged
         )

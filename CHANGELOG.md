@@ -86,6 +86,81 @@ Branche `t03-offre-pro-fichiers`. Elle retire quatre contrôles Pro de l'inventa
 
 Un commit de documentation seul rétablit ci-dessus l'entrée des tests en attente de `19dc4c50` (que `68a98305` avait remplacée au lieu de la conserver avant sa propre entrée) et mentionne le retrait des quatre imports déjà inutilisés avant la brique (`Spacing`, `CurrencyFormatter`, `DateTimeFormatter` et `UiText`). La version reste `1.2.0`.
 
+### comptes
+
+Branche `t03-offre-pro-comptes`. Elle retire trois contrôles de l'inventaire de #10, et le rappel de pourboire qui suivait une fusion de comptes dans la variante F-Droid. Chaque contrôle refusait une action sans Pro, et ouvrait à la place la feuille de mise à niveau (`UpgradeSheet`).
+
+- **Contrôle 6, la fusion de comptes.**
+  - `ManageAccountsViewModel` n'injecte plus `EntitlementGate`. `isProEntitled` part, et `mergeAccounts` fusionne sans condition.
+  - Le bouton de fusion de l'écran des comptes ouvre toujours la feuille de fusion.
+- **Le rappel de pourboire des comptes.**
+  - Après une fusion, la variante F-Droid proposait un pourboire. `ManageAccountsViewModel` n'appelle plus `claimSupportNudge`, et `showSupportNudge` et `dismissSupportNudge` partent.
+  - L'écran des comptes perd la carte `SupportNudgeCard`, et le dialogue `SupportDevelopmentDialog` qu'elle ouvrait.
+- **Contrôle 7, les voyages.**
+  - `TransactionGroupsViewModel` et `TransactionGroupDetailViewModel` n'injectent plus `EntitlementGate`.
+  - La création d'un voyage n'a plus de condition.
+  - La modification d'un groupe n'appelle plus `tripEditNeedsPro` : un groupe devient un voyage, et un voyage change de dates, sans condition. L'état `upgradeRequested` et `dismissUpgrade()` partent.
+  - `TripFields` perd ses paramètres `isPro`, `alreadyTrip` et `onNeedUpgrade` : l'interrupteur du voyage bascule toujours. Les deux dialogues qui l'appellent perdent ces paramètres eux aussi.
+  - Le commentaire de l'export d'un groupe disait que l'export suivait la limite gratuite du CSV. Cette limite revient à la brique `fichiers` (contrôle 3) : le commentaire dit désormais seulement que l'export reprend celui des opérations.
+- **Contrôle 9, les analyses par étiquette et par jour.**
+  - `AnalyticsGroupBy` perd sa propriété `isPro` et sa fonction `allowedFor`.
+  - `AnalyticsViewModel` n'injecte plus `EntitlementGate` : le regroupement enregistré s'affiche tel quel, et chaque choix s'enregistre.
+  - L'écran des analyses perd la feuille de mise à niveau, et le cadenas qui marquait les regroupements Pro dans le menu.
+  - Le texte `analytics_group_by_pro`, qui décrivait ce cadenas, part des deux langues qui le portaient (`values` et `values-ar-rSA`).
+- **Les tests.**
+  - Les neuf tests en attente s'activent, et les tests de ViewModel perdent leur simulation du Pro.
+  - `AnalyticsGroupingTest.pro groupings fall back to category without pro` part avec `allowedFor`, comme la ligne du test de `fromSaved` qui simulait un Pro expiré.
+  - `MarkAllViewModelTest` suit le constructeur de `TransactionGroupDetailViewModel`.
+- **Mesuré en local**, sous Windows avec le SDK Android :
+  - le 11/12/2026, avec `:app:testStandardDebugUnitTest`, les neuf tests de la brique passent. Passent aussi `MarkAllViewModelTest`, `AnalyticsGroupingTest`, `TripsTest`, et tous les tests d'architecture, dont `QuotasWithoutProTest` ;
+  - le même jour, `spotlessCheck` et la compilation de la variante F-Droid (`:app:compileFdroidDebugKotlin`) passent ;
+  - `git grep`, dans tous les dossiers de sources : plus aucun appelant de ce que la brique retire. Les rappels de pourboire qui restent sont ceux de l'import de relevé et de l'export, qui reviennent à la brique `fichiers` ;
+  - le 12/12/2026, Android Lint (`:app:lintStandardDebug`) passe, sans erreur absente de la baseline.
+- **Laissé aux briques suivantes, ou signalé.**
+  - `tripEditNeedsPro` (`data/trip/Trips.kt:147`) n'a plus d'appelant dans l'appli. Seul son test `TripsTest.freeUsersCannotMoveTripDatesButCanRenameOrSwitchOff` l'appelle encore. `data/trip/` n'est ni dans la liste de la brique, ni dans la liste réservée. La question est posée dans [#10](https://github.com/auceps-dev-team/Doni/issues/10#issuecomment-7637866290) : la fonction reste en place jusqu'à la réponse.
+  - `UpgradeSheet`, `SupportNudgeCard` et `SupportDevelopmentDialog` servent encore ailleurs, et la préférence lue par `claimSupportNudge` est dans `data/preferences/`, réservé. Ils reviennent à la brique `traces` et à la brique `facturation`.
+  - `app/lint-baseline.xml` garde l'entrée `MissingTranslation` d'`analytics_group_by_pro`, qui ne correspond plus à rien. Lint n'échoue que sur une erreur absente de la baseline ([AGENTS.md](AGENTS.md#verification--definition-of-done)). La brique `facturation` rafraîchit la baseline.
+  - Trois imports étaient déjà inutilisés avant cette brique, sans rapport avec le Pro : `isTrip` dans `TransactionGroupDetailViewModel`, `clip` dans `TransactionGroupDetailScreen` et `BigDecimal` dans `TransactionGroupsScreen`. Ils sont signalés ici et laissés tels quels.
+
+**Les tests, écrits d'abord** sur la branche `t03-offre-pro-comptes-tests` (`ad820270`). Les tests de la brique `comptes` sont écrits avant le code : un par contrôle Pro qu'elle retire, et un pour le rappel de pourboire des comptes. Chacun reste en attente (`@Ignore("en attente : T03")`) jusqu'au commit qui retire son contrôle.
+
+- **Contrôle 6, la fusion de comptes.** `AccountMergeWithoutProTest`, repris de `fb2648bc` : sans Pro, `ManageAccountsViewModel.mergeAccounts` déplace les opérations d'un compte vers l'autre. Aujourd'hui, la fonction s'arrête avant.
+- **Contrôle 7, les voyages.** `TripsWithoutProTest`, repris de `fb2648bc` et complété. Sans Pro, on peut :
+  - créer un voyage (`TransactionGroupsViewModel`) ;
+  - faire d'un groupe un voyage (`TransactionGroupDetailViewModel`) ;
+  - déplacer les dates d'un voyage (`TransactionGroupDetailViewModel`).
+
+  Aujourd'hui, la création s'arrête, et les deux modifications ouvrent la feuille de mise à niveau au lieu d'enregistrer.
+- **Contrôle 9, les analyses par étiquette et par jour.** `AnalyticsWithoutProTest` : sans Pro, un regroupement par étiquette déjà enregistré s'affiche tel quel, et le choix du jour de la semaine s'enregistre. Aujourd'hui, le premier s'affiche par catégorie, et le second est ignoré. Ce test remplace celui que `fb2648bc` ajoutait à `AnalyticsGroupingTest`. Celui-là appelait `allowedFor`, qui part avec le contrôle. Celui-ci passe par `AnalyticsViewModel`, et survit donc au retrait.
+- **Les trois contrôles et le rappel de pourboire, dans le code source.** `ComptesWithoutProTest`, sur le modèle de `QuotasWithoutProTest`, a quatre tests :
+  - aucun fichier des comptes, des groupes ni des analyses ne lit le Pro ou la feuille de mise à niveau ;
+  - aucun ne lit non plus les noms qui ne servaient qu'aux contrôles : `onNeedUpgrade`, `upgradeRequested`, `dismissUpgrade`, `tripEditNeedsPro` et `allowedFor` ;
+  - les comptes ne proposent plus de pourboire après une fusion.
+
+  Il lit le code source pour deux raisons. D'abord, les tests de l'appli ne pilotent pas les écrans, où vivent le bouton de fusion, l'interrupteur du voyage et le cadenas des analyses. Ensuite, le rappel de pourboire n'existe que dans la variante F-Droid (`BuildConfig.IS_FDROID_BUILD`), alors que la CI ne lance que les tests de la variante standard (`.github/workflows/test.yml:139`).
+- **Mesuré le 11/12/2026 sur `81b1775f`**, sous Windows, avec `:app:testStandardDebugUnitTest` :
+  - sans `@Ignore`, les neuf tests échouent, chacun sur son assertion et sans erreur de mise en place ;
+  - les tests du code source ne relèvent que des noms des trois contrôles et du rappel de pourboire, dans les fichiers de la brique ;
+  - avec un `EntitlementGate` qui répond « Pro », les cinq tests de ViewModel passent : seul le contrôle les arrête.
+
+Ce qu'un test simule est la situation d'aujourd'hui : pas de Pro. Le commit qui retire le contrôle retire aussi cette simulation.
+
+**La suite de la question sur `tripEditNeedsPro`**, sur la branche `t03-offre-pro-comptes`, après `9300ac4a`. Le 12/12/2026, le mainteneur a choisi l'option 1 ([réponse dans #10](https://github.com/auceps-dev-team/Doni/issues/10#issuecomment-7640874148)) : la brique retire la fonction et son test, pour ne rien laisser de mort. Pour ce seul retrait, `data/trip/Trips.kt` et `TripsTest.kt` entrent dans le périmètre de `comptes`.
+
+- `tripEditNeedsPro` et son commentaire quittent `data/trip/Trips.kt`. Le reste de `data/trip/` ne change pas : il sert les voyages de tout le monde.
+- `TripsTest.freeUsersCannotMoveTripDatesButCanRenameOrSwitchOff`, le seul appelant qui restait, part avec elle.
+- Le commit ne passe pas par la branche de tests, puisqu'il n'ajoute rien à tester. La compilation montre qu'il ne reste aucun appelant.
+- **Mesuré le 12/12/2026, en local** :
+  - hors de ce journal, `tripEditNeedsPro` ne reste que dans le `PRO_MARKER` de `ComptesWithoutProTest`. Ce garde ne lit que `presentation.accounts`, `presentation.groups` et `presentation.analytics` : il refuserait un nouvel appel depuis les écrans de la brique, mais pas le retour de la fonction dans `data/trip/`, où elle vivait ;
+  - `assertFalse` et `assertTrue` restent utilisés neuf fois chacun dans `TripsTest`, et `LocalDateTime` sur huit lignes de `Trips.kt` hors de son import, soit onze occurrences : aucun import ne devient inutile ;
+  - `spotlessCheck` et `:app:compileFdroidDebugKotlin` passent. Avec `:app:testStandardDebugUnitTest`, passent `TripsTest` (16 tests, un de moins), `TripsWithoutProTest`, `ComptesWithoutProTest` et `MarkAllViewModelTest`.
+
+**Correction du journal**, demandée par la coordination le 12/12/2026 ([relecture de `956d4629`](https://github.com/auceps-dev-team/Doni/pull/14#issuecomment-7641792226)). Un commit de documentation seul précise deux phrases de l'entrée ci-dessus :
+- la portée du garde : `ComptesWithoutProTest` ne lit que les trois paquets `presentation` de la brique, et ne voit donc pas `data/trip/` ;
+- le décompte de `LocalDateTime` dans `Trips.kt` : huit lignes et onze occurrences hors de l'import, là où l'entrée disait « huit fois ».
+
+Le message de `956d4629` garde l'ancienne phrase sur le garde, puisqu'on ne réécrit pas l'historique : c'est ce journal qui fait foi. La version reste `1.2.0`.
+
 ## Note - 2026-12-11 - T03, tests de la brique quotas en attente
 
 Branche `t03-offre-pro-quotas-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Les tests de la brique `quotas` sont écrits avant le code, un par contrôle Pro qu'elle retire, et mis en attente jusqu'au commit qui retire ce contrôle.

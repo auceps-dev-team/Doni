@@ -102,9 +102,7 @@ fun AnalyticsScreen(
     val customDateRange by viewModel.customDateRange.collectAsStateWithLifecycle()
     val budgetCycleStartDay by viewModel.budgetCycleStartDay.collectAsStateWithLifecycle()
     val chartType by viewModel.selectedChartType.collectAsStateWithLifecycle()
-    val isProEntitled by viewModel.isProEntitled.collectAsStateWithLifecycle()
     val groupBy by viewModel.groupBy.collectAsStateWithLifecycle()
-    var showUpgradeSheet by remember { mutableStateOf(false) }
     var showDateRangePicker by rememberSaveable { mutableStateOf(false) }
     var categoryViewType by rememberSaveable { mutableStateOf(CategoryViewType.LIST) }
     var tagViewType by rememberSaveable { mutableStateOf(CategoryViewType.LIST) }
@@ -297,21 +295,13 @@ fun AnalyticsScreen(
                     BreakdownSection(
                         uiState = uiState,
                         groupBy = groupBy,
-                        isProEntitled = isProEntitled,
                         categoryViewType = categoryViewType,
                         tagViewType = tagViewType,
                         onToggleCategoryView = {
                             categoryViewType = categoryViewType.toggled()
                         },
                         onToggleTagView = { tagViewType = tagViewType.toggled() },
-                        onGroupBySelected = { option ->
-                            // A Pro grouping without Pro opens the upgrade sheet; the view stays put.
-                            if (option.allowedFor(isProEntitled) == option) {
-                                viewModel.setGroupBy(option)
-                            } else {
-                                showUpgradeSheet = true
-                            }
-                        },
+                        onGroupBySelected = viewModel::setGroupBy,
                         drillDown = drillDown,
                         onCategoryClick = { openCategory = it.name },
                         onFocusCategory = focusCategory,
@@ -405,12 +395,6 @@ fun AnalyticsScreen(
             )
         }
     }
-
-    if (showUpgradeSheet) {
-        com.pennywiseai.tracker.presentation.paywall.UpgradeSheet(
-            onDismiss = { showUpgradeSheet = false }
-        )
-    }
 }
 
 private fun CategoryViewType.toggled() =
@@ -426,7 +410,6 @@ internal fun TransactionTypeFilter.isSpendView(): Boolean =
 private fun BreakdownSection(
     uiState: AnalyticsUiState,
     groupBy: AnalyticsGroupBy,
-    isProEntitled: Boolean,
     categoryViewType: CategoryViewType,
     tagViewType: CategoryViewType,
     onToggleCategoryView: () -> Unit,
@@ -449,7 +432,6 @@ private fun BreakdownSection(
         Row(verticalAlignment = Alignment.CenterVertically) {
             GroupByMenuButton(
                 groupBy = groupBy,
-                isProEntitled = isProEntitled,
                 onSelected = onGroupBySelected,
                 modifier = Modifier.weight(1f, fill = false)
             )
@@ -608,7 +590,6 @@ private fun BreakdownSection(
 @Composable
 private fun GroupByMenuButton(
     groupBy: AnalyticsGroupBy,
-    isProEntitled: Boolean,
     onSelected: (AnalyticsGroupBy) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -635,17 +616,6 @@ private fun GroupByMenuButton(
                     colors = MenuDefaults.selectableItemColors(containerColor = Color.Transparent),
                     leadingIcon = { Icon(option.icon(), contentDescription = null) },
                     selectedLeadingIcon = { Icon(Icons.Default.Check, contentDescription = null) },
-                    // Subtle Pro hint for free users; picking it opens the upgrade sheet.
-                    trailingContent = if (option.isPro && !isProEntitled) {
-                        {
-                            Icon(
-                                Icons.Default.Lock,
-                                contentDescription = stringResource(R.string.analytics_group_by_pro),
-                                tint = yellow_dark.readableOn(listOf(MaterialTheme.colorScheme.surfaceContainer), GRAPHIC_CONTRAST),
-                                modifier = Modifier.size(Dimensions.Icon.small)
-                            )
-                        }
-                    } else null,
                     onClick = {
                         expanded = false
                         onSelected(option)

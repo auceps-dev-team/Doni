@@ -139,10 +139,3 @@ fun resolveTripSave(candidate: TransactionGroupEntity, others: List<TransactionG
 /** In a MERGE restore an imported trip that overlaps one already kept becomes an ordinary group. */
 fun demoteIfOverlapping(imported: TransactionGroupEntity, keptTrips: List<TransactionGroupEntity>): TransactionGroupEntity =
     if (findOverlappingTrip(imported, keptTrips) != null) imported.copy(tripStart = null, tripEnd = null) else imported
-
-/**
- * Without Pro a trip's dates can't be set or changed: starting one, moving its start or end, or
- * re-enabling "until I stop it". Name and note edits, Stop and switching the trip off stay free.
- */
-fun tripEditNeedsPro(stored: TransactionGroupEntity, enabled: Boolean, newStart: LocalDateTime?, newEnd: LocalDateTime?): Boolean =
-    enabled && (stored.tripStart == null || newStart != stored.tripStart || newEnd != stored.tripEnd)

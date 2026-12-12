@@ -2,7 +2,6 @@ package com.pennywiseai.tracker.presentation.groups
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.pennywiseai.tracker.billing.EntitlementGate
 import com.pennywiseai.tracker.data.repository.GroupSummary
 import com.pennywiseai.tracker.data.repository.TransactionGroupRepository
 import com.pennywiseai.tracker.data.trip.TripOverlapException
@@ -27,11 +26,8 @@ data class TransactionGroupsUiState(
 
 @HiltViewModel
 class TransactionGroupsViewModel @Inject constructor(
-    private val repository: TransactionGroupRepository,
-    entitlementGate: EntitlementGate
+    private val repository: TransactionGroupRepository
 ) : ViewModel() {
-
-    val isProEntitled: StateFlow<Boolean> = entitlementGate.isProEntitled
 
     private val _uiState = MutableStateFlow(TransactionGroupsUiState())
     val uiState: StateFlow<TransactionGroupsUiState> = _uiState.asStateFlow()
@@ -55,8 +51,6 @@ class TransactionGroupsViewModel @Inject constructor(
 
     fun createGroup(name: String, note: String?, trip: TripDraft = TripDraft()) {
         if (name.isBlank()) return
-        // Starting a trip is Pro; a stale dialog can't get past the switch's own gate.
-        if (trip.enabled && !isProEntitled.value) return
         if (_uiState.value.isSaving) return
         _uiState.value = _uiState.value.copy(isSaving = true)
         viewModelScope.launch {

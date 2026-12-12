@@ -73,18 +73,12 @@ data class TripDraft(
     }
 }
 
-/**
- * Trip switch with its dates. Turning it on is Pro: a free user gets [onNeedUpgrade]
- * instead, unless the group already is a trip ([alreadyTrip]), which keeps working.
- */
+/** Trip switch with its dates. */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun TripFields(
     draft: TripDraft,
     onChange: (TripDraft) -> Unit,
-    isPro: Boolean,
-    alreadyTrip: Boolean,
-    onNeedUpgrade: () -> Unit,
     error: String?,
     onDatesChanged: () -> Unit,
     modifier: Modifier = Modifier
@@ -96,7 +90,7 @@ fun TripFields(
     }
     val flip = {
         onDatesChanged()
-        toggle(draft, onChange, isPro, alreadyTrip, onNeedUpgrade)
+        onChange(draft.copy(enabled = !draft.enabled))
     }
     var picking by remember { mutableStateOf<PickTarget?>(null) }
     val dates = AppDates.dateFormatter()
@@ -186,10 +180,6 @@ fun tripWindowText(group: TransactionGroupEntity): String {
 }
 
 private enum class PickTarget { START, END }
-
-private fun toggle(draft: TripDraft, onChange: (TripDraft) -> Unit, isPro: Boolean, alreadyTrip: Boolean, onNeedUpgrade: () -> Unit) {
-    if (!draft.enabled && !isPro && !alreadyTrip) onNeedUpgrade() else onChange(draft.copy(enabled = !draft.enabled))
-}
 
 @Composable
 private fun DateRow(label: String, value: String, onClick: () -> Unit) {

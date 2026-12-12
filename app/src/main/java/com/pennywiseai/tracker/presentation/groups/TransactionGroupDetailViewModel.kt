@@ -3,7 +3,6 @@ package com.pennywiseai.tracker.presentation.groups
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.pennywiseai.tracker.billing.EntitlementGate
 import com.pennywiseai.tracker.data.database.entity.TransactionEntity
 import com.pennywiseai.tracker.data.database.entity.TransactionGroupEntity
 import com.pennywiseai.tracker.data.database.entity.canMarkReimbursable
@@ -13,7 +12,6 @@ import com.pennywiseai.tracker.data.repository.accountSharesOf
 import com.pennywiseai.tracker.data.repository.groupTotalsOf
 import com.pennywiseai.tracker.data.trip.TripOverlapException
 import com.pennywiseai.tracker.data.trip.isTrip
-import com.pennywiseai.tracker.data.trip.tripEditNeedsPro
 import com.pennywiseai.tracker.data.trip.tripStartMovedEarlier
 import com.pennywiseai.tracker.utils.Money
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -45,7 +43,6 @@ data class TransactionGroupDetailUiState(
     val addSearchQuery: String = "",
     val tripOverlap: String? = null,
     val isSaving: Boolean = false,
-    val upgradeRequested: Boolean = false,
     val backfill: TripBackfillOffer? = null,
     // The rows "Mark N as reimbursable?" is asking about, captured when it opened; null otherwise.
     val markAllIds: List<Long>? = null,
@@ -66,11 +63,8 @@ fun reimbursementMarkIds(rows: List<TransactionEntity>): List<Long> = rows.filte
 @HiltViewModel
 class TransactionGroupDetailViewModel @Inject constructor(
     private val repository: TransactionGroupRepository,
-    entitlementGate: EntitlementGate,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
-
-    val isProEntitled: StateFlow<Boolean> = entitlementGate.isProEntitled
 
     private val groupId: Long = savedStateHandle.get<Long>("groupId") ?: -1L
 
@@ -154,13 +148,6 @@ class TransactionGroupDetailViewModel @Inject constructor(
 
     fun updateGroupName(name: String, note: String?, trip: TripDraft) {
         val group = _uiState.value.group ?: return
-        // Turning a plain group into a trip is Pro; an existing trip keeps working after a lapse.
-        val (newStart, newEnd) = trip.window
-        // Free: no starting a trip, no moving its dates, no "until I stop it" again.
-        if (tripEditNeedsPro(group, trip.enabled, newStart, newEnd) && !isProEntitled.value) {
-            _uiState.value = _uiState.value.copy(upgradeRequested = true)
-            return
-        }
         if (_uiState.value.isSaving) return
         _uiState.value = _uiState.value.copy(isSaving = true)
         viewModelScope.launch {
@@ -249,8 +236,6 @@ class TransactionGroupDetailViewModel @Inject constructor(
 
     /** The snackbar went away unanswered: the batch stands, and its ids are let go. */
     fun clearMarked(batch: MarkedBatch) { _uiState.update { if (it.marked === batch) it.copy(marked = null) else it } }
-
-    fun dismissUpgrade() { _uiState.value = _uiState.value.copy(upgradeRequested = false) }
 
     fun clearTripOverlap() { _uiState.value = _uiState.value.copy(tripOverlap = null) }
 
