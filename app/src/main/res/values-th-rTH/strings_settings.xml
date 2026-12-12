@@ -7,10 +7,6 @@
     <!-- Shared dialog actions -->
     <string name="settings_action_cancel">ยกเลิก</string>
     <string name="settings_action_ok">ตกลง</string>
-    <!-- PennyWise Pro -->
-    <string name="settings_pro_title_upgrade">อัปเกรดเป็น PennyWise Pro</string>
-    <string name="settings_pro_subtitle_active">ใช้งานอยู่ · ปลดล็อกฟีเจอร์ขั้นสูงทั้งหมดแล้ว</string>
-    <string name="settings_pro_subtitle_upgrade">กฎ Statement การส่งออก และอื่นๆ ได้ไม่จำกัด</string>
     <!-- Personalization -->
     <string name="settings_appearance_title">ลักษณะ</string>
     <string name="settings_appearance_subtitle">ธีม สี แบบอักษร และการนำทาง</string>

@@ -12,7 +12,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pennywiseai.tracker.R
 import com.pennywiseai.tracker.backup.folder.FolderBackupWriter
-import com.pennywiseai.tracker.billing.EntitlementGate
 import com.pennywiseai.tracker.core.ApplicationScope
 import com.pennywiseai.tracker.core.Constants
 import com.pennywiseai.tracker.core.DateFormatStyle
@@ -88,7 +87,6 @@ class SettingsViewModel @Inject constructor(
     private val budgetGroupRepository: com.pennywiseai.tracker.data.repository.BudgetGroupRepository,
     private val currencyConversionService: com.pennywiseai.tracker.data.currency.CurrencyConversionService,
     private val mascotMoments: MascotMoments,
-    entitlementGate: EntitlementGate,
     @param:ApplicationScope private val applicationScope: CoroutineScope,
 ) : ViewModel() {
 
@@ -98,9 +96,6 @@ class SettingsViewModel @Inject constructor(
     private var budgetConversionJob: kotlinx.coroutines.Job? = null
     private var budgetConversionDrops = 0
     private val baseCurrencyChange = kotlinx.coroutines.sync.Mutex()
-
-    /** Drives the Settings → Pro row: shows "Active" when true, "Upgrade" when false. */
-    val isProEntitled: StateFlow<Boolean> = entitlementGate.isProEntitled
 
     // Download state
     // Starts from the cheap marker check, so a ready model doesn't flash "Download".

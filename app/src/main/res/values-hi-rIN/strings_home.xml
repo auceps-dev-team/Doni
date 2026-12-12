@@ -309,11 +309,6 @@
     <string name="balance_chart_label">बैलेंस प्रवृत्ति</string>
     <!-- A selected chart point that averages several days: their first and last date -->
     <!-- Under the date range above: the averaged amount (%1$s). Keep it short. -->
-    <!-- One-time Home card for engaged free users (#945). No price, link or website. -->
-    <string name="pro_home_card_title">PennyWise पसंद आ रहा है?</string>
-    <string name="pro_home_card_body">Pro में मिलते हैं अनलिमिटेड नियम, लक्ष्य, निर्यात और स्टेटमेंट आयात।</string>
-    <string name="pro_home_card_action">Pro देखें</string>
-    <string name="pro_home_card_dismiss">हटाएं</string>
     <string name="home_payday_card_title">वेतन वाले दिन से बजट शुरू करें?</string>
     <string name="home_payday_card_body">लगता है आपका वेतन महीने की %1$d तारीख को आता है। क्या हर बजट महीना उसी दिन से शुरू करें? आप इसे सेटिंग्स में बदल सकते हैं।</string>
     <string name="home_payday_card_action">%1$d तारीख से शुरू करें</string>

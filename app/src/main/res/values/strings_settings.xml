@@ -18,12 +18,6 @@
     <string name="settings_action_cancel">Cancel</string>
     <string name="settings_action_ok">OK</string>
 
-    <!-- PennyWise Pro -->
-    <string name="settings_pro_title_active">PennyWise Pro</string>
-    <string name="settings_pro_title_upgrade">Upgrade to PennyWise Pro</string>
-    <string name="settings_pro_subtitle_active">Active · all power features unlocked</string>
-    <string name="settings_pro_subtitle_upgrade">Unlimited rules, statements, exports, and more</string>
-
     <!-- Personalization -->
     <string name="settings_appearance_title">Appearance</string>
     <string name="settings_appearance_subtitle">Theme, colors, fonts &amp; navigation</string>

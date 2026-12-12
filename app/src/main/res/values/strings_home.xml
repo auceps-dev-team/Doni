@@ -405,11 +405,6 @@
     <!-- Under the date range above: the averaged amount (%1$s). Keep it short. -->
     <string name="balance_chart_average">Avg. %1$s</string>
 
-    <!-- One-time Home card for engaged free users (#945). No price, link or website. -->
-    <string name="pro_home_card_title">Enjoying PennyWise?</string>
-    <string name="pro_home_card_body">Pro adds unlimited rules, goals, exports and statement imports.</string>
-    <string name="pro_home_card_action">See Pro</string>
-    <string name="pro_home_card_dismiss">Dismiss</string>
     <string name="home_payday_card_title">Start budgets on payday?</string>
     <string name="home_payday_card_body">Your salary seems to arrive on day %1$d of the month. Start each budget month on that day? You can change it in Settings.</string>
     <string name="home_payday_card_action">Start on day %1$d</string>

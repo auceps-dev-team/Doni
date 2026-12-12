@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Review screen -->
-    <!-- Paywall list of what Pro includes -->
     <!-- Shown instead of a PDF while the user hides amounts in the app: the report prints them -->
     <!-- %1$d = year -->
     <!-- %1$d = percent, %2$s = what it is compared with -->

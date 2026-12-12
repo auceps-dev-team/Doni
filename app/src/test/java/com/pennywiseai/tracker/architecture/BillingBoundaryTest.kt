@@ -9,7 +9,7 @@ import org.junit.Test
  * `data` and `core` sit below `billing`: `billing.license.LicenseManager` reads
  * `data.preferences`, so a `data -> billing` import closes a package cycle. Data
  * code reaches billing through the `core.entitlement` contracts instead
- * (`ProEntitlement`, `LicenseRestorer`, `FreeTierLimits`), bound in
+ * (`ProEntitlement`, `LicenseRestorer`), bound in
  * `di/EntitlementContractsModule`.
  *
  * Checks `import` lines of the production sources in every flavor, like
@@ -50,7 +50,7 @@ class BillingBoundaryTest {
         val contracts = productionFiles.filter { it.packagee?.name == "$APP.core.entitlement" }.map { it.name }
         assertTrue(
             "core.entitlement contracts not found ($contracts). Did the package move? Point this test at it.",
-            contracts.containsAll(listOf("ProEntitlement", "LicenseRestorer", "FreeTierLimits")),
+            contracts.containsAll(listOf("ProEntitlement", "LicenseRestorer")),
         )
     }
 

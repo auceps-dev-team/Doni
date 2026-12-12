@@ -7,10 +7,6 @@
     <!-- Shared dialog actions -->
     <string name="settings_action_cancel">Ghairi</string>
     <string name="settings_action_ok">Sawa</string>
-    <!-- PennyWise Pro -->
-    <string name="settings_pro_title_upgrade">Pandisha hadi PennyWise Pro</string>
-    <string name="settings_pro_subtitle_active">Inatumika · vipengele vyote vya ziada vimefunguliwa</string>
-    <string name="settings_pro_subtitle_upgrade">Kanuni, taarifa za benki, uhamishaji wa data bila kikomo, na zaidi</string>
     <!-- Personalization -->
     <string name="settings_appearance_title">Mwonekano</string>
     <string name="settings_appearance_subtitle">Mandhari, rangi, fonti &amp; urambazaji</string>

@@ -69,13 +69,11 @@ import com.pennywiseai.tracker.navigation.ManageAccounts
 import com.pennywiseai.tracker.navigation.Rules
 import com.pennywiseai.tracker.navigation.SettingsPage
 import com.pennywiseai.tracker.navigation.SettingsSection
-import com.pennywiseai.tracker.presentation.paywall.UpgradeSheet
 import com.pennywiseai.tracker.ui.animations.pwFadeIn
 import com.pennywiseai.tracker.ui.animations.pwFadeOut
 import com.pennywiseai.tracker.ui.components.CustomTitleTopAppBar
 import com.pennywiseai.tracker.ui.components.PennyWiseScaffold
 import com.pennywiseai.tracker.ui.components.ProfileAvatar
-import com.pennywiseai.tracker.ui.components.SupportDevelopmentDialog
 import com.pennywiseai.tracker.ui.components.barTitleStyle
 import com.pennywiseai.tracker.ui.components.cards.GroupedList
 import com.pennywiseai.tracker.ui.components.cards.GroupedRow
@@ -101,7 +99,6 @@ fun SettingsScreen(
     onNavigateBack: () -> Unit,
     onNavigate: (NavKey) -> Unit,
     modifier: Modifier = Modifier,
-    settingsViewModel: SettingsViewModel = hiltViewModel(),
     hubViewModel: SettingsHubViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
@@ -112,10 +109,7 @@ fun SettingsScreen(
         } catch (_: android.content.ActivityNotFoundException) {
         }
     }
-    val isProEntitled by settingsViewModel.isProEntitled.collectAsStateWithLifecycle()
     val hub by hubViewModel.state.collectAsStateWithLifecycle()
-    var showUpgradeSheet by remember { mutableStateOf(false) }
-    var showSupportDialog by remember { mutableStateOf(false) }
     // Search takes over the bar and the page; Back closes it before it leaves Settings.
     var searching by rememberSaveable { mutableStateOf(false) }
     // Saved so rotation requests focus again when the field was focused. Set when search
@@ -133,9 +127,6 @@ fun SettingsScreen(
     }
     BackHandler(enabled = searching, onBack = closeSearch)
     var showEditProfile by rememberSaveable { mutableStateOf(false) }
-    // F-Droid builds have no Play billing, so they show a "Support development"
-    // tip jar instead of the (un-buyable) Pro upsell. Play builds keep Pro.
-    val isFdroidBuild = com.pennywiseai.tracker.BuildConfig.IS_FDROID_BUILD
 
     val scrollState = rememberScrollState()
     // The bar names the page only once the profile block that heads it has scrolled away.
@@ -226,35 +217,6 @@ fun SettingsScreen(
 
             // What people came to Settings for most, one tap away instead of a page deep.
             SettingsShortcutTiles(state = hub, onNavigate = navigate)
-
-            // Its own block, high on the page: the highest-discoverability slot.
-            SettingsGroup {
-                if (isFdroidBuild) {
-                    SettingsNavItem(
-                        icon = Icons.Default.Favorite,
-                        title = stringResource(R.string.support_title),
-                        accent = true,
-                        subtitle = stringResource(R.string.support_subtitle),
-                        onClick = { showSupportDialog = true },
-                        position = ListItemPosition.Single,
-                    )
-                } else {
-                    // Paid users see "Active" so the row reads as status; free users
-                    // see "Upgrade" so it reads as a call to action.
-                    SettingsNavItem(
-                        icon = Icons.Default.WorkspacePremium,
-                        title = if (isProEntitled) stringResource(R.string.settings_pro_title_active) else stringResource(R.string.settings_pro_title_upgrade),
-                        accent = true,
-                        subtitle = if (isProEntitled) {
-                            stringResource(R.string.settings_pro_subtitle_active)
-                        } else {
-                            stringResource(R.string.settings_pro_subtitle_upgrade)
-                        },
-                        onClick = { showUpgradeSheet = true },
-                        position = ListItemPosition.Single,
-                    )
-                }
-            }
 
             fun open(section: SettingsSection) = navigate(SettingsPage(section))
 
@@ -437,14 +399,6 @@ fun SettingsScreen(
             onSave = hubViewModel::saveProfile,
             onDismiss = { showEditProfile = false },
         )
-    }
-
-    if (showUpgradeSheet) {
-        UpgradeSheet(onDismiss = { showUpgradeSheet = false })
-    }
-
-    if (showSupportDialog) {
-        SupportDevelopmentDialog(onDismiss = { showSupportDialog = false })
     }
 }
 
@@ -791,20 +745,16 @@ internal fun SettingsNavItem(
     modifier: Modifier = Modifier,
     trailingText: String? = null,
     trailingIcon: ImageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-    // Pro and support are the one accent on an otherwise neutral list.
-    accent: Boolean = false,
     enabled: Boolean = true,
     // Something has stopped working and needs the user (paired with a warning icon and copy).
     problem: Boolean = false,
 ) {
     val container = when {
         problem -> MaterialTheme.colorScheme.errorContainer
-        accent -> MaterialTheme.colorScheme.tertiaryContainer
         else -> MaterialTheme.colorScheme.surfaceContainerHighest
     }
     val tint = when {
         problem -> MaterialTheme.colorScheme.onErrorContainer
-        accent -> MaterialTheme.colorScheme.onTertiaryContainer
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
     GroupedRow(position = position, modifier = modifier, onClick = onClick, enabled = enabled) {

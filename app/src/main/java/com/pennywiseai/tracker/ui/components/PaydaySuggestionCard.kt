@@ -27,7 +27,7 @@ import com.pennywiseai.tracker.ui.theme.Spacing
 
 /**
  * One-time Home card: "your salary seems to arrive on day [day], start budgets then?"
- * Same layout as [ProHomeCard], in the neutral secondary container.
+ * In the neutral secondary container.
  */
 @Composable
 fun PaydaySuggestionCard(
