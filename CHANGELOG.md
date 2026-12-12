@@ -40,6 +40,18 @@ Branche `t03-offre-pro-quotas`. Elle retire trois contrôles de l'inventaire de 
 
 ### fichiers
 
+#### Tests en attente (`t03-offre-pro-fichiers-tests`, `19dc4c50`)
+
+Branche `t03-offre-pro-fichiers-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Les tests de la brique `fichiers` sont écrits avant le code et mis en attente sous `@Ignore("en attente : T03")` jusqu'au commit qui retire les contrôles.
+
+- **Import de relevé limité à un par mois** (contrôle 2). `StatementImportWithoutProTest` : sans Pro et après un import déjà effectué dans le mois, un second import reste permis dans le même mois.
+- **Export CSV limité à 100 lignes** (contrôle 3). `CsvExportWithoutProTest` : `ExportTransactionsDialog` ne lit ni `isProEntitled` ni `FreeTierLimits`.
+- **Rapport PDF des bilans** (contrôle 8). `PeriodReviewViewModelTest` (`without Pro the report is written`) : sans Pro, `exportPdf` écrit le rapport.
+- **Sauvegarde programmée** (contrôle 10). `ScheduledBackupWithoutProTest` : `SettingsPrivacyDataPages` ne lit plus `isProEntitled`.
+- **Ensemble de la brique et rappel de pourboire F-Droid, dans le code source.** `FilesWithoutProTest` : aucun fichier de la brique (`presentation/statement/`, `ExportTransactionsDialog`, `ExportViewModel`, `presentation/review/`, `SettingsPrivacyDataPages`) ne lit `EntitlementGate`, `ProEntitlement`, `FreeTierLimits`, `UpgradeSheet`, `isPro`, `isProEntitled`, `BillingPreferences`, `markStatementImported`, `claimSupportNudge`, `SupportDevelopmentDialog` ni `SupportNudgeCard`.
+
+#### Retrait des contrôles et activation des tests (`t03-offre-pro-fichiers`, `68a98305`)
+
 Branche `t03-offre-pro-fichiers`. Elle retire quatre contrôles Pro de l'inventaire de #10 et le rappel de pourboire F-Droid des écrans d'import de relevé et d'export CSV.
 
 - **Contrôle 2, un import de relevé par mois.**
@@ -58,6 +70,7 @@ Branche `t03-offre-pro-fichiers`. Elle retire quatre contrôles Pro de l'inventa
 - **Rappel de pourboire de l'import et de l'export (F-Droid).**
   - `ImportStatementViewModel` (`_showSupportNudge`, `showSupportNudge`, `dismissSupportNudge` et l'appel à `claimSupportNudge`) et `ImportStatementScreen` (`SupportNudgeCard`, `SupportDevelopmentDialog`) n'affichent plus la proposition de pourboire.
   - `ExportViewModel` (`claimSupportNudge`, `BillingPreferences`) et `ExportTransactionsDialog` (`SupportNudgeCard`, `SupportDevelopmentDialog`) cessent également de la proposer.
+- **Imports déjà inutilisés retirés dans les fichiers touchés.** Retrait de quatre imports déjà inutilisés avant cette brique : `Spacing`, `CurrencyFormatter` et `DateTimeFormatter` dans `ExportTransactionsDialog.kt`, et `UiText` dans `SettingsPrivacyDataPages.kt`.
 - **Les tests.**
   - Les cinq suites en attente s'activent : `CsvExportWithoutProTest`, `ScheduledBackupWithoutProTest`, `FilesWithoutProTest`, `PeriodReviewViewModelTest` (`without Pro the report is written`) et `StatementImportWithoutProTest`.
   - `StatementImportWithoutProTest` est réécrit sans `canImportThisMonth` : il enchaîne deux imports complets sur `ImportStatementViewModel` et vérifie deux appels à `commit`.
@@ -68,6 +81,10 @@ Branche `t03-offre-pro-fichiers`. Elle retire quatre contrôles Pro de l'inventa
   - `BillingPreferences.lastStatementImportAt`, `markStatementImported`, `claimSupportNudge` et leurs préférences restent en place pour `facturation`.
   - `SettingsViewModel.isProEntitled` reste lu par le fichier réservé `SettingsScreen.kt:115` (briques `traces` / `facturation`).
   - `app/lint-baseline.xml` garde l'entrée `PluralsCandidate` de `txn_export_free_limit_notice` jusqu'au rafraîchissement de la baseline en `facturation`.
+
+#### Correction du journal
+
+Un commit de documentation seul rétablit ci-dessus l'entrée des tests en attente de `19dc4c50` (que `68a98305` avait remplacée au lieu de la conserver avant sa propre entrée) et mentionne le retrait des quatre imports déjà inutilisés avant la brique (`Spacing`, `CurrencyFormatter`, `DateTimeFormatter` et `UiText`). La version reste `1.2.0`.
 
 ## Note - 2026-12-11 - T03, tests de la brique quotas en attente
 
