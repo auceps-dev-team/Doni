@@ -151,9 +151,15 @@ Ce qu'un test simule est la situation d'aujourd'hui : pas de Pro. Le commit qui 
 - `TripsTest.freeUsersCannotMoveTripDatesButCanRenameOrSwitchOff`, le seul appelant qui restait, part avec elle.
 - Le commit ne passe pas par la branche de tests, puisqu'il n'ajoute rien à tester. La compilation montre qu'il ne reste aucun appelant.
 - **Mesuré le 12/12/2026, en local** :
-  - hors de ce journal, `tripEditNeedsPro` ne reste que dans le `PRO_MARKER` de `ComptesWithoutProTest`, qui garde la garde contre son retour ;
-  - `assertFalse` et `assertTrue` restent utilisés neuf fois chacun dans `TripsTest`, et `LocalDateTime` huit fois dans `Trips.kt` : aucun import ne devient inutile ;
+  - hors de ce journal, `tripEditNeedsPro` ne reste que dans le `PRO_MARKER` de `ComptesWithoutProTest`. Ce garde ne lit que `presentation.accounts`, `presentation.groups` et `presentation.analytics` : il refuserait un nouvel appel depuis les écrans de la brique, mais pas le retour de la fonction dans `data/trip/`, où elle vivait ;
+  - `assertFalse` et `assertTrue` restent utilisés neuf fois chacun dans `TripsTest`, et `LocalDateTime` sur huit lignes de `Trips.kt` hors de son import, soit onze occurrences : aucun import ne devient inutile ;
   - `spotlessCheck` et `:app:compileFdroidDebugKotlin` passent. Avec `:app:testStandardDebugUnitTest`, passent `TripsTest` (16 tests, un de moins), `TripsWithoutProTest`, `ComptesWithoutProTest` et `MarkAllViewModelTest`.
+
+**Correction du journal**, demandée par la coordination le 12/12/2026 ([relecture de `956d4629`](https://github.com/auceps-dev-team/Doni/pull/14#issuecomment-7641792226)). Un commit de documentation seul précise deux phrases de l'entrée ci-dessus :
+- la portée du garde : `ComptesWithoutProTest` ne lit que les trois paquets `presentation` de la brique, et ne voit donc pas `data/trip/` ;
+- le décompte de `LocalDateTime` dans `Trips.kt` : huit lignes et onze occurrences hors de l'import, là où l'entrée disait « huit fois ».
+
+Le message de `956d4629` garde l'ancienne phrase sur le garde, puisqu'on ne réécrit pas l'historique : c'est ce journal qui fait foi. La version reste `1.2.0`.
 
 ## Note - 2026-12-11 - T03, tests de la brique quotas en attente
 
