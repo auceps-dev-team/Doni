@@ -13,27 +13,19 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.pennywiseai.tracker.BuildConfig
 import com.pennywiseai.tracker.R
 import com.pennywiseai.tracker.data.database.entity.TransactionEntity
 import com.pennywiseai.tracker.data.export.ExportResult
-import com.pennywiseai.tracker.ui.components.SupportDevelopmentDialog
-import com.pennywiseai.tracker.ui.components.SupportNudgeCard
 import com.pennywiseai.tracker.ui.components.cards.PennyWiseCardV2
 import com.pennywiseai.tracker.ui.components.readableProgressColors
 import com.pennywiseai.tracker.ui.theme.Dimensions
-import com.pennywiseai.tracker.ui.theme.Spacing
 import com.pennywiseai.tracker.utils.AppDates
-import com.pennywiseai.tracker.utils.CurrencyFormatter
 import kotlinx.coroutines.launch
 import java.text.DecimalFormat
-import java.time.format.DateTimeFormatter
 
 @Composable
 fun ExportTransactionsDialog(
@@ -45,29 +37,6 @@ fun ExportTransactionsDialog(
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     var exportState by remember { mutableStateOf<ExportState>(ExportState.Ready) }
-    val isProEntitled by viewModel.isProEntitled.collectAsStateWithLifecycle()
-    var showUpgradeSheet by remember { mutableStateOf(false) }
-    // F-Droid support nudge: on the open build there's no Pro to sell, so a
-    // successful export (a Pro-equivalent power feature) is a natural, capped
-    // moment to invite a tip. Never shown on Play builds.
-    var showSupportNudge by remember { mutableStateOf(false) }
-    var showSupportDialog by remember { mutableStateOf(false) }
-    LaunchedEffect(exportState) {
-        if (exportState is ExportState.Success &&
-            BuildConfig.IS_FDROID_BUILD &&
-            viewModel.claimSupportNudge()
-        ) {
-            showSupportNudge = true
-        }
-    }
-    val csvLimit = com.pennywiseai.tracker.core.entitlement.FreeTierLimits.MAX_CSV_EXPORT_ROWS_PER_MONTH
-    // Free users get the FIRST `csvLimit` rows on every export — never a
-    // hard block. The advertised free tier is "first 100 rows," so we
-    // actually deliver them when the selection exceeds the limit. Pro is
-    // unlimited. Truncation is surfaced in the summary card + CTA label so
-    // it's never a silent surprise.
-    val willTruncate = !isProEntitled && transactions.size > csvLimit
-    val transactionsToExport = if (willTruncate) transactions.take(csvLimit) else transactions
 
     Dialog(onDismissRequest = {
         if (exportState !is ExportState.Exporting) {
@@ -180,37 +149,6 @@ fun ExportTransactionsDialog(
                                 }
                             }
                         }
-
-                        // Free-tier truncation notice. Shown ONLY when we're
-                        // about to truncate; surfaces what the user will
-                        // actually receive and offers a one-tap upgrade.
-                        if (willTruncate) {
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.txn_export_free_limit_notice, csvLimit, transactions.size),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.weight(1f),
-                                )
-                                TextButton(
-                                    onClick = { showUpgradeSheet = true },
-                                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
-                                    shapes = ButtonDefaults.shapes(),
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.txn_export_unlock_all),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.primary,
-                                        fontWeight = FontWeight.Medium,
-                                    )
-                                }
-                            }
-                        }
                     }
 
                     is ExportState.Exporting -> {
@@ -275,12 +213,6 @@ fun ExportTransactionsDialog(
                                 )
                             }
                         }
-
-                        // F-Droid-only, frequency-capped tip-jar nudge.
-                        if (showSupportNudge) {
-                            Spacer(modifier = Modifier.height(12.dp))
-                            SupportNudgeCard(onClick = { showSupportDialog = true })
-                        }
                     }
 
                     is ExportState.Error -> {
@@ -312,13 +244,8 @@ fun ExportTransactionsDialog(
 
                             Button(
                                 onClick = {
-                                    // Always export the (possibly truncated)
-                                    // list — never hard-block free users.
-                                    // Truncation case still surfaces the
-                                    // paywall via the link beside this
-                                    // button so they can unlock the rest.
                                     scope.launch {
-                                        viewModel.exportTransactions(transactionsToExport).collect { result ->
+                                        viewModel.exportTransactions(transactions).collect { result ->
                                             when (result) {
                                                 is ExportResult.Progress -> {
                                                     exportState = ExportState.Exporting(
@@ -346,9 +273,7 @@ fun ExportTransactionsDialog(
                                 modifier = Modifier.weight(1f),
                                 shapes = ButtonDefaults.shapes()
                             ) {
-                                Text(
-                                    if (willTruncate) stringResource(R.string.txn_export_action_export_first, csvLimit) else stringResource(R.string.txn_export_action_export)
-                                )
+                                Text(stringResource(R.string.txn_export_action_export))
                             }
                         }
 
@@ -412,16 +337,6 @@ fun ExportTransactionsDialog(
                 }
             }
         }
-    }
-
-    if (showUpgradeSheet) {
-        com.pennywiseai.tracker.presentation.paywall.UpgradeSheet(
-            onDismiss = { showUpgradeSheet = false },
-        )
-    }
-
-    if (showSupportDialog) {
-        SupportDevelopmentDialog(onDismiss = { showSupportDialog = false })
     }
 }
 

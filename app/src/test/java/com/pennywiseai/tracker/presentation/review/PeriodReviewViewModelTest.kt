@@ -3,7 +3,6 @@ package com.pennywiseai.tracker.presentation.review
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
-import com.pennywiseai.tracker.billing.EntitlementGate
 import com.pennywiseai.tracker.data.export.PdfReportExporter
 import com.pennywiseai.tracker.data.preferences.UserPreferencesRepository
 import com.pennywiseai.tracker.domain.review.PeriodReview
@@ -22,7 +21,6 @@ import io.mockk.unmockkStatic
 import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
@@ -49,10 +47,8 @@ class PeriodReviewViewModelTest {
 
     private val exporter = mockk<PdfReportExporter>()
 
-    private fun gate(pro: Boolean) = mockk<EntitlementGate> { every { isProEntitled } returns MutableStateFlow(pro) }
-
     /** A view model showing a loaded year, with a working exporter, for [block]. */
-    private fun withExportReady(pro: Boolean, block: (PeriodReviewViewModel) -> Unit) = runTest {
+    private fun withExportReady(block: (PeriodReviewViewModel) -> Unit) = runTest {
         val year = LocalDate.of(2026, 1, 1)
         val shown = PeriodReview(
             range = ReviewRange(ReviewKind.YEAR, year, year.plusYears(1).minusDays(1), year.minusYears(1), year.minusDays(1), isComplete = true),
@@ -68,7 +64,7 @@ class PeriodReviewViewModelTest {
         mockkStatic("com.pennywiseai.tracker.utils.AppLanguageKt")
         try {
             every { any<Context>().inAppLanguage() } returns mockk(relaxed = true)
-            val viewModel = PeriodReviewViewModel(SavedStateHandle(), loader, exporter, mockk(), preferences, mockk(), gate(pro))
+            val viewModel = PeriodReviewViewModel(SavedStateHandle(), loader, exporter, mockk(), preferences, mockk())
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.review.collect {} }
             block(viewModel)
         } finally {
@@ -77,7 +73,7 @@ class PeriodReviewViewModelTest {
     }
 
     @Test
-    fun `a second tap while the share sheet is open writes no second file`() = withExportReady(pro = true) { viewModel ->
+    fun `a second tap while the share sheet is open writes no second file`() = withExportReady { viewModel ->
         viewModel.exportPdf("2026")
         viewModel.exportPdf("2026")
         coVerify(exactly = 1) { exporter.export(any(), any(), any(), any(), any()) }
@@ -87,15 +83,15 @@ class PeriodReviewViewModelTest {
         coVerify(exactly = 2) { exporter.export(any(), any(), any(), any(), any()) }
     }
 
+    // Rule R6 (T03): Doni has no Pro, so the review's PDF is for everyone.
     @Test
-    fun `without Pro no report is written`() = withExportReady(pro = false) { viewModel ->
+    fun `without Pro the report is written`() = withExportReady { viewModel ->
         viewModel.exportPdf("2026")
-        coVerify(exactly = 0) { exporter.export(any(), any(), any(), any(), any()) }
-        assertEquals(false, viewModel.exportingPdf.value)
+        coVerify(exactly = 1) { exporter.export(any(), any(), any(), any(), any()) }
     }
 
     @Test
-    fun `no report is written while the app hides amounts`() = withExportReady(pro = true) { viewModel ->
+    fun `no report is written while the app hides amounts`() = withExportReady { viewModel ->
         AmountPrivacy.hidden = true
         try {
             viewModel.exportPdf("2026")
@@ -112,7 +108,7 @@ class PeriodReviewViewModelTest {
         val state = SavedStateHandle(
             mapOf("selectedKind" to "WEEK", "selectedOffset" to -3, "selectedToday" to chosenOn.toEpochDay())
         )
-        val viewModel = PeriodReviewViewModel(state, loader, mockk(), mockk(), mockk(), mockk(), gate(pro = true))
+        val viewModel = PeriodReviewViewModel(state, loader, mockk(), mockk(), mockk(), mockk())
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.review.collect {} }
 
         assertEquals(ReviewSelection(ReviewKind.WEEK, -3, chosenOn), viewModel.selection.value)
@@ -125,7 +121,7 @@ class PeriodReviewViewModelTest {
         val state = SavedStateHandle(
             mapOf("selectedKind" to "WEEK", "selectedOffset" to -3, "selectedToday" to chosenOn.toEpochDay())
         )
-        val viewModel = PeriodReviewViewModel(state, loader, mockk(), mockk(), mockk(), mockk(), gate(pro = true))
+        val viewModel = PeriodReviewViewModel(state, loader, mockk(), mockk(), mockk(), mockk())
 
         viewModel.older()
 

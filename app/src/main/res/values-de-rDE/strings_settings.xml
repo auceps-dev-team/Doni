@@ -91,7 +91,6 @@
     <!-- Settings > Data: exports every transaction as a CSV file -->
     <string name="settings_folder_backup_title">Automatische Ordnersicherung</string>
     <string name="settings_folder_backup_subtitle_enabled">Tägliches Backup um 2:00 Uhr in den ausgewählten Ordner</string>
-    <string name="settings_folder_backup_subtitle_pro">Pro · Backup jeden Tag um 2:00 Uhr in einem Ordner speichern</string>
     <string name="settings_folder_backup_subtitle_disabled">Backup jeden Tag um 2:00 Uhr in einem Ordner speichern</string>
     <string name="settings_folder_backup_include_receipts_subtitle">Macht jedes tägliche Backup größer</string>
     <!-- Settings > Data > Automatic Folder Backup: lock each daily backup with a passphrase -->

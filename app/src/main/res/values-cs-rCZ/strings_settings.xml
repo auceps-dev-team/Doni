@@ -95,7 +95,6 @@
     <!-- Settings > Data: exports every transaction as a CSV file -->
     <string name="settings_folder_backup_title">Automatická záloha složky</string>
     <string name="settings_folder_backup_subtitle_enabled">Denní záloha ve 2:00 do vybrané složky</string>
-    <string name="settings_folder_backup_subtitle_pro">Pro · Uložit zálohu do složky každý den ve 2:00</string>
     <string name="settings_folder_backup_subtitle_disabled">Uložit zálohu do složky každý den ve 2:00 hodin</string>
     <string name="settings_folder_backup_include_receipts_subtitle">Každá denní záloha bude větší</string>
     <!-- Settings > Data > Automatic Folder Backup: lock each daily backup with a passphrase -->

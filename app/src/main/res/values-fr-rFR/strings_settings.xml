@@ -87,7 +87,6 @@
     <!-- Settings > Data: exports every transaction as a CSV file -->
     <string name="settings_folder_backup_title">Sauvegarde automatique du dossier</string>
     <string name="settings_folder_backup_subtitle_enabled">Sauvegarde quotidienne à 2h00 du matin dans le dossier de votre choix</string>
-    <string name="settings_folder_backup_subtitle_pro">Pro · Sauvegardez une sauvegarde dans un dossier tous les jours à 2:00 AM</string>
     <string name="settings_folder_backup_subtitle_disabled">Enregistrez une sauvegarde dans un dossier tous les jours à 2:00 AM</string>
     <string name="settings_folder_backup_include_receipts_subtitle">Chaque sauvegarde quotidienne sera plus volumineuse</string>
     <!-- Settings > Data > Automatic Folder Backup: lock each daily backup with a passphrase -->

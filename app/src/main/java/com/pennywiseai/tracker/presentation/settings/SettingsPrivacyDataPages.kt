@@ -33,9 +33,7 @@ import com.pennywiseai.tracker.data.backup.FolderBackupPassphrase
 import com.pennywiseai.tracker.data.database.entity.TransactionEntity
 import com.pennywiseai.tracker.presentation.applock.AppLockViewModel
 import com.pennywiseai.tracker.presentation.common.ExportTransactionsDialog
-import com.pennywiseai.tracker.presentation.paywall.UpgradeSheet
 import com.pennywiseai.tracker.ui.ShakeToHideViewModel
-import com.pennywiseai.tracker.ui.UiText
 import com.pennywiseai.tracker.ui.animations.pwCollapse
 import com.pennywiseai.tracker.ui.animations.pwExpand
 import com.pennywiseai.tracker.ui.components.FormSheetButtons
@@ -141,7 +139,6 @@ internal fun DataPage(
     val csvScope = rememberCoroutineScope()
     var csvExportRows by remember { mutableStateOf<List<TransactionEntity>?>(null) }
     csvExportRows?.let { ExportTransactionsDialog(transactions = it, onDismiss = { csvExportRows = null }) }
-    val isProEntitled by settingsViewModel.isProEntitled.collectAsStateWithLifecycle()
     val importExportMessage by settingsViewModel.importExportMessage.collectAsStateWithLifecycle()
     val exportedBackupFile by settingsViewModel.exportedBackupFile.collectAsStateWithLifecycle()
     val exportChoicePending by settingsViewModel.exportChoicePending.collectAsStateWithLifecycle()
@@ -158,7 +155,6 @@ internal fun DataPage(
     val exportIncludeReceipts by settingsViewModel.exportIncludeReceipts.collectAsStateWithLifecycle(initialValue = true)
     val folderBackupIncludeReceipts by settingsViewModel.folderBackupIncludeReceipts.collectAsStateWithLifecycle(initialValue = false)
     val requestFolderPicker by settingsViewModel.requestFolderPicker.collectAsStateWithLifecycle()
-    var showUpgradeSheet by remember { mutableStateOf(false) }
     var showEncryptedExportDialog by remember { mutableStateOf(false) }
     val folderBackupEncryption by settingsViewModel.folderBackupEncryption.collectAsStateWithLifecycle()
     val savingFolderBackupPassphrase by settingsViewModel.savingFolderBackupPassphrase.collectAsStateWithLifecycle()
@@ -271,11 +267,9 @@ internal fun DataPage(
 
     SectionHeaderV2(title = stringResource(R.string.settings_group_auto_backup))
     // Encryption can be chosen before backups are turned on, so the first one isn't written plain.
-    val showFolderEncryption = scheduledFolderBackupEnabled || isProEntitled
-    val folderPassphraseLocked = showFolderEncryption && folderBackupEncryption == FolderBackupPassphrase.Status.LOCKED
-    val autoBackupRows = 1 +
+    val folderPassphraseLocked = folderBackupEncryption == FolderBackupPassphrase.Status.LOCKED
+    val autoBackupRows = 2 +
         (if (scheduledFolderBackupEnabled) 3 else 0) +
-        (if (showFolderEncryption) 1 else 0) +
         (if (folderPassphraseLocked) 1 else 0)
     SettingsGroup {
         // Counted from zero each time the group composes: it can recompose without the page.
@@ -285,21 +279,12 @@ internal fun DataPage(
             title = stringResource(R.string.settings_folder_backup_title),
             subtitle = if (scheduledFolderBackupEnabled) {
                 stringResource(R.string.settings_folder_backup_subtitle_enabled)
-            } else if (!isProEntitled) {
-                stringResource(R.string.settings_folder_backup_subtitle_pro)
             } else {
                 stringResource(R.string.settings_folder_backup_subtitle_disabled)
             },
             checked = scheduledFolderBackupEnabled,
-            // Scheduling daily backups is a Pro feature. Turning it ON while
-            // free routes to the paywall; turning it OFF is always allowed so
-            // a lapsed/downgraded user can still stop scheduled backups.
             onCheckedChange = { enabled ->
-                if (enabled && !isProEntitled) {
-                    showUpgradeSheet = true
-                } else {
-                    settingsViewModel.setScheduledFolderBackupEnabled(enabled)
-                }
+                settingsViewModel.setScheduledFolderBackupEnabled(enabled)
             },
             position = ListItemPosition.from(autoBackupRow++, autoBackupRows),
             // A passphrase being saved comes first, so the first backup isn't written plain.
@@ -338,39 +323,37 @@ internal fun DataPage(
                 position = ListItemPosition.from(autoBackupRow++, autoBackupRows)
             )
         }
-        if (showFolderEncryption) {
-            SettingsSwitchRow(
-                icon = Icons.Default.Lock,
-                title = stringResource(R.string.settings_folder_backup_encrypt_title),
-                subtitle = stringResource(
-                    when {
-                        savingFolderBackupPassphrase -> R.string.settings_folder_backup_encryption_saving
-                        folderBackupEncryption == FolderBackupPassphrase.Status.ON -> R.string.settings_folder_backup_encrypt_subtitle_on
-                        folderBackupEncryption == FolderBackupPassphrase.Status.LOCKED -> R.string.settings_folder_backup_encrypt_subtitle_locked
-                        else -> R.string.settings_folder_backup_encrypt_subtitle_off
-                    }
-                ),
-                checked = folderBackupEncryption.let { it != null && it != FolderBackupPassphrase.Status.OFF },
-                onCheckedChange = { encrypt ->
-                    if (encrypt) showFolderPassphraseDialog = true else showFolderEncryptionOffDialog = true
-                },
+        SettingsSwitchRow(
+            icon = Icons.Default.Lock,
+            title = stringResource(R.string.settings_folder_backup_encrypt_title),
+            subtitle = stringResource(
+                when {
+                    savingFolderBackupPassphrase -> R.string.settings_folder_backup_encryption_saving
+                    folderBackupEncryption == FolderBackupPassphrase.Status.ON -> R.string.settings_folder_backup_encrypt_subtitle_on
+                    folderBackupEncryption == FolderBackupPassphrase.Status.LOCKED -> R.string.settings_folder_backup_encrypt_subtitle_locked
+                    else -> R.string.settings_folder_backup_encrypt_subtitle_off
+                }
+            ),
+            checked = folderBackupEncryption.let { it != null && it != FolderBackupPassphrase.Status.OFF },
+            onCheckedChange = { encrypt ->
+                if (encrypt) showFolderPassphraseDialog = true else showFolderEncryptionOffDialog = true
+            },
+            position = ListItemPosition.from(autoBackupRow++, autoBackupRows),
+            // Not before the stored setting is read (the switch would show a guess), nor mid-save.
+            enabled = folderBackupEncryption != null && !savingFolderBackupPassphrase,
+            disabledIsProblem = false
+        )
+        // Backups stop rather than go out plain: say so until the passphrase is entered again.
+        if (folderPassphraseLocked) {
+            SettingsNavItem(
+                icon = Icons.Default.Warning,
+                title = stringResource(R.string.settings_folder_backup_passphrase_locked_title),
+                subtitle = stringResource(R.string.settings_folder_backup_passphrase_locked_subtitle),
+                onClick = { showFolderPassphraseDialog = true },
                 position = ListItemPosition.from(autoBackupRow++, autoBackupRows),
-                // Not before the stored setting is read (the switch would show a guess), nor mid-save.
-                enabled = folderBackupEncryption != null && !savingFolderBackupPassphrase,
-                disabledIsProblem = false
+                problem = true,
+                enabled = !savingFolderBackupPassphrase
             )
-            // Backups stop rather than go out plain: say so until the passphrase is entered again.
-            if (folderPassphraseLocked) {
-                SettingsNavItem(
-                    icon = Icons.Default.Warning,
-                    title = stringResource(R.string.settings_folder_backup_passphrase_locked_title),
-                    subtitle = stringResource(R.string.settings_folder_backup_passphrase_locked_subtitle),
-                    onClick = { showFolderPassphraseDialog = true },
-                    position = ListItemPosition.from(autoBackupRow++, autoBackupRows),
-                    problem = true,
-                    enabled = !savingFolderBackupPassphrase
-                )
-            }
         }
         if (scheduledFolderBackupEnabled) {
             SettingsNavItem(
@@ -588,10 +571,6 @@ internal fun DataPage(
         ) {
             Text(stringResource(R.string.settings_save_backup_choose), style = MaterialTheme.typography.bodyMedium)
         }
-    }
-
-    if (showUpgradeSheet) {
-        UpgradeSheet(onDismiss = { showUpgradeSheet = false })
     }
 
     if (showEncryptedExportDialog) {
