@@ -161,6 +161,32 @@ Ce qu'un test simule est la situation d'aujourd'hui : pas de Pro. Le commit qui 
 
 Le message de `956d4629` garde l'ancienne phrase sur le garde, puisqu'on ne réécrit pas l'historique : c'est ce journal qui fait foi. La version reste `1.2.0`.
 
+### traces
+
+**Les tests, écrits d'abord** sur la branche `t03-offre-pro-traces-tests` ([consignes de la phase 2](https://github.com/auceps-dev-team/Doni/issues/10#issuecomment-7651778803)). La brique `traces` retire ce que les contrôles Pro laissaient derrière eux : la feuille de mise à niveau et son dialogue de clé de licence, la rangée du haut des réglages, la carte Pro de l'accueil, l'anneau de l'avatar, le dialogue et l'option de pourboire, et `FreeTierLimits`. `fb2648bc` n'avait aucun test pour elle : ses dix tests visaient les contrôles. Les deux classes de tests sont écrites avant le code. Leurs cinq tests restent en attente (`@Ignore("en attente : T03")`) jusqu'au commit qui retire les traces.
+
+- **Les écrans et les composants, dans le code source.** `TracesWithoutProTest`, sur le modèle de `ComptesWithoutProTest`, a trois tests :
+  - aucun fichier du paquet `presentation` ne contient, en mot entier, l'un de ces douze noms : `EntitlementGate`, `isProEntitled`, `FreeTierLimits`, `UpgradeSheet`, `UpgradeViewModel`, `LicenseKeyDialog`, `ProHomeCard`, `showProHomeCard`, `markProHomeCardHandled`, `SupportDevelopmentDialog`, `SupportNudgeCard` et `SupportWebOption` ;
+  - aucun fichier du paquet `ui` non plus ;
+  - le paquet `presentation.paywall` n'existe plus.
+
+  Sa portée : il lit les paquets `presentation` et `ui` du module `app`, dans `src/main`, `src/standard` et `src/fdroid` (mesuré, voir plus bas). Les deux autres sources de l'appli, `src/debug` et `src/benchmarkSeed`, n'ont aucun fichier dans ces paquets : leurs onze fichiers sont dans `debug` et `benchmark` (lu le 12/12/2026). Il échoue si l'un des deux paquets ne contient aucun fichier. Il ne lit ni les autres paquets de l'appli (`core.entitlement`, `billing`, `data`), ni les autres modules : les couleurs `yellow_*` de `core/designsystem` lui échappent.
+- **Les textes et l'option de pourboire, dans les fichiers.** `TracesResourcesWithoutProTest`, sur le modèle de `StringPlaceholderParityTest`, retrouve la racine du dépôt par `settings.gradle.kts`. Il a deux tests :
+  - aucun fichier XML des dossiers `values*` de `app/src/*/res` ne définit de texte (`string`, `plurals` ou `string-array`) dont le nom commence par `upgrade_`, `pro_`, `support_` ou `settings_pro_`. Le test échoue s'il ne trouve pas `app/src/main/res`, ou s'il ne lit aucun texte ;
+  - aucun fichier `SupportWebOption.kt` ne reste sous `app/src/standard` ni sous `app/src/fdroid`. Le test échoue si l'un de ces deux dossiers manque.
+
+  Sa portée : le module `app` seulement. Mesuré à `b96e03a0`, aucun autre module ne définit de texte avec ces préfixes. Il couvre la variante F-Droid sans dépendre de Konsist, qui ne lit pas les ressources, ni de la CI, qui ne lance que les tests de la variante standard (`.github/workflows/test.yml:139`).
+- **Mesuré le 12/12/2026 sur `b96e03a0`**, sous Windows, avec `:app:testStandardDebugUnitTest` :
+  - sans `@Ignore`, les cinq tests échouent, chacun sur son assertion finale (`AssertionError`), et aucun sur un garde ;
+  - `screens read no Pro trace` relève 43 occurrences dans 8 fichiers, tous de la brique : `HomeScreen` (12), `HomeViewModel` (6), `SettingsScreen` (8), `SettingsViewModel` (4), et les quatre fichiers de `presentation/paywall/` (13 en tout) ;
+  - `components read no Pro trace` relève 10 occurrences dans 6 fichiers : `GreetingCard` (2), `PaydaySuggestionCard` (1, dans son commentaire), `ProHomeCard` (2), `SupportDevelopment` (3), et `SupportWebOption` dans `src/standard` et dans `src/fdroid` (1 chacun). Konsist lit donc les deux variantes, ce que les consignes laissaient ouvert ;
+  - `the paywall package is gone` relève les quatre fichiers de `presentation/paywall/` ;
+  - `no resource defines a Pro text` relève 752 définitions de 61 clés distinctes (39 `upgrade_`, 14 `support_`, 4 `pro_` et 4 `settings_pro_`). 749 sont dans `app/src/main/res`, dans 14 dossiers `values*` et 6 fichiers dont `strings_rules.xml`, et 3 dans `app/src/fdroid/res`. Ce sont les 61 clés que trouve aussi un `git grep` ;
+  - `no variant keeps a tip option` relève les deux `SupportWebOption.kt`.
+- **Relevé le 12/12/2026 à `b96e03a0`**, avec `git grep` sur tout le dépôt : ces 61 clés ne sont lues que par sept fichiers, tous de la brique (`UpgradeSheet`, `UpgradeViewModel`, `LicenseKeyDialog`, `SettingsScreen`, `ProHomeCard`, `SupportDevelopment` et le `SupportWebOption` de `src/fdroid`). Aucun test ne les lit.
+
+La version reste `1.2.0`.
+
 ## Note - 2026-12-11 - T03, tests de la brique quotas en attente
 
 Branche `t03-offre-pro-quotas-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Les tests de la brique `quotas` sont écrits avant le code, un par contrôle Pro qu'elle retire, et mis en attente jusqu'au commit qui retire ce contrôle.
