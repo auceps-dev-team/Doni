@@ -117,6 +117,11 @@ Chaque commit poussé, sur chaque branche, passe par toute la CI :
 - **Un commit rouge reste dans l'historique.** Sa correction vient dans un commit suivant, qui écrit dans le journal l'erreur et sa cause. On ne réécrit pas une branche publiée, pas de push forcé : un historique qui garde les erreurs et leurs corrections aide à ne pas les reproduire (décidé le 11/12/2026).
 - **Un commit par push.** GitHub lance la CI sur le dernier commit poussé (« Tip commit pushed to the ref », [lu le 07/12/2026](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)) : les commits intermédiaires d'un même push ne seraient jamais vérifiés. On pousse un commit, on attend son verdict, puis on pousse le suivant.
 - **Aucune exécution n'en annule une autre**, pour que chaque commit garde son propre verdict.
+- **Une erreur d'infrastructure se relance une fois.** Il faut d'abord que le journal du job montre que l'échec vient d'un service extérieur, et non du dépôt : un dépôt de dépendances qui refuse (`429`, `5xx`), un téléchargement interrompu, une machine de GitHub perdue.
+  - On relance alors les seuls jobs en échec, une fois : `gh run rerun <id> --failed --repo auceps-dev-team/Doni`.
+  - La première tentative reste visible dans l'exécution. La demande de fusion donne l'identifiant de l'exécution et cite la ligne du journal qui prouve la cause.
+  - Si la relance échoue encore, on ne relance plus : on le signale au mainteneur, qui décide.
+  - Un échec qui vient du code (une assertion, une compilation, un contrôle de Doni) ne se relance jamais : il se corrige dans un commit (décidé le 12/12/2026).
 - Un échec de dépassement de délai (« timed out ») se rejoue seul avant d'être lu comme un défaut du code : il peut venir de la machine.
 
 ### La demande de fusion (pull request)
