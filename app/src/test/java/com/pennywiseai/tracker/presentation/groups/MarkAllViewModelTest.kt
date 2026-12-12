@@ -1,7 +1,6 @@
 package com.pennywiseai.tracker.presentation.groups
 
 import androidx.lifecycle.SavedStateHandle
-import com.pennywiseai.tracker.billing.EntitlementGate
 import com.pennywiseai.tracker.data.database.entity.TransactionEntity
 import com.pennywiseai.tracker.data.database.entity.TransactionGroupEntity
 import com.pennywiseai.tracker.data.database.entity.TransactionType
@@ -51,11 +50,8 @@ class MarkAllViewModelTest {
     @After
     fun tearDown() = Dispatchers.resetMain()
 
-    private fun viewModel(): TransactionGroupDetailViewModel {
-        val gate = mockk<EntitlementGate>()
-        every { gate.isProEntitled } returns MutableStateFlow(false)
-        return TransactionGroupDetailViewModel(repository, gate, SavedStateHandle(mapOf("groupId" to 9L)))
-    }
+    private fun viewModel(): TransactionGroupDetailViewModel =
+        TransactionGroupDetailViewModel(repository, SavedStateHandle(mapOf("groupId" to 9L)))
 
     @Test
     fun aRowThatJoinedWhileTheDialogWasOpenIsNotMarked() {

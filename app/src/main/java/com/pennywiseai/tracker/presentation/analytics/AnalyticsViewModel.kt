@@ -95,13 +95,8 @@ class AnalyticsViewModel @Inject constructor(
     private val categoryRepository: CategoryRepository,
     private val tagRepository: TagRepository,
     private val ignoredAccountsStore: IgnoredAccountsStore,
-    entitlementGate: com.pennywiseai.tracker.billing.EntitlementGate,
     private val savedStateHandle: androidx.lifecycle.SavedStateHandle
 ) : ViewModel() {
-
-    // The tag and day-of-week groupings are Pro (#422); basic tagging (create /
-    // apply / filter-by-tag) stays free.
-    val isProEntitled: StateFlow<Boolean> = entitlementGate.isProEntitled
 
     // Colors and the sub-category → parent map for the unfiltered overview (#374).
     private class CategoryIndex(
@@ -183,19 +178,13 @@ class AnalyticsViewModel @Inject constructor(
             .map { accountOptions(it) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    /**
-     * The breakdown's grouping (#422), remembered like the chart type. A stored Pro
-     * grouping shows as Category while the user isn't Pro (a lapsed subscription).
-     */
-    val groupBy: StateFlow<AnalyticsGroupBy> = combine(
-        userPreferencesRepository.getAnalyticsGroupBy(),
-        isProEntitled
-    ) { saved, isPro -> AnalyticsGroupBy.fromSaved(saved).allowedFor(isPro) }
+    /** The breakdown's grouping (#422), remembered like the chart type. */
+    val groupBy: StateFlow<AnalyticsGroupBy> = userPreferencesRepository.getAnalyticsGroupBy()
+        .map(AnalyticsGroupBy::fromSaved)
         .stateIn(viewModelScope, SharingStarted.Eagerly, AnalyticsGroupBy.CATEGORY)
 
-    /** Picks a grouping. A Pro one without Pro is ignored; the screen shows the upgrade sheet instead. */
+    /** Picks a grouping. */
     fun setGroupBy(groupBy: AnalyticsGroupBy) {
-        if (groupBy.allowedFor(isProEntitled.value) != groupBy) return
         viewModelScope.launch { userPreferencesRepository.saveAnalyticsGroupBy(groupBy.name) }
     }
 

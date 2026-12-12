@@ -35,7 +35,6 @@ import com.pennywiseai.tracker.data.repository.GroupSummary
 import com.pennywiseai.tracker.data.trip.TripStatus
 import com.pennywiseai.tracker.data.trip.isTrip
 import com.pennywiseai.tracker.data.trip.tripStatus
-import com.pennywiseai.tracker.presentation.paywall.UpgradeSheet
 import com.pennywiseai.tracker.ui.components.CustomTitleTopAppBar
 import com.pennywiseai.tracker.ui.components.FormSheetButtons
 import com.pennywiseai.tracker.ui.components.PennyWiseEmptyState
@@ -149,21 +148,14 @@ fun TransactionGroupsScreen(
         }
     }
 
-    var showUpgradeSheet by remember { mutableStateOf(false) }
-    val isPro by viewModel.isProEntitled.collectAsStateWithLifecycle()
     if (uiState.showCreateDialog) {
         CreateGroupDialog(
-            isPro = isPro,
             tripOverlap = uiState.tripOverlap,
             isSaving = uiState.isSaving,
             onTripDatesChanged = { viewModel.clearTripOverlap() },
-            onNeedUpgrade = { showUpgradeSheet = true },
             onDismiss = { viewModel.hideCreateDialog() },
             onCreate = { name, note, trip -> viewModel.createGroup(name, note, trip) }
         )
-    }
-    if (showUpgradeSheet) {
-        UpgradeSheet(onDismiss = { showUpgradeSheet = false })
     }
     uiState.backfill?.let { offer ->
         TripBackfillSheet(offer = offer, onAdd = viewModel::addBackfill, onSkip = viewModel::skipBackfill)
@@ -285,11 +277,9 @@ private fun GroupListItem(
 
 @Composable
 private fun CreateGroupDialog(
-    isPro: Boolean,
     tripOverlap: String?,
     isSaving: Boolean,
     onTripDatesChanged: () -> Unit,
-    onNeedUpgrade: () -> Unit,
     onDismiss: () -> Unit,
     onCreate: (String, String?, TripDraft) -> Unit
 ) {
@@ -330,9 +320,6 @@ private fun CreateGroupDialog(
         TripFields(
             draft = trip,
             onChange = { trip = it },
-            isPro = isPro,
-            alreadyTrip = false,
-            onNeedUpgrade = onNeedUpgrade,
             error = tripOverlap?.let { stringResource(R.string.trip_overlap_error, it) },
             onDatesChanged = onTripDatesChanged
         )

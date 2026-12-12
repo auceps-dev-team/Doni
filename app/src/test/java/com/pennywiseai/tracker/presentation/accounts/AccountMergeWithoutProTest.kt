@@ -1,6 +1,5 @@
 package com.pennywiseai.tracker.presentation.accounts
 
-import com.pennywiseai.tracker.billing.EntitlementGate
 import com.pennywiseai.tracker.data.database.PennyWiseDatabase
 import com.pennywiseai.tracker.data.database.entity.AccountBalanceEntity
 import com.pennywiseai.tracker.data.database.withTransaction
@@ -14,7 +13,6 @@ import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -22,7 +20,6 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Before
-import org.junit.Ignore
 import org.junit.Test
 import java.math.BigDecimal
 import java.time.LocalDateTime
@@ -48,7 +45,6 @@ class AccountMergeWithoutProTest {
         Dispatchers.resetMain()
     }
 
-    @Ignore("en attente : T03")
     @Test
     fun `two accounts can be merged without Pro`() = runTest {
         val transactions = mockk<TransactionRepository>(relaxed = true)
@@ -61,7 +57,6 @@ class AccountMergeWithoutProTest {
             transactionRepository = transactions,
             database = database,
             userPreferencesRepository = preferences,
-            entitlementGate = mockk<EntitlementGate> { every { isProEntitled } returns MutableStateFlow(false) },
             ignoredAccountsStore = mockk(relaxed = true),
             cardBillsLoader = mockk(relaxed = true),
         )

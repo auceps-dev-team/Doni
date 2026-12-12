@@ -3,7 +3,6 @@ package com.pennywiseai.tracker.architecture
 import com.lemonappdev.konsist.api.Konsist
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 import org.junit.Assert.assertTrue
-import org.junit.Ignore
 import org.junit.Test
 
 /**
@@ -18,19 +17,15 @@ import org.junit.Test
  */
 class ComptesWithoutProTest {
 
-    @Ignore("en attente : T03")
     @Test
     fun `merging accounts reads no Pro`() = assertNone(PRO_MARKER, filesIn("$APP.presentation.accounts"))
 
-    @Ignore("en attente : T03")
     @Test
     fun `a merge offers no tip`() = assertNone(TIP_MARKER, filesIn("$APP.presentation.accounts"))
 
-    @Ignore("en attente : T03")
     @Test
     fun `trips read no Pro`() = assertNone(PRO_MARKER, filesIn("$APP.presentation.groups"))
 
-    @Ignore("en attente : T03")
     @Test
     fun `analytics groupings read no Pro`() = assertNone(PRO_MARKER, filesIn("$APP.presentation.analytics"))
 

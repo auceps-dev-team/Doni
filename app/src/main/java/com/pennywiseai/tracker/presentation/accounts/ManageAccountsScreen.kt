@@ -35,8 +35,6 @@ import com.pennywiseai.tracker.domain.spending.CardTotals
 import com.pennywiseai.tracker.ui.components.AmountByCurrency
 import com.pennywiseai.tracker.ui.components.CustomTitleTopAppBar
 import com.pennywiseai.tracker.ui.components.PennyWiseEmptyState
-import com.pennywiseai.tracker.ui.components.SupportDevelopmentDialog
-import com.pennywiseai.tracker.ui.components.SupportNudgeCard
 import com.pennywiseai.tracker.ui.components.cards.GroupedRow
 import com.pennywiseai.tracker.ui.components.cards.IconTile
 import com.pennywiseai.tracker.ui.components.cards.ListItemPosition
@@ -82,9 +80,6 @@ fun ManageAccountsScreen(
     // Account merge (#368) — single screen-level entry point; the sheet handles
     // source + target selection + confirmation in one self-contained flow.
     var showMergeSheet by remember { mutableStateOf(false) }
-    val isProEntitled by viewModel.isProEntitled.collectAsStateWithLifecycle()
-    var showUpgradeSheet by remember { mutableStateOf(false) }
-    var showSupportDialog by remember { mutableStateOf(false) }
     val pendingProfileReassign by viewModel.pendingProfileReassign.collectAsStateWithLifecycle()
     val dismissedDuplicates = remember { mutableStateListOf<String>() }
     val accountDuplicate = BankAccountMergeStore
@@ -163,13 +158,8 @@ fun ManageAccountsScreen(
                 },
                 actionContent = {
                     // Show Merge only when there are at least 2 accounts to choose between.
-                    // Pro-only feature — free users see the icon (so the feature is
-                    // discoverable) but the tap routes to the paywall instead.
                     if (uiState.accounts.size >= 2) {
-                        IconButton(onClick = {
-                            if (isProEntitled) showMergeSheet = true
-                            else showUpgradeSheet = true
-                        }, shapes = IconButtonDefaults.shapes()) {
+                        IconButton(onClick = { showMergeSheet = true }, shapes = IconButtonDefaults.shapes()) {
                             Icon(Icons.Default.Merge, contentDescription = stringResource(R.string.merge_accounts_title))
                         }
                     }
@@ -319,19 +309,6 @@ fun ManageAccountsScreen(
                             container = MaterialTheme.colorScheme.primaryContainer,
                             content = MaterialTheme.colorScheme.onPrimaryContainer
                         )
-                    }
-                }
-
-                // F-Droid tip nudge after a merge — persists past the transient
-                // success banner; tapping opens the tip jar and dismisses it.
-                if (uiState.showSupportNudge) {
-                    item {
-                        Box(Modifier.padding(bottom = Spacing.sm)) {
-                            SupportNudgeCard(onClick = {
-                                showSupportDialog = true
-                                viewModel.dismissSupportNudge()
-                            })
-                        }
                     }
                 }
 
@@ -592,7 +569,7 @@ fun ManageAccountsScreen(
     }
 
     if (!showMergeSheet && !showDeleteConfirmDialog && !showEditDialog && !showUpdateDialog &&
-        !showUpgradeSheet && !showSupportDialog && pendingProfileReassign == null && accountDuplicate != null) {
+        pendingProfileReassign == null && accountDuplicate != null) {
         val (source, target) = accountDuplicate
         val duplicateKey = BankAccountMergeStore.mappingKey(source.bankName, source.currency, source.accountLast4)
         DuplicateAccountDialog(
@@ -619,16 +596,6 @@ fun ManageAccountsScreen(
             },
             onDismiss = { showMergeSheet = false }
         )
-    }
-
-    if (showUpgradeSheet) {
-        com.pennywiseai.tracker.presentation.paywall.UpgradeSheet(
-            onDismiss = { showUpgradeSheet = false },
-        )
-    }
-
-    if (showSupportDialog) {
-        SupportDevelopmentDialog(onDismiss = { showSupportDialog = false })
     }
 
     // Offer to move existing transactions that carry an explicit, mismatched

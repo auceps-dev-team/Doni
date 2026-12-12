@@ -43,10 +43,7 @@ data class ManageAccountsUiState(
     val cardBills: List<CardBillStatus> = emptyList(),
     val isLoading: Boolean = false,
     val errorMessage: UiText? = null,
-    val successMessage: UiText? = null,
-    // F-Droid-only contextual support nudge after a merge (a Pro-equivalent
-    // power feature); persists past the transient successMessage until dismissed.
-    val showSupportNudge: Boolean = false
+    val successMessage: UiText? = null
 )
 
 data class AccountFormState(
@@ -76,18 +73,10 @@ class ManageAccountsViewModel @Inject constructor(
     private val transactionRepository: com.pennywiseai.tracker.data.repository.TransactionRepository,
     private val database: com.pennywiseai.tracker.data.database.PennyWiseDatabase,
     private val userPreferencesRepository: com.pennywiseai.tracker.data.preferences.UserPreferencesRepository,
-    entitlementGate: com.pennywiseai.tracker.billing.EntitlementGate,
     private val ignoredAccountsStore: IgnoredAccountsStore,
     private val cardBillsLoader: CardBillsLoader,
 ) : ViewModel() {
     private val bankAccountMerges = BankAccountMergeStore(context)
-
-    /**
-     * Drives the Merge-accounts action — Pro-only gate. Free users still
-     * see the icon (so they discover the feature) but tapping it opens
-     * the paywall instead of the merge sheet.
-     */
-    val isProEntitled: StateFlow<Boolean> = entitlementGate.isProEntitled
 
     // Reads/writes go through the shared store so the ingestion gate, the
     // transaction list and the backup all see the same set (#826).
@@ -519,11 +508,10 @@ class ManageAccountsViewModel @Inject constructor(
      * partial-merge window is short.
      */
     fun mergeAccounts(source: AccountBalanceEntity, target: AccountBalanceEntity) {
-        if (!isProEntitled.value) return
         performAccountMerge(source, target)
     }
 
-    /** Free repair is limited to an unambiguous duplicate proposed by the shared store. */
+    /** Repair is limited to an unambiguous duplicate proposed by the shared store. */
     fun repairDuplicateAccounts(source: AccountBalanceEntity, target: AccountBalanceEntity) {
         val candidate = BankAccountMergeStore.duplicatePairs(_uiState.value.accounts).firstOrNull { (short, full) ->
             short.bankName == source.bankName && short.accountLast4 == source.accountLast4 &&
@@ -534,7 +522,7 @@ class ManageAccountsViewModel @Inject constructor(
         performAccountMerge(candidate.first, candidate.second)
     }
 
-    /** Executes both the Pro merge and the separately validated free duplicate repair. */
+    /** Executes both the merge the user picks and the separately validated duplicate repair. */
     private fun performAccountMerge(
         source: AccountBalanceEntity,
         target: AccountBalanceEntity
@@ -615,14 +603,9 @@ class ManageAccountsViewModel @Inject constructor(
                     _uiState.update { it.copy(hiddenAccounts = hidden) }
                 }
 
-                // F-Droid-only tip nudge; gate on flavor first so Play builds
-                // don't silently consume the global cooldown.
-                val nudge = com.pennywiseai.tracker.BuildConfig.IS_FDROID_BUILD &&
-                    userPreferencesRepository.claimSupportNudge()
                 _uiState.update {
                     it.copy(
-                        successMessage = UiText.Plural(R.plurals.manage_accounts_msg_merged, moved, listOf(moved, AccountBalanceEntity.accountLabel(target.bankName, target.accountLast4))),
-                        showSupportNudge = it.showSupportNudge || nudge
+                        successMessage = UiText.Plural(R.plurals.manage_accounts_msg_merged, moved, listOf(moved, AccountBalanceEntity.accountLabel(target.bankName, target.accountLast4)))
                     )
                 }
                 delay(3000)
@@ -631,10 +614,6 @@ class ManageAccountsViewModel @Inject constructor(
                 _uiState.update { it.copy(errorMessage = UiText.Res(R.string.manage_accounts_msg_merge_failed, listOf("${e.message}"))) }
             }
         }
-    }
-
-    fun dismissSupportNudge() {
-        _uiState.update { it.copy(showSupportNudge = false) }
     }
 
     fun setAccountProfile(bankName: String, accountLast4: String, profileId: Long) {

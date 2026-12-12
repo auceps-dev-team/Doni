@@ -1,7 +1,6 @@
 package com.pennywiseai.tracker.presentation.groups
 
 import androidx.lifecycle.SavedStateHandle
-import com.pennywiseai.tracker.billing.EntitlementGate
 import com.pennywiseai.tracker.data.database.entity.TransactionGroupEntity
 import com.pennywiseai.tracker.data.repository.TransactionGroupRepository
 import io.mockk.coEvery
@@ -10,7 +9,6 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -18,7 +16,6 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Before
-import org.junit.Ignore
 import org.junit.Test
 import java.time.LocalDate
 
@@ -34,19 +31,16 @@ class TripsWithoutProTest {
 
     @After fun tearDown() = Dispatchers.resetMain()
 
-    private fun gate() = mockk<EntitlementGate> { every { isProEntitled } returns MutableStateFlow(false) }
-
     /** The group screen, opened on [group]: it loads the group before any edit. */
     private fun detailOf(group: TransactionGroupEntity): TransactionGroupDetailViewModel {
         coEvery { repository.getGroupById(group.id) } returns group
         every { repository.getTransactionsForGroup(group.id) } returns flowOf(emptyList())
-        return TransactionGroupDetailViewModel(repository, gate(), SavedStateHandle(mapOf("groupId" to group.id)))
+        return TransactionGroupDetailViewModel(repository, SavedStateHandle(mapOf("groupId" to group.id)))
     }
 
-    @Ignore("en attente : T03")
     @Test
     fun `a trip can be started without Pro`() = runTest {
-        val viewModel = TransactionGroupsViewModel(repository = repository, entitlementGate = gate())
+        val viewModel = TransactionGroupsViewModel(repository = repository)
 
         viewModel.createGroup("Trip", note = null, trip = TripDraft(enabled = true, start = LocalDate.of(2026, 12, 1)))
 
@@ -54,7 +48,6 @@ class TripsWithoutProTest {
         coVerify { repository.createGroup("Trip", null, isNull(inverse = true), any()) }
     }
 
-    @Ignore("en attente : T03")
     @Test
     fun `a group can become a trip without Pro`() = runTest {
         val group = TransactionGroupEntity(id = 9, name = "Weekend")
@@ -65,7 +58,6 @@ class TripsWithoutProTest {
         coVerify { repository.updateGroup(match { it.tripStart?.toLocalDate() == LocalDate.of(2026, 12, 1) }) }
     }
 
-    @Ignore("en attente : T03")
     @Test
     fun `a trip's dates can be moved without Pro`() = runTest {
         val start = LocalDate.of(2026, 12, 1)
