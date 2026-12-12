@@ -7,6 +7,20 @@ Chaque commit de Doni écrit ici son entrée avant d'être commité, et son mess
 
 Règles complètes : [CONTRIBUTING.md](CONTRIBUTING.md#la-version-et-le-journal). La CI vérifie que chaque commit touche ce fichier et que la version la plus récente ici est celle du build.
 
+## Note - 2026-12-12 - Une erreur d'infrastructure se relance une fois
+
+Branche `doc-relance-infra`, documentation seule : la version ne change pas. `CONTRIBUTING.md`, à la section de la CI, reçoit une règle que le mainteneur a décidée le 12/12/2026.
+
+- **Quand le journal d'un job rouge prouve que l'échec vient d'un service extérieur au dépôt,** on relance une fois les seuls jobs en échec. La demande de fusion donne l'identifiant de l'exécution et cite la ligne du journal qui prouve la cause.
+- **Si la relance échoue encore,** on le signale au mainteneur.
+- **Un échec du code ne se relance jamais.** Il se corrige dans un commit, et ce commit reste dans l'historique.
+
+Le cas qui l'a fait décider est T03, sur la branche `t03-offre-pro-licence` ([demande #16](https://github.com/auceps-dev-team/Doni/pull/16)), dans la première tentative de l'exécution `49013259192` :
+- `App Compile` et `Android Lint` ont reçu `Received status code 429 from server: Too Many Requests` de `repo.maven.apache.org` ;
+- Gradle a alors désactivé ce dépôt, et la résolution d'`okio` a échoué par ricochet.
+
+La seconde tentative ne relançait que ces deux jobs et `Check`, qui en dépend : elle est verte. La CI de la demande, lancée à neuf, l'est aussi.
+
 ## Note - 2026-12-11 - Un commit rouge reste dans l'historique
 
 Branche `doc-commit-rouge`, documentation seule : la version ne change pas. `CONTRIBUTING.md`, à la section de la CI, reçoit une règle que le mainteneur a décidée le 11/12/2026 : un commit poussé avec une CI rouge reste dans l'historique, et sa correction vient dans un commit suivant, qui écrit dans le journal l'erreur et sa cause. On ne réécrit pas une branche publiée. Un historique qui garde les erreurs et leurs corrections aide à ne pas les reproduire.
