@@ -90,7 +90,6 @@
     <!-- Settings > Data: exports every transaction as a CSV file -->
     <string name="settings_folder_backup_title">ऑटोमैटिक फ़ोल्डर बैकअप</string>
     <string name="settings_folder_backup_subtitle_enabled">रोज़ रात 2:00 बजे आपके चुने फ़ोल्डर में बैकअप</string>
-    <string name="settings_folder_backup_subtitle_pro">Pro · रोज़ रात 2:00 बजे एक फ़ोल्डर में बैकअप सहेजें</string>
     <string name="settings_folder_backup_subtitle_disabled">रोज़ रात 2:00 बजे एक फ़ोल्डर में बैकअप सहेजें</string>
     <string name="settings_folder_backup_include_receipts_subtitle">इससे हर रोज़ का बैकअप बड़ा हो जाता है</string>
     <!-- Settings > Data > Automatic Folder Backup: lock each daily backup with a passphrase -->

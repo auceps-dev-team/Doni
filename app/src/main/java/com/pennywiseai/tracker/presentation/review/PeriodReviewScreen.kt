@@ -66,7 +66,6 @@ import com.pennywiseai.tracker.domain.review.ReviewKind
 import com.pennywiseai.tracker.domain.review.ReviewRange
 import com.pennywiseai.tracker.domain.review.latestReviewOffset
 import com.pennywiseai.tracker.domain.review.percentChange
-import com.pennywiseai.tracker.presentation.paywall.UpgradeSheet
 import com.pennywiseai.tracker.ui.components.CategoryIcon
 import com.pennywiseai.tracker.ui.components.ConnectedChoiceRow
 import com.pennywiseai.tracker.ui.components.PennyWiseScaffold
@@ -107,8 +106,6 @@ fun PeriodReviewScreen(
     var hasAnimated by rememberSaveable { mutableStateOf(false) }
     val loaded = review
     val exportingPdf by viewModel.exportingPdf.collectAsStateWithLifecycle()
-    val isProEntitled by viewModel.isProEntitled.collectAsStateWithLifecycle()
-    var showUpgradeSheet by remember { mutableStateOf(false) }
     val context = LocalContext.current
 
     // For its result alone: it says when the share sheet has closed.
@@ -145,13 +142,11 @@ fun PeriodReviewScreen(
                 NamedAction(label) {
                     IconButton(
                         onClick = {
-                            when {
-                                // Data going out is Pro, as CSV export is.
-                                !isProEntitled -> showUpgradeSheet = true
-                                // A report prints every amount, so it isn't made while the app hides them.
-                                AmountPrivacy.hidden ->
-                                    Toast.makeText(context, R.string.review_export_pdf_amounts_hidden, Toast.LENGTH_LONG).show()
-                                else -> viewModel.exportPdf(title)
+                            // A report prints every amount, so it isn't made while the app hides them.
+                            if (AmountPrivacy.hidden) {
+                                Toast.makeText(context, R.string.review_export_pdf_amounts_hidden, Toast.LENGTH_LONG).show()
+                            } else {
+                                viewModel.exportPdf(title)
                             }
                         },
                         enabled = !exportingPdf,
@@ -217,9 +212,6 @@ fun PeriodReviewScreen(
                 }
             }
         }
-    }
-    if (showUpgradeSheet) {
-        UpgradeSheet(onDismiss = { showUpgradeSheet = false })
     }
 }
 

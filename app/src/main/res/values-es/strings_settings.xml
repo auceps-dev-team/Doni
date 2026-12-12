@@ -89,7 +89,6 @@
     <!-- Settings > Data: exports every transaction as a CSV file -->
     <string name="settings_folder_backup_title">Copia de seguridad automática en carpeta</string>
     <string name="settings_folder_backup_subtitle_enabled">Copia diaria a las 2:00 en la carpeta que elegiste</string>
-    <string name="settings_folder_backup_subtitle_pro">Pro · Guarda una copia de seguridad en una carpeta cada día a las 2:00</string>
     <string name="settings_folder_backup_subtitle_disabled">Guarda una copia de seguridad en una carpeta cada día a las 2:00</string>
     <string name="settings_folder_backup_include_receipts_subtitle">Hace que cada copia diaria sea más grande</string>
     <!-- Settings > Data > Automatic Folder Backup: lock each daily backup with a passphrase -->
