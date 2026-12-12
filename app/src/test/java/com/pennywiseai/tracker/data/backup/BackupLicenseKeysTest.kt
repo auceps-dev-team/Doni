@@ -3,7 +3,6 @@ package com.pennywiseai.tracker.data.backup
 import kotlinx.serialization.decodeFromString
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
-import org.junit.Ignore
 import org.junit.Test
 
 /**
@@ -31,7 +30,6 @@ class BackupLicenseKeysTest {
         assertTrue(app.hasShownReviewPrompt)
     }
 
-    @Ignore("en attente : T03")
     @Test
     fun newBackupsNoLongerWriteLicenseKeys() {
         val json = backupJson.encodeToString(AppPreferences.serializer(), AppPreferences())

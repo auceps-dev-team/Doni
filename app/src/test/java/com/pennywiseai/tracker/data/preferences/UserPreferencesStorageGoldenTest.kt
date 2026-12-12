@@ -152,7 +152,6 @@ class UserPreferencesStorageGoldenTest {
 
         // Billing.
         assertFalse(repository.proCachedIsPro.first())
-        assertNull(repository.storedLicense.first())
         assertEquals(0L, repository.supportNudgeLastShownDay.first())
         assertNull(repository.lastStatementImportAt.first())
         assertNull(repository.getStatementColumnMappings())
@@ -256,10 +255,6 @@ class UserPreferencesStorageGoldenTest {
             it[bool("has_migrated_to_budget_groups")] = true
 
             it[bool("pro_cached_is_pro")] = true
-            it[string("license_key")] = "TEST-KEY"
-            it[string("license_instance_id")] = "instance-1"
-            it[long("license_validated_at")] = 4_000L
-            it[string("license_product_name")] = "Test Product"
             it[long("support_nudge_last_shown_epoch_day")] = 20_000L
             it[long("last_statement_import_at")] = 5_000L
             it[string("statement_column_mappings")] = "{}"
@@ -360,10 +355,6 @@ class UserPreferencesStorageGoldenTest {
         assertTrue(repository.hasMigratedToBudgetGroups.first())
 
         assertTrue(repository.proCachedIsPro.first())
-        assertEquals(
-            StoredLicense("TEST-KEY", "instance-1", 4_000L, "Test Product"),
-            repository.storedLicense.first()
-        )
         assertEquals(20_000L, repository.supportNudgeLastShownDay.first())
         assertEquals(5_000L, repository.lastStatementImportAt.first())
         assertEquals("{}", repository.getStatementColumnMappings())
@@ -471,17 +462,6 @@ class UserPreferencesStorageGoldenTest {
         assertEquals("someone@test", stored()[string("upi_id")])
         repository.setUpiId("   ")
         assertFalse(stored().contains(string("upi_id")))
-
-        repository.setStoredLicense(StoredLicense("TEST-KEY", "instance-1", 4_000L, "Test Product"))
-        assertEquals("TEST-KEY", stored()[string("license_key")])
-        assertEquals("instance-1", stored()[string("license_instance_id")])
-        assertEquals(4_000L, stored()[long("license_validated_at")])
-        assertEquals("Test Product", stored()[string("license_product_name")])
-        repository.setStoredLicense(null)
-        listOf("license_key", "license_instance_id", "license_product_name").forEach {
-            assertFalse(it, stored().contains(string(it)))
-        }
-        assertFalse(stored().contains(long("license_validated_at")))
 
         repository.updateMonthlyBudgetLimit(BigDecimal("1E+3"))
         assertEquals("1000", stored()[string("monthly_budget_limit")])

@@ -48,11 +48,6 @@ android {
         versionName = doniVersion
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-        // Cloudflare Worker that frees a license key's activation so it
-        // can move to a new phone. Empty = "Move to this device" hidden.
-        val licenseMoveUrl = localProperties.getProperty("LICENSE_MOVE_URL", "")
-        buildConfigField("String", "LICENSE_MOVE_URL", "\"$licenseMoveUrl\"")
     }
 
     signingConfigs {
@@ -303,13 +298,6 @@ dependencies {
     // Kotlin Serialization
     implementation(libs.kotlinx.serialization.json)
 
-    // Ktor for HTTP requests
-    implementation(libs.ktor.client.core)
-    implementation(libs.ktor.client.content.negotiation)
-    implementation(libs.ktor.serialization.kotlinx.json)
-    // Engine of billing/license/LicenseClient only: T03 removes both.
-    implementation(libs.ktor.client.okhttp)
-
     // DataStore
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.documentfile)
@@ -353,7 +341,6 @@ dependencies {
 
     testImplementation(libs.mockk)
     testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(libs.ktor.client.mock)
     testImplementation(libs.junit)
     testImplementation(libs.androidx.room.testing)
     // A real SQLite for DAO queries on the JVM (MerchantSuggestionsTest); test-only, so the APK stays free of it.

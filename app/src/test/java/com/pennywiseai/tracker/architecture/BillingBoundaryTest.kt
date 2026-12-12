@@ -6,11 +6,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * `data` and `core` sit below `billing`: `billing.license.LicenseManager` reads
- * `data.preferences`, so a `data -> billing` import closes a package cycle. Data
- * code reaches billing through the `core.entitlement` contracts instead
- * (`ProEntitlement`, `LicenseRestorer`), bound in
- * `di/EntitlementContractsModule`.
+ * `data` and `core` sit below `billing`: `PlayBillingGateway` (standard flavor)
+ * reads `data.preferences.BillingPreferences`, so a `data -> billing` import
+ * closes a package cycle. Data code reaches billing through `core.entitlement`
+ * (`ProEntitlement`), bound in `di/EntitlementContractsModule`.
  *
  * Checks `import` lines of the production sources in every flavor, like
  * [ArchitectureTest]. A fully qualified name in code isn't caught, so don't
@@ -50,7 +49,7 @@ class BillingBoundaryTest {
         val contracts = productionFiles.filter { it.packagee?.name == "$APP.core.entitlement" }.map { it.name }
         assertTrue(
             "core.entitlement contracts not found ($contracts). Did the package move? Point this test at it.",
-            contracts.containsAll(listOf("ProEntitlement", "LicenseRestorer")),
+            contracts.containsAll(listOf("ProEntitlement")),
         )
     }
 

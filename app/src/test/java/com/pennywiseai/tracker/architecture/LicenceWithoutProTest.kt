@@ -3,7 +3,6 @@ package com.pennywiseai.tracker.architecture
 import com.lemonappdev.konsist.api.Konsist
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 import org.junit.Assert.assertTrue
-import org.junit.Ignore
 import org.junit.Test
 
 /**
@@ -16,7 +15,6 @@ import org.junit.Test
  */
 class LicenceWithoutProTest {
 
-    @Ignore("en attente : T03")
     @Test
     fun `the license package is gone`() {
         val left = appFiles.filter { it.isIn(LICENSE_PACKAGE) }.map { it.path }
@@ -26,7 +24,6 @@ class LicenceWithoutProTest {
         )
     }
 
-    @Ignore("en attente : T03")
     @Test
     fun `no production file imports Ktor`() {
         val violations = appFiles.flatMap { file ->
@@ -41,7 +38,6 @@ class LicenceWithoutProTest {
         )
     }
 
-    @Ignore("en attente : T03")
     @Test
     fun `no production file names license symbols`() {
         val violations = appFiles.flatMap { file ->

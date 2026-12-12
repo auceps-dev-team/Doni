@@ -1,6 +1,5 @@
 package com.pennywiseai.tracker.billing
 
-import com.pennywiseai.tracker.billing.license.LicenseManager
 import com.pennywiseai.tracker.core.ApplicationScope
 import com.pennywiseai.tracker.core.entitlement.ProEntitlement
 import kotlinx.coroutines.CoroutineScope
@@ -14,11 +13,8 @@ import javax.inject.Singleton
 
 /**
  * The single source of truth feature gates depend on: "does this user have
- * access to Pro features right now?" Pro comes from either rail —
- * [EntitlementSource.isPro] (Play purchase, or always-true on F-Droid) OR
- * [LicenseManager.isLicensed] (a website-sold Dodo license key). Feature
- * gates depend on this gate, not on either source, so adding a rail didn't
- * touch a single gate site.
+ * access to Pro features right now?" Backed by [EntitlementSource.isPro]
+ * (Play purchase on standard, always-true on F-Droid).
  *
  * Earlier drafts mixed in a "legacy grandfather" rule that auto-unlocked
  * Pro for installs that predated the Pro release. We dropped it in favour
@@ -30,28 +26,26 @@ import javax.inject.Singleton
 @Singleton
 class EntitlementGate @Inject constructor(
     entitlementSource: EntitlementSource,
-    licenseManager: LicenseManager,
     @ApplicationScope scope: CoroutineScope,
 ) : ProEntitlement {
 
     /** Null while caches load, so background schedules do not treat startup as revocation. */
     override val resolvedProEntitlement: StateFlow<Boolean?> =
-        combine(entitlementSource.isPro, entitlementSource.isInitialized,
-            licenseManager.resolvedLicenseEntitlement) { play, initialized, license ->
+        combine(entitlementSource.isPro, entitlementSource.isInitialized) { play, initialized ->
             when {
-                play || license == true -> true
-                initialized && license != null -> false
+                play -> true
+                initialized -> false
                 else -> null
             }
         }.stateIn(scope, SharingStarted.Eagerly,
-            if (entitlementSource.isPro.value || licenseManager.isLicensed.value) true else null)
+            if (entitlementSource.isPro.value) true else null)
 
-    /** `true` when the user owns an active Pro SKU or a valid license key. */
+    /** `true` when [EntitlementSource.isPro] grants access. */
     override val isProEntitled: StateFlow<Boolean> =
         resolvedProEntitlement.map { it == true }
             .stateIn(
                 scope,
                 SharingStarted.Eagerly,
-                entitlementSource.isPro.value || licenseManager.isLicensed.value,
+                entitlementSource.isPro.value,
             )
 }

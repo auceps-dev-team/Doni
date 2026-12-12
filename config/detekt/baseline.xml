@@ -85,12 +85,6 @@
     <ID>ComplexCondition:TransactionsScreen.kt$!processedNavParams &amp;&amp; (initialCategory != null || initialMerchant != null || initialPeriod != null || initialCurrency != null || initialAccount != null || initialTag != null)</ID>
     <ID>ComplexCondition:XlsxReader.kt$XlsxReader$bytes.size &gt;= 2 &amp;&amp; (bytes[0] == 0xFE.toByte() &amp;&amp; bytes[1] == 0xFF.toByte() || bytes[0] == 0xFF.toByte() &amp;&amp; bytes[1] == 0xFE.toByte())</ID>
     <ID>ComplexCondition:XlsxReader.kt$XlsxReader$name == SHARED_STRINGS || name == WORKBOOK || name == WORKBOOK_RELS || (name.startsWith("xl/worksheets/") &amp;&amp; name.endsWith(".xml"))</ID>
-    <ID>ConstructorParameterNaming:LicenseClient.kt$LicenseClient.ActivateRequest$val license_key: String</ID>
-    <ID>ConstructorParameterNaming:LicenseClient.kt$LicenseClient.DeactivateRequest$val license_key: String</ID>
-    <ID>ConstructorParameterNaming:LicenseClient.kt$LicenseClient.DeactivateRequest$val license_key_instance_id: String</ID>
-    <ID>ConstructorParameterNaming:LicenseClient.kt$LicenseClient.MoveRequest$val license_key: String</ID>
-    <ID>ConstructorParameterNaming:LicenseClient.kt$LicenseClient.ValidateRequest$val license_key: String</ID>
-    <ID>ConstructorParameterNaming:LicenseClient.kt$LicenseClient.ValidateRequest$val license_key_instance_id: String?</ID>
     <ID>CyclomaticComplexMethod:ADCBParser.kt$ADCBParser$override fun extractAmount(message: String): BigDecimal?</ID>
     <ID>CyclomaticComplexMethod:ADCBParser.kt$ADCBParser$override fun extractMerchant(message: String, sender: String): String?</ID>
     <ID>CyclomaticComplexMethod:AUBankParser.kt$AUBankParser$override fun extractMerchant(message: String, sender: String): String?</ID>
@@ -1248,11 +1242,6 @@
     <ID>MagicNumber:KotakBankParser.kt$KotakBankParser$3</ID>
     <ID>MagicNumber:LearnedCategoriesScreen.kt$LearnedCategoriesViewModel$5000</ID>
     <ID>MagicNumber:LearnedSendersStore.kt$LearnedSendersStore.Companion$3</ID>
-    <ID>MagicNumber:LicenseClient.kt$LicenseClient$10_000</ID>
-    <ID>MagicNumber:LicenseClient.kt$LicenseClient$200</ID>
-    <ID>MagicNumber:LicenseClient.kt$LicenseClient$20_000</ID>
-    <ID>MagicNumber:LicenseClient.kt$LicenseClient$299</ID>
-    <ID>MagicNumber:LicensePolicy.kt$LicensePolicy$60</ID>
     <ID>MagicNumber:LlmRepository.kt$LlmRepository$30</ID>
     <ID>MagicNumber:LlmRepository.kt$LlmRepository.Companion$1_000_000</ID>
     <ID>MagicNumber:LoanDetailScreen.kt$100</ID>
@@ -2313,7 +2302,6 @@
     <ID>SwallowedException:ImportStatementUseCase.kt$ImportStatementUseCase$e: StatementTableParser.TooManyRowsException</ID>
     <ID>SwallowedException:ImportStatementUseCase.kt$ImportStatementUseCase$e: XlsxReader.Date1904Exception</ID>
     <ID>SwallowedException:ImportStatementViewModel.kt$ImportStatementViewModel$e: Exception</ID>
-    <ID>SwallowedException:LicenseClient.kt$LicenseClient$e: Exception</ID>
     <ID>SwallowedException:MessageTemplate.kt$MessageTemplates$e: Exception</ID>
     <ID>SwallowedException:ModelDownloader.kt$ModelDownloader$e: DiskFullException</ID>
     <ID>SwallowedException:ModelRepository.kt$ModelRepository$e: Exception</ID>
@@ -2368,7 +2356,6 @@
     <ID>TooGenericExceptionCaught:ImportStatementUseCase.kt$ImportStatementUseCase$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ImportStatementViewModel.kt$ImportStatementViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:InAppUpdateManager.kt$InAppUpdateManager$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:LicenseClient.kt$LicenseClient$e: Exception</ID>
     <ID>TooGenericExceptionCaught:LlmRepository.kt$LlmRepository$e: Exception</ID>
     <ID>TooGenericExceptionCaught:LlmServiceImpl.kt$LlmServiceImpl$e: Exception</ID>
     <ID>TooGenericExceptionCaught:LlmServiceImpl.kt$LlmServiceImpl$e: Throwable</ID>

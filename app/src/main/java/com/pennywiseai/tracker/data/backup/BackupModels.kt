@@ -413,14 +413,10 @@ data class AppPreferences(
     @SerialName("last_review_prompt_time")
     val lastReviewPromptTime: Long? = null,
 
-    // Website-sold Pro license (Dodo). Travels with the backup so a restore on
-    // a new phone keeps Pro without re-entering the key or hitting the
-    // one-device activation limit. Both optional: pre-license backups omit them.
-    @SerialName("license_key")
-    val licenseKey: String? = null,
-
-    @SerialName("license_instance_id")
-    val licenseInstanceId: String? = null,
+    // Backups from before Doni 1.2.0 also carry `license_key` and
+    // `license_instance_id` here, dropped with the Dodo license client:
+    // decoding ignores them (`ignoreUnknownKeys = true`). Never reuse either
+    // name, or values from old backups would land in the new field.
 
     // Accounts the user chose to ignore (#826), as "bankName_last4" keys.
     // Without this a restore silently starts tracking a relative's account

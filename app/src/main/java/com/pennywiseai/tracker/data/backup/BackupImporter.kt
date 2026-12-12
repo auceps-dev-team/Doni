@@ -5,7 +5,6 @@ import android.net.Uri
 import android.util.Log
 import androidx.annotation.StringRes
 import com.pennywiseai.tracker.R
-import com.pennywiseai.tracker.core.entitlement.LicenseRestorer
 import com.pennywiseai.tracker.data.database.PennyWiseDatabase
 import com.pennywiseai.tracker.data.database.entity.*
 import com.pennywiseai.tracker.data.database.entity.builtinKey
@@ -29,7 +28,6 @@ import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.math.BigDecimal
-import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.UUID
 import javax.inject.Inject
@@ -40,7 +38,6 @@ class BackupImporter @Inject constructor(
     @ApplicationContext private val context: Context,
     private val database: PennyWiseDatabase,
     private val userPreferencesRepository: UserPreferencesRepository,
-    private val licenseRestorer: LicenseRestorer,
     private val ignoredAccountsStore: IgnoredAccountsStore,
     private val trackedNotificationAppsStore: TrackedNotificationAppsStore,
     private val learnedSendersStore: LearnedSendersStore
@@ -1375,14 +1372,6 @@ class BackupImporter @Inject constructor(
             userPreferencesRepository.restoreSettings(settings, profileId)
             settings.trackedNotificationApps?.let { trackedNotificationAppsStore.replaceAll(it.toSet()) }
             settings.learnedSenders?.let { learnedSendersStore.restore(it) }
-        }
-
-        // A license in the backup only overrides when this install has none —
-        // never clobber a key the user already activated here.
-        preferences.app.licenseKey?.let { key ->
-            if (userPreferencesRepository.storedLicense.first() == null) {
-                licenseRestorer.restore(key, preferences.app.licenseInstanceId)
-            }
         }
     }
 }
