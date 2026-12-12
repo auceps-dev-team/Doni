@@ -209,16 +209,6 @@ class TripsTest {
     }
 
     @Test
-    fun freeUsersCannotMoveTripDatesButCanRenameOrSwitchOff() {
-        assertFalse(tripEditNeedsPro(trip, true, start, end)) // same window: name/note edit
-        assertTrue(tripEditNeedsPro(trip, true, start, end.plusDays(5)))
-        assertTrue(tripEditNeedsPro(trip, true, start.plusDays(1), end))
-        assertTrue("until I stop it again", tripEditNeedsPro(trip, true, start, null))
-        assertFalse("switch off", tripEditNeedsPro(trip, false, null, null))
-        assertTrue("new trip", tripEditNeedsPro(TransactionGroupEntity(name = "plain"), true, start, end))
-    }
-
-    @Test
     fun movingOutOfATripRecordsThatTripsExclusion() {
         assertEquals(TripExclusionEntity(7, "h1"), tripExclusionFor(tx(groupId = 7), trip))
     }

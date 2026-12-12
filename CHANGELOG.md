@@ -97,6 +97,16 @@ Branche `t03-offre-pro-comptes`. Elle retire trois contrôles de l'inventaire de
 
 Ce qu'un test simule est la situation d'aujourd'hui : pas de Pro. Le commit qui retire le contrôle retire aussi cette simulation.
 
+**La suite de la question sur `tripEditNeedsPro`**, sur la branche `t03-offre-pro-comptes`, après `9300ac4a`. Le 12/12/2026, le mainteneur a choisi l'option 1 ([réponse dans #10](https://github.com/auceps-dev-team/Doni/issues/10#issuecomment-7640874148)) : la brique retire la fonction et son test, pour ne rien laisser de mort. Pour ce seul retrait, `data/trip/Trips.kt` et `TripsTest.kt` entrent dans le périmètre de `comptes`.
+
+- `tripEditNeedsPro` et son commentaire quittent `data/trip/Trips.kt`. Le reste de `data/trip/` ne change pas : il sert les voyages de tout le monde.
+- `TripsTest.freeUsersCannotMoveTripDatesButCanRenameOrSwitchOff`, le seul appelant qui restait, part avec elle.
+- Le commit ne passe pas par la branche de tests, puisqu'il n'ajoute rien à tester. La compilation montre qu'il ne reste aucun appelant.
+- **Mesuré le 12/12/2026, en local** :
+  - hors de ce journal, `tripEditNeedsPro` ne reste que dans le `PRO_MARKER` de `ComptesWithoutProTest`, qui garde la garde contre son retour ;
+  - `assertFalse` et `assertTrue` restent utilisés neuf fois chacun dans `TripsTest`, et `LocalDateTime` huit fois dans `Trips.kt` : aucun import ne devient inutile ;
+  - `spotlessCheck` et `:app:compileFdroidDebugKotlin` passent. Avec `:app:testStandardDebugUnitTest`, passent `TripsTest` (16 tests, un de moins), `TripsWithoutProTest`, `ComptesWithoutProTest` et `MarkAllViewModelTest`.
+
 ## Note - 2026-12-11 - T03, tests de la brique quotas en attente
 
 Branche `t03-offre-pro-quotas-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Les tests de la brique `quotas` sont écrits avant le code, un par contrôle Pro qu'elle retire, et mis en attente jusqu'au commit qui retire ce contrôle.
