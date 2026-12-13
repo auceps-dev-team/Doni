@@ -127,7 +127,6 @@ open class UserPreferencesRepository internal constructor(
     PrivacyPreferences,
     NotificationPreferences,
     BackupPreferences,
-    BillingPreferences,
     RecurringSuggestionPreferences,
     InsightPreferences {
     // Production always takes the delegate: a second DataStore on the same file throws.
@@ -183,8 +182,6 @@ open class UserPreferencesRepository internal constructor(
         // dismissed. A month string rather than a day count: "30 days" drifts off the
         // month boundary this prompt is entirely about.
         val SHARE_PROMPT_HANDLED_MONTH = stringPreferencesKey("share_prompt_handled_month")
-        // Device-local on purpose: kept out of the backup's PreferencesSnapshot (#945).
-        val PRO_HOME_CARD_HANDLED = booleanPreferencesKey("pro_home_card_handled")
         val PAYDAY_SUGGESTION_HANDLED = booleanPreferencesKey("payday_suggestion_handled")
         // Recurring-bill suggestions the user marked "Not recurring", as
         // RecurringSuggestions.keyFor keys. Backed up (AppPreferences).
@@ -230,21 +227,17 @@ open class UserPreferencesRepository internal constructor(
         // Feature discovery
         val HAS_USED_FULL_RESYNC = booleanPreferencesKey("has_used_full_resync")
 
-        // Pro tier — UI-cached entitlement to avoid first-frame flicker
-        // while the BillingClient connects.
-        val PRO_CACHED_IS_PRO = booleanPreferencesKey("pro_cached_is_pro")
+        // Keys `pro_cached_is_pro`, `pro_home_card_handled`,
+        // `support_nudge_last_shown_epoch_day` and `last_statement_import_at` were
+        // read on disk until Doni 1.2.0 and dropped with Play Billing (never cleaned
+        // from DataStore). Never reuse those four names: FacturationWithoutProTest
+        // fails on them.
 
         // Keys `license_key`, `license_instance_id`, `license_validated_at` and
         // `license_product_name` were read on disk until Doni 1.2.0 and dropped
         // with the Dodo license client (never cleaned from DataStore). Never
         // reuse those four names, or old values on disk would be read as the new field.
 
-        // F-Droid support nudge — epoch-day of the last contextual "Support
-        // development" prompt, so it stays frequency-capped.
-        val SUPPORT_NUDGE_LAST_SHOWN_DAY = longPreferencesKey("support_nudge_last_shown_epoch_day")
-
-        // Pro tier — statement-import monthly quota tracking.
-        val LAST_STATEMENT_IMPORT_AT = longPreferencesKey("last_statement_import_at")
         val STATEMENT_COLUMN_MAPPINGS = stringPreferencesKey("statement_column_mappings")
 
         // What's New feature
@@ -386,15 +379,14 @@ open class UserPreferencesRepository internal constructor(
          */
         val DEVICE_ONLY = setOf(
             K.BACKGROUND_OEM_STEP_CONFIRMED_ON, K.WEEKLY_SUMMARY_LAST_WEEK, K.REVIEW_PROMPT_HANDLED_YEAR,
-            K.CONSCIENCE_LOG, K.CONSCIENCE_REMARKS, K.ACTIVE_DOWNLOAD_ID, K.SHARE_PROMPT_HANDLED_MONTH, K.PRO_HOME_CARD_HANDLED,
+            K.CONSCIENCE_LOG, K.CONSCIENCE_REMARKS, K.ACTIVE_DOWNLOAD_ID, K.SHARE_PROMPT_HANDLED_MONTH,
             K.PAYDAY_SUGGESTION_HANDLED, K.RECURRING_HOME_CARD_SEEN, K.RECURRING_HOME_CARD_DISMISSED_AT,
             K.TRACKING_CARD_SNOOZED_UNTIL, K.RECURRING_OFFER_LOG, K.DISMISSED_INSIGHTS, K.CELEBRATED_MOMENTS,
             K.BUDGET_MONTH_CARD_DISMISSED,
             K.WEEKLY_GUESS_HANDLED_WEEK, K.WEEKLY_GUESS_OFF,
             K.CHALLENGES, K.APP_LOCK_ENABLED, K.APP_LOCK_TIMEOUT_MINUTES, K.LAST_AUTH_TIMESTAMP,
             K.APP_LOCK_NO_SCREEN_LOCK_NOTICE_SHOWN, K.HIDE_WIDGET_AMOUNTS_WHILE_LOCKED, K.HAS_USED_FULL_RESYNC,
-            K.PRO_CACHED_IS_PRO, K.SUPPORT_NUDGE_LAST_SHOWN_DAY,
-            K.LAST_STATEMENT_IMPORT_AT, K.LAST_SEEN_APP_VERSION, K.MONTHLY_BUDGET_LIMIT,
+            K.LAST_SEEN_APP_VERSION, K.MONTHLY_BUDGET_LIMIT,
             K.HAS_MIGRATED_TO_BUDGET_GROUPS, K.SHAKE_TO_HIDE_HINT_SHOWN, K.HAS_COMPLETED_ONBOARDING, K.ONBOARDING_STEP,
             K.ONBOARDING_CURRENCY,
             K.SCHEDULED_FOLDER_BACKUP_ENABLED, K.SCHEDULED_FOLDER_BACKUP_TREE_URI,
@@ -460,11 +452,6 @@ open class UserPreferencesRepository internal constructor(
         }
         // A restored eye changes what the widgets mask, which their data rebuild alone may not redraw.
         if (hiddenChanged) transactionWidgets.redraw()
-    }
-
-    private companion object {
-        // F-Droid support nudge: at most one contextual prompt per this many days.
-        const val SUPPORT_NUDGE_COOLDOWN_DAYS = 30L
     }
 
     val userPreferences: Flow<UserPreferences> = dataStore.data
@@ -1031,8 +1018,8 @@ open class UserPreferencesRepository internal constructor(
     /**
      * Records [month] as handled so the Home banner doesn't come back until the next one.
      *
-     * Deliberately not the claim-on-decide shape used by [claimSupportNudge]: that nudge
-     * is contextual and fires once at a moment, whereas this banner should persist across
+     * Deliberately not the claim-on-decide shape of the one-shot claims, such as
+     * [claimShakeToHideHint]: those fire once at a moment, whereas this banner should persist across
      * launches until the user actually engages with it. Marking on dismissal rather than
      * on display means an app kill doesn't silently burn the month's only prompt.
      */
@@ -1065,15 +1052,6 @@ open class UserPreferencesRepository internal constructor(
 
     override suspend fun setWeeklySummaryLastWeek(weekStart: String) {
         dataStore.edit { it[PreferencesKeys.WEEKLY_SUMMARY_LAST_WEEK] = weekStart }
-    }
-
-    /** Whether the one-time Home Pro card (#945) has been tapped or dismissed. */
-    val proHomeCardHandled: Flow<Boolean> = dataStore.data
-        .map { it[PreferencesKeys.PRO_HOME_CARD_HANDLED] ?: false }
-
-    /** Marked on the user's action, not on display — same reasoning as [markSharePromptHandled]. */
-    suspend fun markProHomeCardHandled() {
-        dataStore.edit { it[PreferencesKeys.PRO_HOME_CARD_HANDLED] = true }
     }
 
     /** Whether the one-time "start budgets on payday?" Home card was accepted or dismissed. */
@@ -1355,60 +1333,6 @@ open class UserPreferencesRepository internal constructor(
         .map { preferences ->
             preferences[PreferencesKeys.HAS_USED_FULL_RESYNC] ?: false
         }
-
-    // Pro tier — UI-cached entitlement so first frame after cold start
-    // doesn't flicker `false → true` while BillingClient connects. Real
-    // source of truth is Play; this is a hint only.
-    override val proCachedIsPro: Flow<Boolean> = dataStore.data
-        .map { it[PreferencesKeys.PRO_CACHED_IS_PRO] ?: false }
-
-    override suspend fun setProCachedIsPro(isPro: Boolean) {
-        dataStore.edit { preferences ->
-            preferences[PreferencesKeys.PRO_CACHED_IS_PRO] = isPro
-        }
-    }
-
-    /** Epoch-day the contextual F-Droid support nudge was last shown (0 = never). */
-    val supportNudgeLastShownDay: Flow<Long> = dataStore.data
-        .map { it[PreferencesKeys.SUPPORT_NUDGE_LAST_SHOWN_DAY] ?: 0L }
-
-    /**
-     * Atomically decides whether to show the contextual F-Droid "Support
-     * development" nudge and, if so, records it as shown before returning — so
-     * back-to-back power-feature moments can't show it twice. Returns true at
-     * most once per [SUPPORT_NUDGE_COOLDOWN_DAYS] days, across every trigger
-     * site (a single global timestamp). Callers gate on the F-Droid flavor.
-     */
-    override suspend fun claimSupportNudge(): Boolean {
-        val today = LocalDate.now().toEpochDay()
-        // Check-and-set inside a single edit{} so the read and write are one
-        // atomic transaction — DataStore serializes edit blocks, so two
-        // concurrent claims can't both observe the stale timestamp and win.
-        var claimed = false
-        dataStore.edit { prefs ->
-            val last = prefs[PreferencesKeys.SUPPORT_NUDGE_LAST_SHOWN_DAY] ?: 0L
-            if (today - last >= SUPPORT_NUDGE_COOLDOWN_DAYS) {
-                prefs[PreferencesKeys.SUPPORT_NUDGE_LAST_SHOWN_DAY] = today
-                claimed = true
-            }
-        }
-        return claimed
-    }
-
-    /**
-     * Epoch-millis of the last successful PDF statement import, or null if
-     * the user has never imported. Consumed by the statement-import gate —
-     * free users get one import per calendar month, so this single
-     * timestamp is enough (no per-month counter needed since the limit is 1).
-     */
-    override val lastStatementImportAt: Flow<Long?> = dataStore.data
-        .map { it[PreferencesKeys.LAST_STATEMENT_IMPORT_AT] }
-
-    override suspend fun markStatementImported(epochMillis: Long) {
-        dataStore.edit { preferences ->
-            preferences[PreferencesKeys.LAST_STATEMENT_IMPORT_AT] = epochMillis
-        }
-    }
 
     /**
      * Spreadsheet statement column mappings (#13), JSON keyed by header

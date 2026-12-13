@@ -1,7 +1,6 @@
 package com.pennywiseai.tracker.di
 
 import com.pennywiseai.tracker.data.preferences.BackupPreferences
-import com.pennywiseai.tracker.data.preferences.BillingPreferences
 import com.pennywiseai.tracker.data.preferences.BudgetPreferences
 import com.pennywiseai.tracker.data.preferences.CurrencyPreferences
 import com.pennywiseai.tracker.data.preferences.InsightPreferences
@@ -44,10 +43,6 @@ abstract class PreferencesModule {
     @Binds
     @Singleton
     abstract fun bindBackupPreferences(impl: UserPreferencesRepository): BackupPreferences
-
-    @Binds
-    @Singleton
-    abstract fun bindBillingPreferences(impl: UserPreferencesRepository): BillingPreferences
 
     @Binds
     @Singleton

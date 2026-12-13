@@ -1616,7 +1616,6 @@
     <ID>NestedBlockDepth:LlmRepository.kt$LlmRepository$private suspend fun handleToolCallInner(call: LlmEvent.ToolCall, userMessage: String): String?</ID>
     <ID>NestedBlockDepth:MessageTemplate.kt$MessageTemplates$private fun scanMerchant(parts: List&lt;TemplatePart&gt;, index: Int, pos: Int, s: String, captured: Captures): Captures?</ID>
     <ID>NestedBlockDepth:ModelDownloader.kt$ModelDownloader$private suspend fun download()</ID>
-    <ID>NestedBlockDepth:PlayBillingGateway.kt$PlayBillingGateway$private suspend fun handlePurchasesUpdated( result: BillingResult, purchases: List&lt;Purchase&gt;?, )</ID>
     <ID>NestedBlockDepth:ResumableFetch.kt$ResumableFetch$suspend fun into(part: File)</ID>
     <ID>NestedBlockDepth:SmsMessageSource.kt$DeviceSmsMessageSource$private fun extractTextFromRcsJson(json: String): String?</ID>
     <ID>NestedBlockDepth:SmsMessageSource.kt$DeviceSmsMessageSource$private fun getRcsMessageText(messageId: Long): String?</ID>
@@ -2119,8 +2118,6 @@
     <ID>ReturnCount:PhonePePdfParser.kt$PhonePePdfParser$private fun extractMerchant(block: String): String?</ID>
     <ID>ReturnCount:PhonePePdfParser.kt$PhonePePdfParser$private fun extractTimestamp(block: String): Long?</ID>
     <ID>ReturnCount:PhonePePdfParser.kt$PhonePePdfParser$private fun parseBlock(block: String): ParsedTransaction?</ID>
-    <ID>ReturnCount:PlayBillingGateway.kt$PlayBillingGateway$private fun ProductDetails.toProProducts(): List&lt;ProProduct&gt;</ID>
-    <ID>ReturnCount:PlayBillingGateway.kt$PlayBillingGateway$private fun buildFlowParams(details: ProductDetails, product: ProProduct): BillingFlowParams?</ID>
     <ID>ReturnCount:PriorbankParser.kt$PriorbankParser$override fun extractMerchant(message: String, sender: String): String?</ID>
     <ID>ReturnCount:PunjabSindBankParser.kt$PunjabSindBankParser$override fun extractMerchant(message: String, sender: String): String?</ID>
     <ID>ReturnCount:PunjabSindBankParser.kt$PunjabSindBankParser$override fun extractReference(message: String): String?</ID>
@@ -2366,7 +2363,6 @@
     <ID>TooGenericExceptionCaught:NotificationActionReceiver.kt$NotificationActionReceiver$e: Exception</ID>
     <ID>TooGenericExceptionCaught:OptimizedSmsReaderWorker.kt$OptimizedSmsReaderWorker$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PaytmPdfParser.kt$PaytmPdfParser$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:PennyWiseApplication.kt$PennyWiseApplication$e: Exception</ID>
     <ID>TooGenericExceptionCaught:RecentTransactionsWidget.kt$RecentTransactionsWidget$e: Exception</ID>
     <ID>TooGenericExceptionCaught:RecentTransactionsWidgetUpdateWorker.kt$RecentTransactionsWidgetUpdateWorker$e: Exception</ID>
     <ID>TooGenericExceptionCaught:RecurringTransactionRepository.kt$RecurringTransactionRepository$e: Exception</ID>

@@ -19,7 +19,6 @@
 # Until all of them land, the test lists a few edges they add as stale. Keep
 # those; delete the ones they remove.
 
-(root) -> billing
 (root) -> data
 (root) -> navigation
 (root) -> presentation
@@ -28,10 +27,7 @@
 (root) -> utils
 (root) -> widget
 (root) -> worker
-billing -> core
-billing -> data
 data -> (root)
-data -> billing
 data -> core
 data -> domain
 data -> receiver
@@ -39,7 +35,6 @@ data -> utils
 data -> widget
 data -> worker
 di -> (root)
-di -> billing
 di -> core
 di -> data
 di -> domain
@@ -57,7 +52,6 @@ navigation -> ui
 navigation -> utils
 presentation -> (root)
 presentation -> backup
-presentation -> billing
 presentation -> core
 presentation -> data
 presentation -> domain

@@ -50,7 +50,6 @@ zxing = "3.5.4"
 material3 = "1.5.0"
 haze = "2.1.0"
 composeCharts = "1.0.0"
-billingKtx = "9.1.0"
 leakcanary = "3.0-alpha-9"
 spotless = "8.11.0"
 dependencyAnalysis = "3.20.2"
@@ -123,7 +122,6 @@ litertlm-android = { module = "com.google.ai.edge.litertlm:litertlm-android", ve
 haze = { module = "dev.chrisbanes.haze:haze", version.ref = "haze" }
 haze-blur = { module = "dev.chrisbanes.haze:haze-blur", version.ref = "haze" }
 compose-charts = { module = "io.github.ehsannarmani:compose-charts", version.ref = "composeCharts" }
-billing-ktx = { module = "com.android.billingclient:billing-ktx", version.ref = "billingKtx" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

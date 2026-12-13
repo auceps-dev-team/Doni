@@ -136,7 +136,6 @@ app/
 │   ├── worker/                  # WorkManager jobs and the schedulers that enqueue them (SMS scan, scheduled backups)
 │   │   └── smsscan/             # The SMS scan's stages: source, classifier, pipeline, writer, cleanup
 │   ├── widget/                  # Home-screen widgets
-│   ├── billing/                 # Play Billing, EntitlementGate
 │   ├── backup/ core/ utils/
 └── build.gradle.kts             # Flavors: standard, fdroid
 core/designsystem/               # PennyWiseTheme, ui.theme tokens, fonts, LocalBlurEffects,
@@ -287,9 +286,8 @@ notification contracts `data` declares (`ConscienceNotificationActions`,
 bank-notification allowlist is `data/notification/BankNotificationConfig`, and
 the foreground check goes through `core/AppForegroundState`.
 
-`BillingBoundaryTest` keeps `data` and `core` from importing `billing`. Data
-code gates on Pro through `core.entitlement` (`ProEntitlement`), which
-`di/EntitlementContractsModule` binds to `EntitlementGate`.
+Doni has no `billing` or `core.entitlement` package: `FacturationWithoutProTest`
+keeps Play Billing, the Pro entitlement and the preferences that cached it out (T03).
 
 Two more rules check where files live rather than what they import: no file in
 any source set may be in the retired `ui.screens` package (by path or by
@@ -350,7 +348,7 @@ UI recomposes with new state
 **Preferences.** App settings live in one DataStore file, `user_preferences`, behind
 `UserPreferencesRepository`. `di/PreferencesModule` binds its focused contracts
 (`CurrencyPreferences`, `BudgetPreferences`, `ScanPreferences`, `PrivacyPreferences`,
-`NotificationPreferences`, `BackupPreferences`, `BillingPreferences`,
+`NotificationPreferences`, `BackupPreferences`,
 `RecurringSuggestionPreferences`) to that one singleton. Inject the narrowest contract a
 class needs; the repository type is for classes that span several groups or read the
 `UserPreferences` snapshot. A new setting goes on the matching contract. Key names, value
