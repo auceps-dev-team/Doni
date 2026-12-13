@@ -303,6 +303,30 @@ Branche `t03-offre-pro-licence` ([#10](https://github.com/auceps-dev-team/Doni/i
   - À `facturation` : le reste de `billing/` (`EntitlementSource`, `ProProduct`, `PurchaseGateway`, `PurchaseLauncher`, `PurchaseResult`), les deux passerelles et les deux `BillingModule` (`src/standard`, `src/fdroid`), `ProEntitlement` et sa liaison dans `EntitlementContractsModule`, les membres restants de `BillingPreferences` et les quatre préférences (`pro_cached_is_pro`, `pro_home_card_handled`, `support_nudge_last_shown_epoch_day`, `last_statement_import_at`, avec `UserPreferencesStorageGoldenTest`), `Constants.Links.PRO_PAGE_URL`, `BuildConfig.IS_FDROID_BUILD`, les manifestes, les règles R8, `app/lint-baseline.xml` et `config/architecture/package-edges.txt` (en particulier `billing -> core` et `billing -> data` encore actifs via `EntitlementGate` et `PlayBillingGateway`).
   - Hors T03 / `T04` : `app/src/main/generated/baselineProfiles/` (régénérés sur appareil après T03) et `pennywise-web/` (ses propres dépendances Ktor, retirées en T04).
 
+### facturation
+
+#### Garde de la brique, en attente (`t03-offre-pro-facturation-tests`)
+
+`FacturationWithoutProTest` (`app/src/test/java/com/pennywiseai/tracker/architecture/FacturationWithoutProTest.kt`), sur le modèle de `LicenceWithoutProTest`, ajoute cinq tests en attente sous `@Ignore("en attente : T03")` :
+- aucun fichier de production n'est dans le paquet `com.pennywiseai.tracker.billing` ni dans `com.pennywiseai.tracker.core.entitlement` ;
+- aucun fichier de production ne nomme, en mots entiers, un symbole de la facturation : les types de `billing/`, les deux `BillingModule`, `ProEntitlement` et `EntitlementContractsModule`, `BillingClient`, `BillingPreferences` et ses membres, la synchronisation de `PennyWiseApplication`, `PRO_PAGE_URL`, `IS_FDROID_BUILD` et les quatre clés Pro ;
+- aucun fichier de build du dépôt (`*.gradle.kts`, `libs.versions.toml`) ne déclare `com.android.billingclient`, `billing-ktx` ou `IS_FDROID_BUILD` ;
+- aucun `AndroidManifest.xml` du dépôt ne demande `com.android.vending.BILLING`. La bibliothèque ajoute aussi cette permission au manifeste fusionné : elle part avec la dépendance, que vérifie le test précédent ;
+- aucune clé de `UserPreferencesRepository.PreferencesKeys` ne porte le nom `pro_cached_is_pro`, `pro_home_card_handled`, `support_nudge_last_shown_epoch_day` ou `last_statement_import_at`. Ce test reste après T03. Il écrit en test la règle « ne jamais réutiliser ces noms » de la décision du mainteneur du 12/12/2026 : pas de nettoyage des quatre préférences, comme pour `licence`. Une clé neuve sous l'un de ces noms lirait les anciennes valeurs restées sur le disque.
+
+Sa portée : `Konsist.scopeFromProduction(moduleName = "app")` lit `src/main`, `src/standard` et `src/fdroid` (mesuré le 12/12/2026 dans `TracesWithoutProTest`). Les deux tests de fichiers parcourent tout le dépôt, sauf les dossiers `build`, `.gradle`, `.git`, `.idea`, `.kotlin` et `node_modules`.
+
+**Mesuré le 13/12/2026 en local**, à `7ac4a7db`, sur une copie aux fins de ligne LF. Le SDK Android est installé sur ce poste depuis le 12/12/2026, sur décision du mainteneur. Sans `@Ignore`, `:app:testStandardDebugUnitTest` rend `5 tests completed, 5 failed`, chaque échec sur son assertion et pour la raison attendue :
+- les 9 fichiers des deux paquets ;
+- 201 occurrences de symboles ;
+- 5 lignes de build : `app/build.gradle.kts:82`, `:88` et `:382`, `gradle/libs.versions.toml:53` et `:126` ;
+- `app/src/standard/AndroidManifest.xml` ;
+- les quatre clés.
+
+Avec `@Ignore`, ils sont sautés : la CI de ce commit le montre.
+
+La version reste `1.2.0`.
+
 ## Note - 2026-12-11 - T03, tests de la brique quotas en attente
 
 Branche `t03-offre-pro-quotas-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Les tests de la brique `quotas` sont écrits avant le code, un par contrôle Pro qu'elle retire, et mis en attente jusqu'au commit qui retire ce contrôle.
