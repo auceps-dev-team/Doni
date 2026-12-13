@@ -150,10 +150,6 @@ class UserPreferencesStorageGoldenTest {
         assertNull(repository.monthlyBudgetLimit.first())
         assertFalse(repository.hasMigratedToBudgetGroups.first())
 
-        // Billing.
-        assertFalse(repository.proCachedIsPro.first())
-        assertEquals(0L, repository.supportNudgeLastShownDay.first())
-        assertNull(repository.lastStatementImportAt.first())
         assertNull(repository.getStatementColumnMappings())
 
         // Home and recurring suggestions.
@@ -170,7 +166,6 @@ class UserPreferencesStorageGoldenTest {
         assertNull(repository.recurringHomeCardDismissedAt.first())
         assertNull(repository.sharePromptHandledMonth.first())
         assertNull(repository.reviewPromptHandledYear.first())
-        assertFalse(repository.proHomeCardHandled.first())
         assertFalse(repository.paydaySuggestionHandled.first())
 
         // Backup settings.
@@ -254,9 +249,13 @@ class UserPreferencesStorageGoldenTest {
             it[string("monthly_budget_limit")] = "1234.50"
             it[bool("has_migrated_to_budget_groups")] = true
 
+            // Retired with Play Billing (T03) and never cleaned from disk: nothing reads
+            // them, and every other value below must still read back.
             it[bool("pro_cached_is_pro")] = true
+            it[bool("pro_home_card_handled")] = true
             it[long("support_nudge_last_shown_epoch_day")] = 20_000L
             it[long("last_statement_import_at")] = 5_000L
+
             it[string("statement_column_mappings")] = "{}"
 
             it[string("home_sections")] = "BUDGETS,!GROUPS"
@@ -266,7 +265,6 @@ class UserPreferencesStorageGoldenTest {
             it[long("recurring_home_card_dismissed_at")] = 6_000L
             it[string("share_prompt_handled_month")] = "2026-07"
             it[string("review_prompt_handled_year")] = "2026"
-            it[bool("pro_home_card_handled")] = true
             it[bool("payday_suggestion_handled")] = true
 
             it[bool("scheduled_folder_backup_enabled")] = true
@@ -354,9 +352,6 @@ class UserPreferencesStorageGoldenTest {
         assertEquals(BigDecimal("1234.50"), repository.monthlyBudgetLimit.first())
         assertTrue(repository.hasMigratedToBudgetGroups.first())
 
-        assertTrue(repository.proCachedIsPro.first())
-        assertEquals(20_000L, repository.supportNudgeLastShownDay.first())
-        assertEquals(5_000L, repository.lastStatementImportAt.first())
         assertEquals("{}", repository.getStatementColumnMappings())
 
         val layout = repository.homeSectionLayout.first().associate { (section, visible) -> section.name to visible }
@@ -368,7 +363,6 @@ class UserPreferencesStorageGoldenTest {
         assertEquals(6_000L, repository.recurringHomeCardDismissedAt.first())
         assertEquals("2026-07", repository.sharePromptHandledMonth.first())
         assertEquals("2026", repository.reviewPromptHandledYear.first())
-        assertTrue(repository.proHomeCardHandled.first())
         assertTrue(repository.paydaySuggestionHandled.first())
 
         assertTrue(repository.scheduledFolderBackupEnabled.first())
@@ -528,11 +522,6 @@ class UserPreferencesStorageGoldenTest {
         repository.setLastAuthTimestamp(3_500L)
         assertEquals(3_500L, stored()[long("last_auth_timestamp")])
 
-        repository.setProCachedIsPro(true)
-        assertEquals(true, stored()[bool("pro_cached_is_pro")])
-        repository.markStatementImported(5_500L)
-        assertEquals(5_500L, stored()[long("last_statement_import_at")])
-
         repository.addDismissedRecurringSuggestions(listOf("a", "b"))
         repository.removeDismissedRecurringSuggestion("a")
         assertEquals(setOf("b"), stored()[stringSet("dismissed_recurring_suggestions")])
@@ -637,11 +626,5 @@ class UserPreferencesStorageGoldenTest {
         assertTrue(repository.claimAppLockNoScreenLockNotice())
         assertFalse(repository.claimAppLockNoScreenLockNotice())
         assertEquals(true, stored()[bool("app_lock_no_screen_lock_notice_shown")])
-
-        val dayBefore = LocalDate.now().toEpochDay()
-        assertTrue(repository.claimSupportNudge())
-        assertFalse(repository.claimSupportNudge())
-        val shownOn = stored()[long("support_nudge_last_shown_epoch_day")]
-        assertTrue("$shownOn", shownOn != null && shownOn in dayBefore..LocalDate.now().toEpochDay())
     }
 }

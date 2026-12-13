@@ -76,16 +76,11 @@ android {
             ndk {
                 abiFilters += setOf("arm64-v8a", "armeabi-v7a")
             }
-            // Type-safe flavor check for code that adapts to F-Droid (everything
-            // unlocked, tip-jar instead of Pro). Beats matching BuildConfig.FLAVOR
-            // against the "fdroid" string literal, which a typo would silently break.
-            buildConfigField("boolean", "IS_FDROID_BUILD", "true")
         }
         create("standard") {
             dimension = "version"
             isDefault = true
             // Standard flavor includes all architectures (including x86 for emulators)
-            buildConfigField("boolean", "IS_FDROID_BUILD", "false")
         }
     }
 
@@ -375,11 +370,6 @@ dependencies {
 
     // PDFBox Android for PDF statement parsing
     implementation(libs.pdfbox.android)
-
-    // Google Play Billing — STANDARD FLAVOR ONLY. F-Droid forbids the
-    // proprietary library; its build keeps Pro features unlocked via the
-    // FdroidBillingGateway stub and does not need the dep.
-    "standardImplementation"(libs.billing.ktx)
 
     testImplementation(kotlin("test"))
 }

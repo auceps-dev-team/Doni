@@ -5,7 +5,6 @@ import com.lemonappdev.konsist.api.Konsist
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
 import com.pennywiseai.tracker.data.preferences.UserPreferencesRepository
 import org.junit.Assert.assertTrue
-import org.junit.Ignore
 import org.junit.Test
 import java.io.File
 
@@ -20,7 +19,6 @@ import java.io.File
  */
 class FacturationWithoutProTest {
 
-    @Ignore("en attente : T03")
     @Test
     fun `the billing and entitlement packages are gone`() {
         val left = appFiles.filter { file -> GONE_PACKAGES.any { file.isIn(it) } }.map { it.path }
@@ -30,7 +28,6 @@ class FacturationWithoutProTest {
         )
     }
 
-    @Ignore("en attente : T03")
     @Test
     fun `no production file names a billing symbol`() {
         val violations = appFiles.flatMap { file ->
@@ -39,7 +36,6 @@ class FacturationWithoutProTest {
         assertTrue("Doni has no Pro tier (R6):\n" + violations.joinToString("\n"), violations.isEmpty())
     }
 
-    @Ignore("en attente : T03")
     @Test
     fun `no build file declares Play Billing`() {
         val buildFiles = repoFiles { it.name.endsWith(".gradle.kts") || it.name == "libs.versions.toml" }
@@ -51,7 +47,6 @@ class FacturationWithoutProTest {
         assertTrue("Doni ships without Google Play Billing (R6):\n" + violations.joinToString("\n"), violations.isEmpty())
     }
 
-    @Ignore("en attente : T03")
     @Test
     fun `no manifest asks for the billing permission`() {
         val manifests = repoFiles { it.name == "AndroidManifest.xml" }
@@ -61,7 +56,6 @@ class FacturationWithoutProTest {
     }
 
     /** Kept after T03: these names may still hold old values on disk, which a new key under one would read. */
-    @Ignore("en attente : T03")
     @Test
     fun `the retired Pro preference keys are never declared again`() {
         val reused = UserPreferencesRepository.PreferencesKeys::class.java.declaredFields

@@ -30,6 +30,12 @@ and `DateFormatStyle` and `NumberFormatStyle` to `core`. That removes the `utils
 `data` back-edge and the `data` ↔ `utils` cycle; `UtilsLeafBoundaryTest` forbids
 `utils` and `core` from importing `data` or `domain`.
 
+Doni's T03 then removed Google Play Billing (`billing-ktx`), the `billing` package and
+`core.entitlement`, and with the website license client, Ktor. The `billing` rows and
+edges, the Ktor lines and the `kotlinx-datetime` finding below describe the recorded
+state: at T03, `:app` resolves `kotlinx-datetime` 0.7.1 (`standardReleaseRuntimeClasspath`,
+measured on 13/12/2026).
+
 Re-check the package graph with:
 
 ```bash

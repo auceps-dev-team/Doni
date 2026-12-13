@@ -327,6 +327,71 @@ Avec `@Ignore`, ils sont sautés : la CI de ce commit le montre.
 
 La version reste `1.2.0`.
 
+#### Retrait de Google Play Billing, du droit Pro et des préférences Pro (`t03-offre-pro-facturation`)
+
+C'est le commit de code de la brique `facturation` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). `doniVersion` reste `1.2.0`. Le mainteneur a pris deux décisions le 12/12/2026 :
+- pas de nettoyage des quatre préférences Pro, comme pour `licence` ;
+- un SDK Android installé sur ce poste, pour mesurer en local lint, les tests et les dépendances.
+
+- **Le code de facturation.** Partent :
+  - tout le paquet `billing/` : `EntitlementGate`, `EntitlementSource`, `ProProduct`, `PurchaseGateway`, `PurchaseLauncher` et `PurchaseResult` (`src/main`), `PlayBillingGateway` (`src/standard`) et `FdroidBillingGateway` (`src/fdroid`) ;
+  - les deux `BillingModule`, `di/EntitlementContractsModule` et `core/entitlement/ProEntitlement`, dernier fichier de son paquet ;
+  - dans `PennyWiseApplication`, la passerelle injectée et `refreshBillingOnce`. C'était la synchronisation lancée au premier écran ouvert, qui se connectait à Play Billing dans la variante standard.
+- **Les préférences.**
+  - `BillingPreferences` part, avec sa liaison dans `di/PreferencesModule`.
+  - `UserPreferencesRepository` perd ses six membres Pro et deux restes devenus morts : `proHomeCardHandled` et `markProHomeCardHandled`, ainsi que `SUPPORT_NUDGE_COOLDOWN_DAYS`, le délai de `claimSupportNudge`.
+  - Les clés `pro_cached_is_pro`, `pro_home_card_handled`, `support_nudge_last_shown_epoch_day` et `last_statement_import_at` partent. Les quatre étaient dans `DEVICE_ONLY` : **le format de sauvegarde ne change pas**. Rien n'est nettoyé sur l'appareil. Un commentaire, et le dernier test de la garde, interdisent de réemployer ces noms.
+  - Le commentaire de `markSharePromptHandled` ne cite plus `claimSupportNudge`.
+- **Le build.**
+  - `billing-ktx` 9.1.0 part de `app/build.gradle.kts` et de `gradle/libs.versions.toml`.
+  - `BuildConfig.IS_FDROID_BUILD` part avec son commentaire : il n'avait plus aucun lecteur.
+  - `app/src/standard/AndroidManifest.xml` part : il ne déclarait que `com.android.vending.BILLING`.
+  - `Constants.Links.PRO_PAGE_URL` part, et le commentaire de `WEB_PARSER_URL` suit.
+  - `app/proguard-rules.pro` n'avait aucune règle de facturation (lu).
+- **Les dépendances.** Mesuré le 13/12/2026 avec `:app:dependencies`, sur `standardReleaseRuntimeClasspath` et `fdroidReleaseRuntimeClasspath`, avant la brique (`7ac4a7db`) et après. La variante standard passe de 271 à 260 modules.
+  - Partent :
+    - `com.android.billingclient:billing` et `billing-ktx` 9.1.0 ;
+    - les trois modules `com.google.android.datatransport` : `transport-api` 3.0.0, `transport-backend-cct` 3.1.8 et `transport-runtime` 3.1.8. C'est la télémétrie vers `firebaselogging.googleapis.com` captée par la preuve 2 de T02 ;
+    - les trois encodeurs `com.google.firebase` ;
+    - `play-services-base` 18.5.0, `play-services-location` 19.0.0 et `play-services-places-placereport` 17.0.0.
+  - `play-services-basement` redescend de 18.9.0 à 18.4.0.
+  - Aucun de ces modules ne reste, ni dans une variante ni dans l'autre.
+  - `kotlinx-datetime` reste en 0.7.1.
+  - La variante standard garde en propre cinq modules de Google Play : `app-update` 2.1.0 et `review` 2.0.2 (mise à jour et demande d'avis dans l'appli, `InAppUpdateManager` et `InAppReviewManager`), avec `core-common`, `play-services-tasks` et `play-services-basement`. Ils ne relèvent pas de la facturation, et aucun document de `docs/doni/` ne les nomme (cherché le 13/12/2026) : ils sont signalés au mainteneur, pas retirés ici.
+- **Les baselines.**
+  - `app/lint-baseline.xml` est rafraîchi, comme l'annonçaient `quotas`, `traces` et `licence`. Mesuré le 13/12/2026 avec `:app:updateLintBaselineStandardDebug` :
+    - la baseline régénérée sur le code de la brique est identique, octet pour octet, à celle régénérée à `7ac4a7db`. Le code retiré ne portait aucun avertissement de lint ;
+    - le rafraîchissement retire donc seulement les 177 entrées que lint ne trouve plus, celles que la CI de `7ac4a7db` signale par « 177 errors/warnings … not found ». Ce sont 123 `MissingTranslation`, 12 `MissingQuantity`, 9 `UseKtx`, 6 `ModifierParameter`, 6 `ImpliedQuantity`, 4 `PluralsCandidate`, et 17 autres réparties sur onze règles ;
+    - la baseline passe de 1158 à 981 entrées. Les entrées gardées ne changent pas d'un octet, et rien n'est ajouté : les 1495 avertissements et 2 indices hors baseline n'y entrent pas, selon la décision du mainteneur du 12/12/2026 ;
+    - attendu en CI : plus aucune ligne « not found », et toujours 30 erreurs, 949 avertissements et 2 indices filtrés par la baseline.
+  - `config/detekt/baseline.xml` perd 4 entrées : les 3 de `PlayBillingGateway.kt`, et `TooGenericExceptionCaught` de `PennyWiseApplication`, dont le seul `catch` est parti. `LargeClass` et `TooManyFunctions` de `UserPreferencesRepository` gardent leur signature. Elle ne correspondait déjà plus avant la brique, puisqu'il y manque `InsightPreferences`, et T07 refait cette baseline.
+  - `config/architecture/package-edges.txt` perd les 6 arêtes de `billing`. Deux étaient déjà périmées, `data -> billing` et `presentation -> billing`. Le rapport de tests de la CI de `3f89316c` les listait parmi 10 arêtes qui n'existent plus. Après la brique, `PackageEdgeRatchetTest` passe (6 tests sur 6, mesuré le 13/12/2026). Il ne liste plus que 8 arêtes périmées, les mêmes qu'avant moins celles de `billing` : `data -> (root)`, `data -> receiver`, `data -> widget`, `data -> worker`, `receiver -> widget`, `ui -> navigation`, `ui -> presentation` et `utils -> data`. Elles ne relèvent pas de la facturation et restent pour plus tard.
+- **Les tests.**
+  - La garde `FacturationWithoutProTest` est activée (5 tests).
+  - Partent `EntitlementGateTest` (2 cas) et `EntitlementContractsTest` (2), avec le code qu'ils testaient, ainsi que `BillingBoundaryTest` (3) : la frontière qu'il gardait n'existe plus, et la garde couvre plus large.
+  - `UserPreferencesKeysGoldenTest` perd les quatre clés.
+  - `UserPreferencesStorageGoldenTest` perd les lectures et les écritures des membres retirés. Son scénario d'ancienne installation écrit toujours les quatre clés : il montre que ces valeurs restées sur le disque ne gênent pas la lecture des autres réglages.
+- **Les docs.**
+  - `docs/architecture.md` : l'arborescence, la règle de `billing` et la liste des contrats de préférences.
+  - `docs/architecture-baseline.md`, relevé daté, reçoit une phrase dans sa note « depuis ».
+- **Mesuré le 13/12/2026, en local**, sous Windows, sur une copie aux fins de ligne LF.
+  - `:app:compileFdroidDebugKotlin` réussit. La variante F-Droid compile sans `FdroidBillingGateway`.
+  - Tous les tests de `architecture`, `data.preferences`, `data.backup` et `resources` sont lancés : 278 tests, dont 254 passent et 24 échouent.
+    - Passent, entre autres : `FacturationWithoutProTest` (5 sur 5), les gardes des briques précédentes, `PackageEdgeRatchetTest` (6 sur 6) et `UserPreferencesKeysGoldenTest` (6 sur 6).
+    - 23 échecs sont `IOException: Unable to rename …preferences_pb.tmp`, le défaut de DataStore sous Windows relevé au `[1.1.1]`. Neuf d'entre eux sont dans `UserPreferencesStorageGoldenTest`.
+    - Le 24ᵉ est une `CorruptionException` dans `FolderBackupPassphraseTest`, sur le test qui corrompt exprès son fichier de préférences. Ce fichier n'est pas touché par la brique, et sa cause n'a pas été vérifiée sous Windows.
+    - La CI de ce commit, sous Linux, fait foi. Elle doit rendre 3 787 tests : les 3 794 de `3f89316c` moins les 7 tests retirés. Aucun ne doit être sauté ni échouer.
+  - `spotlessCheck` signale 79 fichiers en entier sous Windows. Après `spotlessApply`, `git diff --ignore-cr-at-eol` est vide : Spotless n'y demande que des fins de ligne CRLF. Le contenu est donc déjà formaté. `ktlint` 1.8.0, lancé directement sur les fichiers Kotlin modifiés, ne relève rien. Le job `Format Check` de la CI fait foi.
+- **Laissé aux étapes suivantes, ou signalé.**
+  - Les profils de référence générés nomment encore les classes retirées : 250 lignes `billingclient` dans `baseline-prof.txt` et 249 dans `startup-prof.txt` (comptées le 13/12/2026). Ils se régénèrent sur un appareil après T03.
+  - T06 : `README.md` (Play Billing, page Pro) et `.github/FUNDING.yml`.
+  - T04 : `docs/ios-parity-roadmap.md` et `pennywise-web/`.
+  - Quatre entrées `LongParameterList` de `config/detekt/baseline.xml` gardent une ancienne signature de ViewModel, où figurent encore `EntitlementGate` ou `ProEntitlement`. Les briques précédentes les ont laissées ainsi, et elles reviennent à T07.
+  - Phase 4 :
+    - l'absence de `com.android.vending.BILLING` dans le manifeste des APK de la CI ;
+    - la capture réseau de l'APK standard par le collaborateur, comme la preuve 2 de T02 ;
+    - aucun `NoClassDefFoundError` ni `ClassNotFoundException` dans le logcat pendant le parcours.
+
 ## Note - 2026-12-11 - T03, tests de la brique quotas en attente
 
 Branche `t03-offre-pro-quotas-tests` ([#10](https://github.com/auceps-dev-team/Doni/issues/10)). Les tests de la brique `quotas` sont écrits avant le code, un par contrôle Pro qu'elle retire, et mis en attente jusqu'au commit qui retire ce contrôle.
